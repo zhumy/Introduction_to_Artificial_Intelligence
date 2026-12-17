@@ -27,17 +27,6 @@
 #v7-part2-overview.screen-dense .part2-card{min-height:0;padding:16px 18px}
 #v7-part2-overview.screen-dense .part2-card b{font-size:21px}
 #v7-part2-overview.screen-dense .part2-card span{font-size:17px}
-#v7-ch10-3.screen-dense .knowledge-representation-row>*{padding:10px 12px;font-size:18px;line-height:1.4}
-#v7-ch10-3.screen-dense .knowledge-representation-head>*{padding:8px 12px}
-#v7-ch10-3.screen-dense .knowledge-representation-visuals{margin-top:10px;gap:14px}
-#v7-ch10-3.screen-dense .knowledge-representation-figure :is(img,svg,.expert-system-visual){height:clamp(150px,22vh,225px);max-height:225px;object-fit:contain}
-#v7-ch11-1.screen-dense :is(.ml-samuel-story,.ml-samuel-profile){padding:14px 16px}
-#v7-ch11-1.screen-dense .ml-samuel-profile img{height:clamp(140px,19vh,190px)}
-#v7-ch11-1.screen-dense .ml-samuel-story p{font-size:19px;line-height:1.45}
-#v7-ch11-1.screen-dense .ml-samuel-mechanism{margin-top:10px;gap:8px}
-#v7-ch11-1.screen-dense .ml-samuel-mechanism div{padding:9px}
-#v7-ch11-1.screen-dense .ml-samuel-award{font-size:16px;line-height:1.4;margin-top:8px;padding-top:8px}
-#v7-ch11-1.screen-dense .chapter-note{font-size:17px;line-height:1.4;margin-block:10px;padding:10px}
 #v7-ch12-4.screen-dense .gradient-descent-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
 #v7-ch12-4.screen-dense .gradient-descent-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #v7-ch12-4.screen-dense .gradient-descent-cards article{min-height:0;padding:12px}

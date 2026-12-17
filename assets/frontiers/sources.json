@@ -1,0 +1,454 @@
+{
+  "af": [
+    "AlphaFold DB · 2022",
+    "https://www.alphafold.ebi.ac.uk/about"
+  ],
+  "af3": [
+    "AlphaFold 3 · Nature 2024",
+    "https://www.nature.com/articles/s41586-024-07487-w"
+  ],
+  "gn": [
+    "GNoME · Nature 2023",
+    "https://www.nature.com/articles/s41586-023-06735-9"
+  ],
+  "lab": [
+    "A-Lab · 修订论文／2026更正",
+    "https://www.nature.com/articles/s41586-023-06734-w"
+  ],
+  "imo": [
+    "Gemini Deep Think · IMO 2025",
+    "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+  ],
+  "math": [
+    "Aletheia · 2026研究报告",
+    "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/"
+  ],
+  "proof": [
+    "First Proof · 2026证明尝试",
+    "https://openai.com/index/first-proof-submissions/"
+  ],
+  "plasma": [
+    "TCV · Nature 2022",
+    "https://www.nature.com/articles/s41586-021-04301-9"
+  ],
+  "tear": [
+    "DIII-D · Nature 2024",
+    "https://www.nature.com/articles/s41586-024-07024-9"
+  ],
+  "np": [
+    "NorthPole · IBM 2023／2024",
+    "https://research.ibm.com/blog/northpole-llm-inference-results"
+  ],
+  "hp": [
+    "Hala Point · Intel 2024",
+    "https://www.intel.com/content/www/us/en/newsroom/news/intel-builds-worlds-largest-neuromorphic-system.html"
+  ],
+  "rubin": [
+    "Vera Rubin · NVIDIA 2026公布",
+    "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+  ],
+  "photon": [
+    "光子加速器 · Nature 2025",
+    "https://www.nature.com/articles/s41586-025-08786-6"
+  ],
+  "willow": [
+    "Willow · Nature 2025",
+    "https://www.nature.com/articles/s41586-024-08449-y"
+  ],
+  "qubit": [
+    "AlphaQubit · Nature 2024",
+    "https://www.nature.com/articles/s41586-024-08148-8"
+  ],
+  "qrl": [
+    "量子纠错控制 · Nature 2026",
+    "https://www.nature.com/articles/s41586-026-10759-2"
+  ],
+  "harness": [
+    "持续工作系统 · Anthropic 2025",
+    "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+  ],
+  "batTech": [
+    "弗吉尼亚理工大学 · 一只仿生耳的实验",
+    "https://news.vt.edu/articles/2021/04/me-research-batear.html"
+  ],
+  "rover": [
+    "NASA · 机遇号自主选择岩石的原始图像",
+    "https://science.nasa.gov/photojournal/image-analyzed-by-mars-rover-for-selection-of-target/"
+  ],
+  "allen": [
+    "艾伦细胞科学研究所 · 透射光输入与预测实例",
+    "https://www.allencell.org/label-free-determination.html"
+  ],
+  "cancerIntro": [
+    "美国国家癌症研究所 · 癌细胞与免疫系统",
+    "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+  ],
+  "trials": [
+    "美国国家癌症研究所 · 临床研究中的比较",
+    "https://www.cancer.gov/about-cancer/treatment/clinical-trials/what-are-trials/randomization"
+  ],
+  "bikeDemo": [
+    "清华大学 · 天机芯片",
+    "https://www.tsinghua.edu.cn/info/1182/50148.htm"
+  ],
+  "jiuzhang": [
+    "中国科大 · 九章二号",
+    "https://quantum.ustc.edu.cn/web/en/node/991"
+  ],
+  "computable": [
+    "斯坦福哲学百科 · 邱奇与图灵",
+    "https://plato.stanford.edu/entries/church-turing/"
+  ],
+  "fluorIntro": [
+    "荧光显微镜原理",
+    "https://www.microscopyu.com/techniques/fluorescence/introduction-to-fluorescence-microscopy"
+  ],
+  "neo": [
+    "美国国家癌症研究所 · 新生抗原",
+    "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/neoantigen"
+  ],
+  "whoData": [
+    "世卫组织 · 数据共享政策",
+    "https://www.who.int/about/policies/publishing/data-policy"
+  ],
+  "rubinSky": [
+    "鲁宾天文台 · 2025 年巡天预计数据量",
+    "https://rubinobservatory.org/news/first-imagery-rubin"
+  ],
+  "hubble": [
+    "NASA · 哈勃深场",
+    "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-deep-fields/"
+  ],
+  "alma": [
+    "ALMA · 天线阵列",
+    "https://www.almaobservatory.org/en/factsheet/"
+  ],
+  "fast": [
+    "中国科学院 · 千颗脉冲星",
+    "https://www.cas.cn/cm/202411/t20241126_5040525.shtml"
+  ],
+  "kepler": [
+    "Hales 等 · 开普勒猜想的形式化证明",
+    "https://arxiv.org/abs/1501.02155"
+  ],
+  "ramanujan": [
+    "圣安德鲁斯大学 · 拉马努金生平",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"
+  ],
+  "mariner": [
+    "NASA · 水手四号",
+    "https://science.nasa.gov/mission/mariner-4/"
+  ],
+  "solar": [
+    "航天科技集团 · 天问一号度过日凌",
+    "https://www.spacechina.com/n25/n2014789/n2014804/c3349707/content.html"
+  ],
+  "marsCapture": [
+    "国家航天局 · 火星捕获",
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6811243/content.html"
+  ],
+  "moonRock": [
+    "嫦娥五号玄武岩研究",
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6812695/content.html"
+  ],
+  "moonReturn": [
+    "国家航天局 · 月球样品交接",
+    "https://www.cnsa.gov.cn/n6758823/n6758844/n6760243/n6760244/c6810939/content.html"
+  ],
+  "publicHealth": [
+    "CDC · 认识炭疽",
+    "https://www.cdc.gov/anthrax/index.html"
+  ],
+  "bosch": [
+    "博施 · 合成氨工业化的难题",
+    "https://www.nobelprize.org/uploads/2018/06/bosch-lecture.pdf"
+  ],
+  "starch": [
+    "中国科学院 · 从二氧化碳合成淀粉",
+    "https://www.cas.cn/zt/kjzt/cas10years/cas10yearskjb/cas10years2021/202205/t20220526_4835856.shtml"
+  ],
+  "bodyComposition": [
+    "南昌大学营养科学研究所 · 成人体内的蛋白质",
+    "https://in.ncu.edu.cn/kppx/hzfz/499dd4f89631421783a228f44adb7712.htm"
+  ],
+  "bodyProtein": [
+    "人体蛋白质含量 · 参考成年人估算",
+    "https://academic.oup.com/book/52605/chapter-abstract/421776996"
+  ],
+  "proteinIntro": [
+    "OpenStax · 氨基酸、折叠与变性",
+    "https://openstax.org/books/biology/pages/3-4-proteins"
+  ],
+  "pdbHistory": [
+    "PDB 五十周年 · 实验结构档案规模",
+    "https://cdn.rcsb.org/rcsb-pdb/general_information/news_publications/newsletters/2021q1/home.html"
+  ],
+  "folding": [
+    "安芬森 · 1972 年诺贝尔奖演讲",
+    "https://www.nobelprize.org/uploads/2018/06/anfinsen-lecture.pdf"
+  ],
+  "afHistory": [
+    "DeepMind · AlphaFold 大事记",
+    "https://deepmind.google/science/alphafold/"
+  ],
+  "af2": [
+    "Jumper 等 · AlphaFold 2",
+    "https://www.nature.com/articles/s41586-021-03819-2"
+  ],
+  "casp": [
+    "CASP14 · 两个预测与实验结构叠图",
+    "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+  ],
+  "afRelease": [
+    "2022 年数据库发布说明",
+    "https://deepmind.google/blog/alphafold-reveals-the-structure-of-the-protein-universe/"
+  ],
+  "hbModelFigure": [
+    "RCSB · β 链预测图",
+    "https://www.rcsb.org/structure/AF_AFP68871F1"
+  ],
+  "hbPrediction": [
+    "P68871 · 人血红蛋白 β 链预测",
+    "https://alphafold.ebi.ac.uk/entry/P68871"
+  ],
+  "goldCarrier": [
+    "金纳米颗粒递送 · 细胞实验与对照",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7430045/"
+  ],
+  "slicePlate": [
+    "Kench 与 Cooper · 材料表及各方向切片",
+    "https://spiral.imperial.ac.uk/server/api/core/bitstreams/ece4068c-76d2-45b4-9a27-c1157ab90bed/content#page=6"
+  ],
+  "sequenceGap": [
+    "DeepMind · 2020 年 11 月两库统计",
+    "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/"
+  ],
+  "hbTransport": [
+    "PDB-101 · 血红蛋白运氧",
+    "https://pdb101.rcsb.org/motm/41"
+  ],
+  "clrDNA": [
+    "7PZB · 调控蛋白与 DNA 的实验结构",
+    "https://www.rcsb.org/structure/7PZB"
+  ],
+  "hbOxy": [
+    "1HHO · 人氧合血红蛋白实验结构",
+    "https://www.rcsb.org/structure/1HHO"
+  ],
+  "hbSequence": [
+    "4HHB · α 链和 β 链的氨基酸序列",
+    "https://www.rcsb.org/fasta/entry/4HHB/display"
+  ],
+  "aaSymbols": [
+    "NCBI · 氨基酸字母表",
+    "https://www.ncbi.nlm.nih.gov/books/NBK20381/"
+  ],
+  "hbCrystal": [
+    "4HHB · 人脱氧血红蛋白实验结构",
+    "https://www.rcsb.org/structure/4HHB"
+  ],
+  "slice": [
+    "Kench 与 Cooper · SliceGAN",
+    "https://www.nature.com/articles/s42256-021-00322-1"
+  ],
+  "reaction": [
+    "Schwaller 等 · 反应表示与分类",
+    "https://www.nature.com/articles/s42256-020-00284-w"
+  ],
+  "butterfly": [
+    "Hoyal Cuthill 等 · 蝴蝶拟态研究",
+    "https://pubmed.ncbi.nlm.nih.gov/31453326/"
+  ],
+  "places": [
+    "Zhou 等 · Places-CNN 与 ImageNet-CNN 特征比较",
+    "https://people.csail.mit.edu/khosla/papers/iclr2015_zhou.pdf"
+  ],
+  "tianjic": [
+    "Pei 等 · 天机芯片与无人自行车实验",
+    "https://doi.org/10.1038/s41586-019-1424-8"
+  ],
+  "watch": [
+    "世界卫生组织 · 病例数据口径",
+    "https://data.who.int/dashboards/covid19/data"
+  ],
+  "health": [
+    "美国疾控中心 · 炭疽的诊断与公共卫生报告",
+    "https://www.cdc.gov/anthrax/hcp/clinical-overview/"
+  ],
+  "moon": [
+    "国家航天局 · 嫦娥五号动力下降与着陆影像",
+    "https://www.cnsa.gov.cn/n6758823/n6758838/c6810683/content.html"
+  ],
+  "mars": [
+    "天问一号研制团队 · 环绕器导航、制导与控制",
+    "https://doi.org/10.15982/j.issn.2096-9287.2023.20220046"
+  ],
+  "landing": [
+    "国家航天局 · 天问一号首批火星着陆影像",
+    "https://www.cnsa.gov.cn/n6759533/c6812126/content.html"
+  ],
+  "four": [
+    "Gonthier · 四色定理的机器核验证明",
+    "https://www.microsoft.com/en-us/research/wp-content/uploads/2012/10/4colproof.pdf"
+  ],
+  "wingPlot": [
+    "放大近邻图 · 论文图 1A",
+    "https://repository.essex.ac.uk/25754/1/Deep%20learning%20on%20butterfly%20phenotypes%20tests%20evolutions%20oldest%20mathematical%20model.pdf#page=3"
+  ],
+  "wings": [
+    "Hoyal Cuthill 等 · 图 1、2、4（2019，CC BY-NC 4.0，局部）",
+    "https://doi.org/10.1126/sciadv.aaw4967"
+  ],
+  "music": [
+    "DeepMind · Perceiver AR 音乐生成",
+    "https://deepmind.google/blog/perceiver-ar-general-purpose-long-context-autoregressive-generation/"
+  ],
+  "magenta": [
+    "Magenta · 项目发起说明（2016）",
+    "https://magenta.tensorflow.org/blog/2016/06/01/welcome-to-magenta"
+  ],
+  "surveillance": [
+    "美国疾控中心 · 全国变体占比监测（2022）",
+    "https://www.cdc.gov/mmwr/volumes/71/wr/mm7106a4.htm"
+  ],
+  "arm": [
+    "Chen 等 · 增强现实病理显微镜（2019）",
+    "https://www.nature.com/articles/s41591-019-0539-7"
+  ],
+  "dice": [
+    "Hook · 十八世纪的音乐骰子游戏",
+    "https://mtosmt.org/issues/mto.07.13.4/mto.07.13.4.hook.html"
+  ],
+  "diceHistory": [
+    "Hedges · 欧洲音乐骰子游戏史",
+    "https://doi.org/10.1093/ml/59.2.180"
+  ],
+  "mozartEdition": [
+    "《音乐骰子游戏》谱本（约 1793 年）",
+    "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/576117920A28E696D50D9221A8EDD054/S1478570624000344a.pdf/mozart_andas_ai.pdf#page=4"
+  ],
+  "hiller": [
+    "伊利诺伊大学 · 希勒生平",
+    "https://distributedmuseum.illinois.edu/exhibit/lejaren-hiller/"
+  ],
+  "paintMusic": [
+    "Magenta · 用画笔演奏",
+    "https://magenta.withgoogle.com/paint-with-music"
+  ],
+  "studio": [
+    "Magenta Studio · 音乐创作工具",
+    "https://magenta.tensorflow.org/studio-announce"
+  ],
+  "illiac": [
+    "伊利诺伊大学 · 《伊利亚克组曲》档案",
+    "https://distributedmuseum.illinois.edu/exhibit/illiac-suite/"
+  ],
+  "rxnTable": [
+    "作者预印本 · 表 1 的同集对照",
+    "https://doi.org/10.26434/chemrxiv.9897365.v4"
+  ],
+  "astro": [
+    "González 等 · YOLO 星系检测，图 5",
+    "https://arxiv.org/abs/1809.01691"
+  ],
+  "prevention": [
+    "NCI · HPV 预防性疫苗",
+    "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-vaccine-fact-sheet"
+  ],
+  "vaccines": [
+    "NCI · 治疗性癌症疫苗",
+    "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/cancer-treatment-vaccines"
+  ],
+  "cart": [
+    "NCI · CAR-T 细胞与靶抗原",
+    "https://www.cancer.gov/about-cancer/treatment/research/car-t-cells"
+  ],
+  "counterexample": [
+    "Wagner · 用学习算法搜索图论反例",
+    "https://arxiv.org/abs/2104.14516"
+  ],
+  "rfi": [
+    "Kerrigan 等 · 射电频率干扰识别",
+    "https://doi.org/10.1093/mnras/stz1865"
+  ],
+  "deepnovo": [
+    "Tran 等 · 新生抗原候选识别",
+    "https://www.nature.com/articles/s42256-020-00260-4"
+  ],
+  "pinna": [
+    "Yin 与 Müller · 仿生耳定位实验",
+    "https://www.nature.com/articles/s42256-021-00330-1"
+  ],
+  "doppler": [
+    "OpenStax · 多普勒效应与波峰间距",
+    "https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect"
+  ],
+  "batMethods": [
+    "作者学位论文 · 实验方法与网络结构",
+    "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/927eb889-00c8-4335-9676-dad8da6ddaf6/content#page=53"
+  ],
+  "hearing": [
+    "OpenStax · 人耳怎样定位声音",
+    "https://openstax.org/books/introduction-behavioral-neuroscience/pages/7-3-how-does-the-brain-process-acoustic-information"
+  ],
+  "batMotion": [
+    "耳廓运动与频移实验",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6589661/"
+  ],
+  "batSpeed": [
+    "捕食末段的叫声记录",
+    "https://pubmed.ncbi.nlm.nih.gov/21960635/"
+  ],
+  "batBuzz": [
+    "科罗拉多大学出版社 · 捕食末段的发声速率",
+    "https://upcolorado.com/media/acfupload/TOCandIntro_bats2.pdf#page=37"
+  ],
+  "longEar": [
+    "布里斯托大学 · 褐长耳蝠",
+    "https://www.bio.bris.ac.uk/research/bats/britishbats/batpages/brownlongeared.htm"
+  ],
+  "pinnaShape": [
+    "马蹄蝠耳廓形变测量",
+    "https://digitalcommons.usf.edu/kip_articles/1621/"
+  ],
+  "batAngles": [
+    "作者学位论文 · 实验指标比较",
+    "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/927eb889-00c8-4335-9676-dad8da6ddaf6/content#page=61"
+  ],
+  "catEars": [
+    "猫转动耳廓的定位研究",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4725098/"
+  ],
+  "dream": [
+    "Google Research · Inceptionism",
+    "https://research.google/blog/inceptionism-going-deeper-into-neural-networks/"
+  ],
+  "conjecture": [
+    "Raayoni 等 · 拉马努金机器",
+    "https://www.nature.com/articles/s41586-021-03229-4"
+  ],
+  "microscope": [
+    "Wang 等 · GVTNet 增强显微镜",
+    "https://www.nature.com/articles/s42256-020-00283-x"
+  ],
+  "fluorescence": [
+    "Christiansen 等 · 虚拟荧光标记",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309178/"
+  ],
+  "living": [
+    "Brainoware · Nature Electronics",
+    "https://doi.org/10.1038/s41928-023-01069-w"
+  ],
+  "touch": [
+    "DYNAP-SE · 触觉编码实验",
+    "https://www.nature.com/articles/s41467-026-68858-7"
+  ],
+  "digital": [
+    "Google · Ironwood TPU",
+    "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/"
+  ],
+  "analog": [
+    "ALBERT 模拟存内推理",
+    "https://www.nature.com/articles/s41467-025-63794-4"
+  ]
+}

@@ -1,0 +1,1447 @@
+/* Shared presentation for the four parts and the independent reading modes. */
+.course-v12 {
+  --course-paper: #faf8f2;
+  --course-ink: #203e42;
+  --course-muted: #46616a;
+  --course-accent: #087f7c;
+  --course-line: #c9d9d3;
+  --course-panel: #edf3ef;
+  --course-stage: #dfe6e5;
+  --course-side: #102c43;
+  --course-type: "PingFang SC", "Source Han Sans SC", "Microsoft YaHei", Arial, sans-serif;
+  --course-display: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --course-inset: clamp(22px, 2.45vw, 44px);
+  --course-top: clamp(19px, 3vh, 30px);
+  --course-bottom: clamp(14px, 2vh, 22px);
+  --course-anchor: 16px;
+  --course-toolbar-height: 62px;
+}
+
+@media screen {
+  .course-v12 body {
+    background: var(--course-stage);
+    color: var(--course-ink);
+    font-family: var(--course-type);
+  }
+
+  .course-v12 .sidebar { background: var(--course-side); }
+
+  .course-v12 :is(main, .sidebar, .frontier-toolbar) a:focus-visible {
+    outline: 2px solid var(--course-accent);
+    outline-offset: 3px;
+  }
+
+  .course-v12 .sidebar a:focus-visible { outline-color: #b9d7dc; }
+
+  /* A page grows with its contents. Shorter pages share a common footer baseline. */
+  .course-v12 main section.v4-page {
+    scroll-margin-top: var(--course-anchor);
+    padding: var(--course-top) var(--course-inset) var(--course-bottom) !important;
+    margin-block: 16px;
+    background: var(--course-paper) !important;
+    color: var(--course-ink);
+    column-gap: 0;
+    row-gap: 0;
+  }
+
+  .course-v12 main section.v4-page > .v4-kicker {
+    margin: 0 0 7px !important;
+    color: var(--course-muted);
+    font: 500 14px/1.4 var(--course-type);
+    letter-spacing: .02em;
+  }
+
+  .course-v12 main section.v4-page > h2 {
+    margin: 0 0 clamp(12px, 2vh, 20px) !important;
+    color: var(--course-ink);
+    font: 600 clamp(25px, 3.8vh, 37px)/1.21 var(--course-display) !important;
+    letter-spacing: normal;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+    flex-shrink: 0;
+  }
+
+  .course-v12 main section.v4-page > :is(.application-lead, .part2-lead, .source-network-lead, .neural-lead) {
+    color: var(--course-muted);
+    margin-block: 0 12px !important;
+    line-height: 1.45;
+    padding-block: 0;
+  }
+
+  .course-v12 main section.v4-page :is(figcaption, .fr-panel figcaption) {
+    color: var(--course-muted);
+    line-height: 1.4;
+  }
+
+  .course-v12 main section.v4-page > footer {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 0 10px;
+    margin: auto 0 0 !important;
+    padding: 6px 0 0 !important;
+    min-height: 42px;
+    border-top: 1px solid var(--course-line);
+    color: var(--course-muted);
+    font: 500 14px/1.35 var(--course-type);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .course-v12 main section.v4-page > footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--course-ink);
+    text-underline-offset: .19em;
+  }
+
+  .course-v12 main section.v4-page > footer a:hover,
+  .course-v12 main section.v4-page > footer a:focus-visible {
+    color: var(--course-accent);
+    background: var(--course-panel);
+  }
+
+  .course-v12 main section.v4-page > footer .course-prev { grid-area: 1 / 1; justify-self: start; }
+  .course-v12 main section.v4-page > footer .course-page-number { grid-area: 1 / 2; text-align: center; }
+  .course-v12 main section.v4-page > footer .course-next { grid-area: 1 / 3; justify-self: end; }
+
+  .course-v12 .frontiers-only .v4-page { --course-anchor: var(--course-toolbar-height); }
+  .course-v12:fullscreen .frontiers-only .v4-page { --course-anchor: 12px; }
+
+  .course-v12 .v4-page :is(.fr-panel .fr-art, .fr-exhibit, .application-figure, .application-notes, .app-assess-panel, .graphai-part3-card) {
+    border-color: var(--course-line);
+    border-radius: 10px;
+  }
+
+  .course-v12 .v4-page :is(.fr-exhibit, .application-figure, .application-notes, .app-assess-panel, .graphai-part3-card) {
+    background-color: var(--course-panel);
+  }
+
+  /* Arrange parallel figures and their captions independently from the notes. */
+  .course-v12 .fr-gallery { align-items: start; }
+  .course-v12 .fr-notes > div { border-color: var(--course-line); }
+}
+
+@media screen and (min-width: 1051px) {
+  .course-v12 main section.v4-page {
+    min-height: calc(100svh - var(--course-anchor) - 14px) !important;
+    max-inline-size: 1680px;
+    margin-inline: auto;
+  }
+
+  .course-v12 .frontiers-only main { padding-top: var(--course-toolbar-height); }
+  .course-v12:fullscreen .frontiers-only main { padding-top: 0; }
+}
+
+@media screen and (max-width: 1050px) {
+  .course-v12 main section.v4-page { min-height: 0 !important; }
+  .course-v12 main section.v4-page > h2 { font-size: clamp(24px, 3.7vw, 32px) !important; }
+}
+
+@media screen and (max-width: 760px) {
+  .course-v12 { --course-inset: clamp(13px, 4vw, 24px); }
+
+  .course-v12 main section.v4-page > footer {
+    column-gap: 4px;
+    font-size: 13px;
+  }
+
+  .course-v12 main section.v4-page > footer a {
+    padding-inline: 3px;
+  }
+
+  .course-v12 .frontiers-only .v4-page { --course-anchor: 106px; }
+  .course-v12 .frontiers-only main { padding: 0 8px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-v12 { scroll-behavior: auto; }
+}
+
+@media screen {
+  .course-v12 main section.v4-page > .v4-kicker { margin-bottom: 6px !important; }
+
+  .course-v12 #v4-p023 .logic-timeline figcaption {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    min-height: 0;
+    color: var(--course-muted);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .course-v12 #v4-p038 .v4-figs > figure {
+    width: min(250px, 100%);
+  }
+}
+
+@media screen and (min-width: 1051px) and (max-height: 950px) {
+  .course-v12 {
+    --course-top: 20px;
+    --course-bottom: 15px;
+  }
+
+  .course-v12 main section.v4-page > h2 { margin-bottom: 12px !important; }
+
+  .course-v12 .v4-page :is(.app-assess-panel, .app-assess-step, .app-assess-takeaway) {
+    padding: 8px 12px;
+  }
+  .course-v12 .v4-page .app-assess-panel { gap: 7px; }
+  .course-v12 .v4-page .app-assess-grid { gap: 12px; }
+  .course-v12 .v4-page .app-assess-panel :is(p, .app-assess-step),
+  .course-v12 .v4-page :is(.app-assess-table, .app-assess-takeaway) {
+    font-size: clamp(16px, 1.25vw, 18px) !important;
+    line-height: 1.4 !important;
+  }
+  .course-v12 .v4-page .app-assess-panel h3 { font-size: 21px !important; margin-bottom: 2px; }
+  .course-v12 .v4-page .app-assess-table :is(th, td) { padding: 6px 8px; }
+  .course-v12 .v4-page .app-assess-sources {
+    font-size: 14px !important;
+    line-height: 1.35;
+    margin-block: 6px !important;
+  }
+  .course-v12 .app-assess-page > .assessment-content { padding-block: 5px; }
+
+  .course-v12 #v4-p023 .logic-timeline { gap: 8px 20px; }
+  .course-v12 #v4-p023 .logic-timeline .time-item p { font-size: 18px; line-height: 1.42; }
+  .course-v12 #v4-p023 .logic-timeline figure img {
+    height: clamp(100px, 15vh, 135px);
+    margin-block: 5px 8px;
+  }
+  .course-v12 #v4-p023b .time-item p { font-size: 17px; line-height: 1.42; }
+  .course-v12 #v4-p023b img { max-height: min(28vh, 220px); object-fit: contain; }
+  .course-v12 :is(#v4-p029a, #v4-p029b) .part-one-content p {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+  }
+
+  .course-v12 #v7-hidden-multi-loss .multi-loss-notes article { padding: 7px 10px; }
+  .course-v12 #v7-hidden-multi-loss .multi-loss-notes p { font-size: 16px; line-height: 1.36; }
+  .course-v12 #v7-hidden-multi-loss .multi-loss-formula { font-size: 18px; }
+  .course-v12 #v7-p033 .neural-biology-history article { padding: 5px 7px; }
+  .course-v12 #v7-p033 .neural-biology-history :is(span, small) { line-height: 1.28; }
+  .course-v12 #v7-p033 .neural-mapping-table { font-size: 15px; }
+  .course-v12 #v7-p033 :is(.neural-and-example, .neural-explain, .neural-threshold p, .neural-model-caveat) {
+    margin-block: 4px;
+    padding-block: 4px;
+  }
+  .course-v12 #v7-p034 .neural-xor-chart svg { height: min(33vh, 315px); }
+  .course-v12 #v7-p034c .neural-bp-layout { margin-top: 2px; }
+  .course-v12 #v7-p034c .neural-training-flow p,
+  .course-v12 #v7-p034c .neural-mlp-config { line-height: 1.32; }
+  .course-v12 #v7-p034c .neural-architecture-card svg { height: 116px; }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-detail svg { height: min(43vh, 370px); }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-timeline span { font-size: 16px; }
+  .course-v12 #v7-p039 .paper-structure-panel img { height: 100px; }
+  .course-v12 #v7-p039 .paper-structure-panel:nth-child(2) img { height: min(19vh, 165px); }
+  .course-v12 #v7-p039 .deep17-milestones li { padding-block: 5px; }
+  .course-v12 #v7-p039 .deep17-layout article p { font-size: 16px; line-height: 1.36; }
+  .course-v12 #v7-p040 .embedding-comparison img { max-height: min(20vh, 180px); object-fit: contain; }
+  .course-v12 #v7-p040b .seq2seq-figure svg { height: min(14vh, 126px); }
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps article { padding: 7px 9px; }
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps p { font-size: 16px; line-height: 1.36; margin-block: 4px; }
+  .course-v12 #v7-p041b .self-attention-figure svg { max-height: min(22vh, 200px); }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .deep17-layout :is(svg, img) {
+    height: min(26vh, 235px);
+    max-height: 235px;
+    object-fit: contain;
+  }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps { gap: 4px; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps > div { padding-block: 5px; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps p { font-size: 16px; line-height: 1.35; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .sequence-research li { padding: 6px 8px; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .sequence-research span { font-size: 14px; line-height: 1.32; }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .late-media { height: min(23vh, 205px); }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-notes p { font-size: 16px; line-height: 1.4; }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) :is(.challenge-supplement, .challenge-key-pair, .challenge-status) {
+    margin-top: 6px;
+    padding-block: 7px;
+  }
+  .course-v12 .frontier-lesson .fr-body { padding-block: 7px; gap: 13px; }
+  .course-v12 .frontier-lesson .fr-notes { gap: 12px; }
+  .course-v12 .frontier-lesson .fr-panel figcaption { font-size: 16px; padding-top: 7px; }
+  .course-v12 .frontier-lesson .fr-panel .fr-art { padding: 8px; }
+  .course-v12 .frontier-lesson .fr-panel .fr-art > :is(svg, img) { height: min(24vh, 225px); }
+  .course-v12 .frontier-lesson .fr-single .fr-panel .fr-art > :is(svg, img) { height: min(33vh, 300px); }
+}
+
+@media screen and (max-width: 760px) {
+  .course-v12 { --course-inset: clamp(13px, 4vw, 24px); }
+  .course-v12 .final-boundary-page .final-boundary-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media screen {
+  .course-v12 #v4-p038 .v4-figs figcaption { width: 100%; }
+}
+
+@media screen and (min-width: 1051px) and (max-height: 950px) {
+  .course-v12 #v4-p038 .award-list article { padding: 9px 10px; }
+  .course-v12 #v7-p033 .neural-origin-content { padding: 7px 10px; }
+  .course-v12 #v7-p033 .neural-mapping-table { line-height: 1.28; }
+  .course-v12 #v7-p033 :is(td, th) { padding: 3px 6px; }
+  .course-v12 #v7-p033 .neural-and-example .neural-equation span { line-height: 1.3; }
+  .course-v12 #v7-p033 .neural-threshold p,
+  .course-v12 #v7-p033 .neural-model-caveat,
+  .course-v12 #v7-p033 .neural-explain { font-size: 15px !important; line-height: 1.32 !important; }
+  .course-v12 #v7-p033 .neural-threshold { padding: 7px 10px; }
+  .course-v12 #v7-p033 .neural-biology-history b { font-size: 15px; }
+  .course-v12 #v7-p033 .neural-biology-history small { font-size: 12px; line-height: 1.25; }
+  .course-v12 #v7-p034 .neural-steps article { padding: 7px 9px; }
+  .course-v12 #v7-p034 .perceptron-explainer .perceptron-unit { height: 70px; }
+  .course-v12 #v7-p034c .neural-framework-grid pre { height: min(18vh, 165px); }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-detail > :is(figure, article) {
+    padding: 11px 12px;
+  }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-detail h3 { margin-bottom: 8px; }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-timeline { gap: 6px; }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-timeline li { padding: 6px 9px; }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-timeline b { font-size: 17px; margin-bottom: 2px; }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036b) .source-network-timeline span { line-height: 1.32; }
+  .course-v12 #v7-p039 .deep17-milestones span { font-size: 14px; line-height: 1.31; }
+  .course-v12 #v7-p041b .self-attention-figure { padding-block: 4px; }
+  .course-v12 #v7-p042b .deep17-layout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+  .course-v12 #v7-p042b .source-network-summary { margin-block: 5px; padding-block: 6px; }
+  .course-v12 #v7-p042b .learning-principle-steps { padding: 9px 12px; }
+
+  .course-v12 #v7-p046 .llm-lead { font-size: 19px; line-height: 1.43; margin-bottom: 12px; }
+  .course-v12 #v7-p046 .llm-timeline { gap: 16px; margin-bottom: 12px; }
+  .course-v12 #v7-p046 .llm-timeline :is(time, b) { margin-bottom: 4px; }
+  .course-v12 #v7-p046 .llm-timeline span { font-size: 16px; line-height: 1.42; }
+  .course-v12 #v7-p046 .llm-gpt-panel { padding: 12px 16px; }
+  .course-v12 #v7-p049b .agent-original-figure { height: min(29vh, 245px); }
+  .course-v12 #v7-p049b .agent-role-row article { padding: 7px 9px; }
+  .course-v12 #v7-p050b .late-history li { padding-block: 5px; }
+
+  .course-v12 #v9-speech-ppt-3 .speech-source-body {
+    height: auto !important;
+    min-height: 0;
+  }
+  .course-v12 #v9-speech-ppt-3 .speech-source-images {
+    align-self: center;
+    height: min(52vh, 490px);
+  }
+  .course-v12 #v9-speech-ppt-3 .speech-source-text li {
+    font-size: clamp(17px, 1.24vw, 20px);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .course-v12 #v4-p038 .v4-body.with-fig { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media screen {
+  .course-v12 #v4-p014 .brain-capacity-note li { white-space: normal; }
+}
+
+@media screen and (min-width: 1051px) and (max-height: 950px) {
+  .course-v12 #v4-p023 .logic-timeline::before {
+    right: calc((100% - 60px) / 4 - 12px);
+  }
+
+  .course-v12 #v7-p033 .neural-lead { margin-bottom: 7px !important; }
+  .course-v12 #v7-p033 .neural-biology-history { gap: 5px; margin-bottom: 3px; }
+  .course-v12 #v7-p033 .neural-origin-content h3 { margin-bottom: 4px; }
+  .course-v12 #v7-p033 .neural-origin-layout {
+    grid-template-columns: minmax(0, .87fr) minmax(0, 1.33fr);
+  }
+  .course-v12 #v7-p033 .neural-origin-visuals figure { padding: 5px; }
+  .course-v12 #v7-p033 .neural-origin-visuals figure img { height: min(12vh, 105px); }
+  .course-v12 #v7-p033 .neural-and-example .neural-threshold p { margin-block: 2px; padding-block: 0; }
+  .course-v12 #v7-p033 .neural-and-example .neural-equation { margin-block: 2px; }
+  .course-v12 #v7-p033 .neural-explain { margin-block: 2px; padding-block: 5px; }
+  .course-v12 #v7-p042b .learning-principle-steps > div { padding-block: 3px; }
+  .course-v12 #v7-p046 .llm-gpt-panel { padding-block: 7px; }
+  .course-v12 #v7-p046 .llm-gpt-heading { margin-bottom: 6px; }
+  .course-v12 #v7-p046 .llm-timeline time { font-size: 24px; }
+  .course-v12 #v7-p046 .llm-timeline b { font-size: 17px; }
+  .course-v12 #v9-speech-ppt-3 .speech-demo canvas {
+    width: min(100%, 81vh, 720px);
+    height: auto;
+    margin-inline: auto;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .course-v12 #v7-p029 .flow-arrow { width: max-content; justify-self: center; }
+  .course-v12 #v9-speech-ppt-9 .tts-applications {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .course-v12 #v9-speech-ppt-9 .tts-scene { min-width: 0; }
+  .course-v12 #v9-speech-ppt-9 .tts-scene > div > img {
+    max-height: 190px;
+    height: auto;
+  }
+}
+
+/* Keep the dense neuron overview legible in short laptop windows. */
+@media screen and (min-width: 1051px) and (max-width: 1350px) and (max-height: 850px) {
+  .course-v12 #v7-p033 .neural-lead {
+    font-size: 18px !important;
+    line-height: 1.34 !important;
+    margin-bottom: 6px !important;
+  }
+  .course-v12 #v7-p033 .neural-references {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin-block: 3px !important;
+  }
+  .course-v12 #v7-p033 .neural-model-caveat { margin-block: 2px; padding-block: 2px; }
+  .course-v12 #v7-p033 .neural-threshold { padding-block: 5px; }
+}
+
+@media screen {
+  /* The inherited 492×345 image has 98 px of clear space on the right
+     and 68 px below the artwork. Align its visible bounds with the caption. */
+  .course-v12 #v4-p045d .winter-original-figure img {
+    width: min(90%, 510px);
+    max-height: none;
+    margin-inline: auto;
+    margin-bottom: max(-70.5px, -12.44%);
+    translate: 9.96% 0;
+  }
+
+  .course-v12 #v4-p045d .winter-original-figure figcaption {
+    margin-top: 7px !important;
+    padding-top: 0 !important;
+  }
+}
+
+@media screen and (max-width: 1050px) {
+  .course-v12 #v4-p045d .winter-original-figure img {
+    width: min(83%, 510px);
+    margin-bottom: max(-70.5px, -11.47%);
+  }
+}
+
+/* These source layouts inherited fixed heights intended for desktop columns.
+   On narrow screens, reserve space for the longest column before the footer. */
+@media screen and (max-width: 1050px) {
+  .course-v12 #v9-app-21-1 .face-opening-body,
+  .course-v12 #v9-pptx-s18 .ppt-layout,
+  .course-v12 .speech-source-page .speech-source-body,
+  .course-v12 .v4-page .game-body {
+    flex: 0 0 auto;
+    height: auto !important;
+    min-height: 0;
+    grid-template-rows: auto;
+    margin-bottom: 12px;
+  }
+
+  .course-v12 #v9-app-21-1 .face-human-panel {
+    grid-template-rows: auto auto;
+  }
+
+  .course-v12 #v9-app-21-1 .face-source-pair svg {
+    height: min(17vh, 130px);
+  }
+
+  .course-v12 #v9-app-21-1 .face-human-figure {
+    min-height: 0;
+  }
+
+  .course-v12 :is(.speech-source-images, .game-pictures),
+  .course-v12 #v9-pptx-s18 .ppt-visuals {
+    align-self: center;
+    height: clamp(180px, 31vh, 275px);
+    min-height: 0;
+  }
+
+  .course-v12 .speech-source-page .speech-source-text {
+    min-height: 0;
+  }
+
+  .course-v12 :is(.game-text, .speech-source-text, #v9-pptx-s18 .ppt-points) li {
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+}
+
+/* Page 38: give the three main explanations the larger reading size. */
+@media screen {
+  .course-v12 #v4-p072 .v4-body.with-fig > div:first-child p {
+    font-size: clamp(19px, 1.85vw, 28px);
+    line-height: 1.55;
+    margin-bottom: .72em;
+    color: var(--course-ink);
+  }
+
+  .course-v12 #v4-p072 .v4-body.with-fig > div:first-child p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .course-v12 #v4-p072 .v4-body.with-fig {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+  }
+
+  .course-v12 #v4-p072 .v4-body.with-fig > div:first-child p {
+    font-size: clamp(22px, 1.85vw, 28px);
+  }
+}
+
+/* Keep the reading area stationary while the desktop table of contents opens. */
+@media screen and (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .course-v12 body:has(> .sidebar) {
+    --course-sidebar-rail: 18px;
+  }
+
+  .course-v12 body:has(> .sidebar) > main {
+    margin-left: var(--course-sidebar-rail);
+  }
+
+  /* The reclaimed width also allows this illustration to stay beside the text. */
+  .course-v12 body:has(> .sidebar) #v4-p045d .winter-original-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .course-v12 body > .sidebar {
+    transform: translateX(calc(var(--course-sidebar-rail) - 100%));
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .course-v12 body > .sidebar:is(:hover, :has(:focus-visible)) {
+    transform: translateX(0);
+    box-shadow: 8px 0 24px rgb(16 44 67 / 18%);
+  }
+
+  .course-v12 body:has(> .sidebar):not(:has(> .sidebar:is(:hover, :has(:focus-visible))))::before {
+    content: "";
+    position: fixed;
+    z-index: 31;
+    left: 5px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid #bad1d7;
+    border-right: 1px solid #bad1d7;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-v12 body > .sidebar { transition: none; }
+}
+
+/* Fruit example, pages 51–55. Keep diagrams and their controls together. */
+@media screen {
+  .course-v12 :is(.gradient-descent-layout, .multi-loss-layout, .final-boundary-layout,
+    .model-test-layout, .overfit-layout) {
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .course-v12 :is(.gradient-descent-figure, .multi-loss-figure,
+    .final-boundary-layout > figure, .overfit-figure) {
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .course-v12 :is(.gradient-descent-figure, .multi-loss-figure,
+    .final-boundary-layout > figure, .overfit-figure) > figcaption {
+    margin-top: 7px;
+    padding: 0 4px;
+    background: transparent;
+  }
+
+  .course-v12 #v7-ch12-4 .loss-surface-interactive {
+    height: clamp(340px, 64svh, 590px);
+    min-height: 0;
+  }
+
+  .course-v12 #v7-ch12-4 .loss-surface-interactive canvas { min-height: 0; }
+
+  .course-v12 #v7-hidden-multi-loss .multi-loss-layout { flex: 0 0 auto; }
+
+  .course-v12 #v7-hidden-multi-loss canvas {
+    height: clamp(320px, 59svh, 550px);
+    min-height: 0;
+    flex: 0 0 auto;
+  }
+
+  .course-v12 .multi-loss-figure > .multi-loss-controls { margin-top: 8px; }
+  .course-v12 .final-boundary-layout figure > .multi-loss-controls { margin-bottom: 8px; }
+
+  .course-v12 :is(.multi-loss-figure, .final-boundary-layout) .multi-loss-controls {
+    padding: 6px 10px;
+    gap: 4px 14px;
+  }
+
+  .course-v12 :is(.final-boundary-layout > figure, .overfit-figure) > svg {
+    height: auto;
+    max-height: 60svh;
+  }
+
+  .course-v12 .final-boundary-formula {
+    paint-order: stroke;
+    stroke: #f5f7f4;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+
+  .course-v12 :is(.gradient-descent-cards, .multi-loss-notes, .final-boundary-notes,
+    .model-test-cards, .overfit-notes) {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .course-v12 :is(.gradient-descent-cards, .multi-loss-notes, .final-boundary-notes,
+    .model-test-cards, .overfit-notes) > article {
+    min-height: 0;
+    padding: 10px 12px;
+  }
+
+  .course-v12 :is(#v7-ch12-4, #v7-hidden-multi-loss, #v7-ch12-6, #v7-ch12-5, #v7-ch12-overfit)
+    :is(.gradient-descent-cards, .multi-loss-notes, .final-boundary-notes, .model-test-cards, .overfit-notes) h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .course-v12 :is(#v7-ch12-4, #v7-hidden-multi-loss, #v7-ch12-6, #v7-ch12-5, #v7-ch12-overfit)
+    :is(.gradient-descent-cards, .multi-loss-notes, .final-boundary-notes, .model-test-cards, .overfit-notes) p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .course-v12 :is(#v7-ch12-6, #v7-hidden-multi-loss) .multi-loss-formula {
+    margin-block: 4px;
+    padding: 4px;
+    font-size: 18px;
+  }
+
+  .course-v12 .final-boundary-notes .ml-process-summary {
+    display: grid;
+    gap: 4px;
+  }
+
+  .course-v12 :is(.model-test-page, .overfit-page) > .model-test-opening {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .course-v12 .model-test-question {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .course-v12 .model-test-question > * { margin: 0; }
+  .course-v12 .model-test-question > :is(p, .question-case) { font-size: 16px; line-height: 1.45; }
+  .course-v12 .model-test-question > .question-case { margin: 0; }
+}
+
+@media screen and (min-width: 901px) {
+  .course-v12 #v7-ch12-4 .gradient-descent-layout,
+  .course-v12 .multi-loss-page .multi-loss-layout,
+  .course-v12 .final-boundary-page .final-boundary-layout,
+  .course-v12 .overfit-page .overfit-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+    gap: 16px;
+  }
+
+  .course-v12 #v7-ch12-4 .gradient-descent-cards,
+  .course-v12 .model-test-cards { grid-template-columns: minmax(0, 1fr); }
+
+  .course-v12 .model-test-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .course-v12 .model-test-question { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .course-v12 .model-test-question > :is(h3, p) { grid-column: 1 / -1; }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .course-v12 :is(#v7-ch12-4 .gradient-descent-layout, #v7-hidden-multi-loss .multi-loss-layout,
+    #v7-ch12-6 .final-boundary-layout) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(350px, 1fr);
+  }
+
+  .course-v12 :is(#v7-ch12-4 .gradient-descent-cards, #v7-hidden-multi-loss .multi-loss-notes,
+    #v7-ch12-6 .final-boundary-notes) > article {
+    padding: 7px 10px;
+  }
+
+  .course-v12 :is(#v7-ch12-4 .gradient-descent-cards, #v7-hidden-multi-loss .multi-loss-notes,
+    #v7-ch12-6 .final-boundary-notes) p {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
+
+@media screen and (min-width: 1101px) {
+  .course-v12 #v7-ch12-5 .model-test-cards > article { padding: 13px 14px; }
+  .course-v12 .model-test-question { padding: 18px; gap: 12px; }
+  .course-v12 .model-test-question > .question-case { padding: 14px; }
+}
+
+@media screen and (max-width: 900px) {
+  .course-v12 :is(.final-boundary-page .final-boundary-layout, .overfit-layout, .model-test-cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .course-v12 #v7-ch12-4 .loss-surface-interactive,
+  .course-v12 #v7-hidden-multi-loss canvas { height: clamp(300px, 76vw, 430px); }
+}
+
+/* Page 62. Give the reading text the space formerly used to stretch the panel. */
+@media screen {
+  .course-v12 #v7-p035-evolution {
+    --evolution-body-size: clamp(18px, min(1.45vw, 2.55svh), 22px);
+    --evolution-heading-size: clamp(20px, min(1.65vw, 2.95svh), 26px);
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-evolution-intro {
+    margin-bottom: 10px;
+    font-size: calc(var(--evolution-body-size) + 1px);
+    line-height: 1.45;
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle { margin: 0 0 12px; }
+
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle article {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    align-content: start;
+    gap: 6px 9px;
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle article > b,
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle h3 { margin: 0; }
+
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle p { grid-column: 1 / -1; }
+
+  .course-v12 #v7-p035-evolution :is(.strategy-ga-cycle h3, .strategy-evolution-development h3) {
+    font-size: var(--evolution-heading-size);
+    line-height: 1.25;
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-evolution-development {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 13px 15px;
+  }
+
+  .course-v12 #v7-p035-evolution :is(
+    .strategy-evolution-development > :is(h3, p),
+    .strategy-evolution-timeline, .strategy-evolution-frontiers
+  ) { margin: 0; }
+
+  .course-v12 #v7-p035-evolution :is(
+    .strategy-ga-cycle p, .strategy-evolution-development > p:not(.strategy-evolution-refs),
+    .strategy-evolution-timeline span, .strategy-evolution-frontiers span
+  ) {
+    font-size: var(--evolution-body-size);
+    line-height: 1.38;
+  }
+
+  .course-v12 #v7-p035-evolution :is(.strategy-evolution-timeline, .strategy-evolution-frontiers) b {
+    font-size: calc(var(--evolution-body-size) + 1px);
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-evolution-frontiers { margin-bottom: 3px; }
+  .course-v12 #v7-p035-evolution .strategy-evolution-refs { font-size: 14px; }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .course-v12 #v7-p035-evolution { --course-top: 18px; }
+
+  .course-v12 #v7-p035-evolution .strategy-evolution-intro { line-height: 1.35; }
+
+  .course-v12 #v7-p035-evolution :is(.strategy-ga-cycle article, .strategy-evolution-development) {
+    padding-block: 8px;
+    gap: 6px;
+  }
+
+  .course-v12 #v7-p035-evolution :is(.strategy-evolution-timeline, .strategy-evolution-frontiers) span {
+    padding-block: 5px;
+    line-height: 1.3;
+  }
+
+  .course-v12 #v7-p035-evolution .strategy-evolution-refs { font-size: 13px; }
+}
+
+@media screen and (max-width: 640px) {
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle { flex-direction: column; }
+  .course-v12 #v7-p035-evolution .strategy-ga-cycle > i:not(:last-child) { transform: rotate(90deg); }
+  .course-v12 #v7-p035-evolution :is(.strategy-evolution-timeline, .strategy-evolution-frontiers) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pages 43–49. Readable text, with teaching figures sized independently of the cards. */
+@media screen {
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-3, #v7-ch10-4a, #v7-ch11-1, #v7-p024, #v7-ch12-1, #v7-ch12-2) {
+    --lesson-copy: clamp(18px, min(1.5vw, 2.7svh), 23px);
+    --lesson-heading: clamp(20px, 1.64vw, 26px);
+    --lesson-caption: clamp(15px, 1.2vw, 18px);
+  }
+
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-3, #v7-ch10-4a, #v7-ch11-1, #v7-p024, #v7-ch12-1, #v7-ch12-2)
+    > :is(.knowledge-opening, .framework-opening, .framework-contrast, .process-opening, .fruit-opening) {
+    max-width: none;
+    margin: 0 0 10px !important;
+    padding: 0;
+    font-size: calc(var(--lesson-copy) + 1px) !important;
+    line-height: 1.4 !important;
+  }
+
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-4a, #v7-ch11-1, #v7-ch12-1) > .chapter-note {
+    margin: 12px 0 8px;
+    padding: 9px 12px;
+    font-size: var(--lesson-copy);
+    line-height: 1.4;
+  }
+
+  .course-v12 :is(#v7-ch10-4a, #v7-ch11-1) > .page-references {
+    margin: 0 0 10px !important;
+    font-size: 15px;
+  }
+
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-4a) .knowledge-card-grid { gap: 12px; margin: 0; }
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-4a) .knowledge-card-grid article { min-height: 0; padding: 12px 14px; }
+
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-4a, #v7-ch11-1, #v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.knowledge-card-grid h3, .ml-samuel-story h3, .ml-samuel-profile h3,
+      .ml-framework-elements h3, .ml-process-steps h3, .fruit-learning-steps h3) {
+    margin: 0 0 5px;
+    font-size: var(--lesson-heading);
+    line-height: 1.25;
+  }
+
+  .course-v12 :is(#v7-ch10-2, #v7-ch10-4a, #v7-ch11-1, #v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.knowledge-card-grid p, .ml-samuel-story p, .ml-framework-elements p, .ml-process-steps p, .fruit-learning-steps p) {
+    font-size: var(--lesson-copy);
+    line-height: 1.38;
+  }
+
+  .course-v12 #v7-ch10-2 {
+    --lesson-copy: clamp(20px, min(1.85vw, 3.3svh), 28px);
+    --lesson-heading: clamp(22px, 1.85vw, 28px);
+  }
+
+  .course-v12 #v7-ch10-3 { --knowledge-art-height: clamp(165px, 29svh, 265px); }
+
+  .course-v12 #v7-ch10-3 .knowledge-representation-table :is([role="cell"], [role="columnheader"]) {
+    padding: 8px 10px;
+    font-size: var(--lesson-copy);
+    line-height: 1.35;
+  }
+
+  .course-v12 #v7-ch10-3 .knowledge-representation-table code { white-space: normal; }
+  .course-v12 #v7-ch10-3 .knowledge-representation-visuals { gap: 12px; margin-block: 12px; }
+  .course-v12 #v7-ch10-3 .knowledge-representation-figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .course-v12 #v7-ch10-3 .knowledge-representation-figure > img {
+    height: auto;
+    max-height: var(--knowledge-art-height);
+  }
+
+  .course-v12 #v7-ch10-3 .expert-system-visual {
+    width: min(100%, calc(var(--knowledge-art-height) * 2039 / 771));
+    height: auto;
+    max-height: none;
+    aspect-ratio: 2039 / 771;
+    margin-inline: auto;
+  }
+
+  .course-v12 #v7-ch10-3 .expert-system-visual img { display: block; height: auto; max-height: none; }
+  .course-v12 #v7-ch10-3 .expert-system-node { font-size: clamp(12px, 1.1vw, 17px); }
+  .course-v12 #v7-ch10-3 .expert-system-node--patient { left: 14%; top: 83%; }
+  .course-v12 #v7-ch10-3 .expert-system-node--inference { left: 45%; top: 52%; }
+  .course-v12 #v7-ch10-3 .expert-system-node--knowledge { left: 66%; top: 52%; }
+  .course-v12 #v7-ch10-3 .expert-system-node--expert { left: 88%; top: 83%; }
+
+  .course-v12 :is(#v7-ch10-3, #v7-ch11-1, #v7-p024, #v7-ch12-1, #v7-ch12-2) figure figcaption {
+    background: transparent;
+    font-size: var(--lesson-caption) !important;
+    line-height: 1.35;
+  }
+
+  .course-v12 #v7-ch10-3 .knowledge-representation-figure figcaption b { font-size: inherit; }
+
+  .course-v12 #v7-ch11-1 .ml-samuel-layout { gap: 12px; }
+  .course-v12 #v7-ch11-1 :is(.ml-samuel-story, .ml-samuel-profile) { padding: 11px 12px; align-self: start; }
+  .course-v12 #v7-ch11-1 .ml-samuel-mechanism { margin-top: 10px; gap: 8px; }
+  .course-v12 #v7-ch11-1 .ml-samuel-mechanism > div { padding: 8px; }
+  .course-v12 #v7-ch11-1 .ml-samuel-mechanism b { margin-bottom: 3px; font-size: var(--lesson-copy); }
+  .course-v12 #v7-ch11-1 .ml-samuel-mechanism span { display: block; font-size: var(--lesson-caption); line-height: 1.35; }
+  .course-v12 #v7-ch11-1 .ml-samuel-visual-pair { margin-bottom: 5px; gap: 8px; }
+  .course-v12 #v7-ch11-1 .ml-samuel-profile img { height: clamp(135px, 23svh, 215px); }
+  .course-v12 #v7-ch11-1 .ml-samuel-profile > p { font-size: var(--lesson-caption); line-height: 1.35; }
+  .course-v12 #v7-ch11-1 .ml-samuel-bio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px 12px;
+  }
+  .course-v12 #v7-ch11-1 .ml-samuel-bio br { display: none; }
+  .course-v12 #v7-ch11-1 .ml-samuel-profile .ml-samuel-award { margin-top: 7px; padding-top: 7px; }
+
+  .course-v12 :is(#v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.ml-framework-layout, .ml-process-layout, .fruit-learning-layout) {
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 10px;
+  }
+
+  .course-v12 :is(#v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.ml-framework-elements, .ml-process-steps, .fruit-learning-steps) { gap: 10px; }
+
+  .course-v12 :is(#v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.ml-framework-elements, .ml-process-steps, .fruit-learning-steps) article {
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .course-v12 :is(#v7-ch12-1, #v7-ch12-2) :is(.ml-process-steps, .fruit-learning-steps) article {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: baseline;
+    gap: 5px 8px;
+  }
+
+  .course-v12 :is(#v7-ch12-1, #v7-ch12-2) :is(.ml-process-steps, .fruit-learning-steps) article > div { display: contents; }
+  .course-v12 :is(#v7-ch12-1, #v7-ch12-2) :is(.ml-process-steps, .fruit-learning-steps) article > span {
+    font-size: var(--lesson-heading);
+  }
+  .course-v12 :is(#v7-ch12-1, #v7-ch12-2) :is(.ml-process-steps, .fruit-learning-steps) h3 { margin: 0; }
+  .course-v12 :is(#v7-ch12-1, #v7-ch12-2) :is(.ml-process-steps, .fruit-learning-steps) p { grid-column: 1 / -1; }
+  .course-v12 #v7-ch12-2 .model-formula {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0;
+    font-size: 1.09em;
+  }
+
+  .course-v12 :is(.ml-framework-figure, .ml-process-figure, .fruit-training-figure) {
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    padding: 8px;
+  }
+
+  .course-v12 #v7-p024 .ml-framework-diagram {
+    width: min(100%, 64svh);
+    min-height: 0;
+    margin-inline: auto;
+  }
+
+  .course-v12 #v7-p024 .ml-framework-diagram img {
+    position: static;
+    display: block;
+    width: 100%;
+    transform: none;
+  }
+
+  .course-v12 #v7-p024 .framework-node { font-size: clamp(13px, 1.2vw, 18px); }
+  .course-v12 #v7-p024 .framework-node--knowledge { left: 50%; top: 23%; }
+  .course-v12 #v7-p024 .framework-node--algorithm { left: 21%; top: 55%; }
+  .course-v12 #v7-p024 .framework-node--model { left: 51%; top: 55%; }
+  .course-v12 #v7-p024 .framework-node--goal { left: 84%; top: 55%; }
+  .course-v12 #v7-p024 .framework-node--data { left: 51%; top: 82%; }
+
+  .course-v12 :is(.ml-process-figure, .fruit-training-figure) img { height: auto; max-height: min(51svh, 460px); }
+}
+
+@media screen and (min-width: 901px) {
+  .course-v12 #v7-ch12-1 { --lesson-copy: clamp(19px, min(1.6vw, 2.9svh), 24px); }
+  .course-v12 #v7-ch11-1 .ml-samuel-layout { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); }
+  .course-v12 :is(#v7-p024, #v7-ch12-1, #v7-ch12-2)
+    :is(.ml-framework-layout, .ml-process-layout, .fruit-learning-layout) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .course-v12 #v7-ch10-3 { --knowledge-art-height: 26svh; }
+  .course-v12 #v7-ch11-1 .ml-samuel-profile img { height: 145px; }
+  .course-v12 #v7-ch12-2 .fruit-learning-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media screen and (max-width: 640px) {
+  .course-v12 #v7-ch10-3 .knowledge-representation-row > * { padding-block: 5px; }
+  .course-v12 #v7-ch10-3 .knowledge-representation-row { padding-block: 6px; }
+  .course-v12 #v7-ch10-3 .knowledge-representation-visuals { margin-inline: 0; }
+  .course-v12 :is(.ml-framework-elements, .ml-process-steps, .fruit-learning-steps) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pages 50–94: reading text, supporting detail, and figures have separate sizing. */
+@media screen {
+  .course-v12 {
+    --lecture-reading: clamp(16px, 1.37vw, 21px);
+    --lecture-detail: clamp(15px, 1.2vw, 18px);
+    --lecture-caption: clamp(14px, 1.12vw, 17px);
+  }
+
+  .course-v12 :is(#v7-ch12-3, #v7-ch13-overview, #v7-p029, #v7-p030, #v7-ch13-rl, #v7-p033-ismap, #v7-p034-bayes-connection)
+    :is(.fruit-viz-step span, .fruit-viz-step strong, .learning-method-opening, .learning-method-card .method-question,
+      .learning-method-card dl, .supervised-stage p, .learning-insight, .learning-detail-card p,
+      .strategy-opening, .strategy-school-card p, .strategy-compare-card p, .strategy-clarifier) {
+    font-size: var(--lecture-reading);
+    line-height: 1.4;
+  }
+
+  .course-v12 #v7-ch12-3 :is(.fruit-viz-step b, .fruit-step-controls button, .fruit-step-controls output) {
+    font-size: var(--lecture-detail);
+  }
+
+  .course-v12 #v7-ch12-3 .fruit-viz-values { gap: 6px; }
+  .course-v12 #v7-ch12-3 .fruit-viz-values article { padding: 5px 9px; }
+  .course-v12 #v7-ch12-3 .fruit-viz-layout { align-items: start; margin-bottom: 10px; }
+  .course-v12 #v7-ch12-3 .fruit-boundary-chart svg { height: min(59svh, 510px); }
+  .course-v12 #v7-ch13-overview .learning-method-card .method-question { min-height: 0; margin-block: 6px; }
+  .course-v12 #v7-ch13-overview .learning-method-card h3 { font-size: clamp(20px, 1.6vw, 24px); }
+  .course-v12 #v7-ch13-overview .learning-method-card dl { row-gap: 5px; }
+  .course-v12 #v7-ch13-overview .learning-method-card img { height: clamp(140px, 19svh, 172px); }
+  .course-v12 #v7-ch13-overview .learning-method-takeaway { font-size: var(--lecture-detail); }
+  .course-v12 #v7-p029 .supervised-stage h3 { margin-bottom: 8px; }
+  .course-v12 #v7-p029 .supervised-stage p { margin-top: 8px; }
+
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) .learning-detail-layout { flex: 0 0 auto; align-items: start; gap: 12px; }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) .learning-detail-copy { gap: 9px; }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) .learning-detail-card { flex: 0 0 auto; padding: 11px 13px; }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) .learning-detail-card h3 { margin-bottom: 5px; }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) .learning-detail-figure img { height: min(45svh, 390px); }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) :is(.learning-detail-steps, .rl-learning-steps) { margin-block: 8px; }
+  .course-v12 :is(#v7-p030, #v7-ch13-rl) :is(.learning-detail-steps, .rl-learning-steps) > div {
+    padding: 6px 8px;
+    font-size: var(--lecture-detail);
+    line-height: 1.33;
+  }
+
+  .course-v12 :is(#v7-p033-ismap, #v7-p034-bayes-connection) :is(.strategy-school-card, .strategy-compare-card) {
+    justify-content: start;
+    padding: 12px 14px;
+  }
+
+  .course-v12 #v7-p034-bayes-connection .strategy-compare-card .strategy-compare-note { margin-top: 7px; padding-top: 6px; }
+  .course-v12 #v7-p034-bayes-connection .strategy-clarifier { margin-block: 10px; padding: 8px 12px; }
+  .course-v12 #v7-p034-bayes-connection .strategy-compare-flow { min-height: 0; }
+  .course-v12 #v7-p034 :is(.neural-steps article, .neural-history-strip article) { padding: 6px 9px; }
+  .course-v12 #v7-p034 :is(.neural-steps p, .neural-formula, .neural-history-strip p) {
+    font-size: var(--lecture-detail);
+    line-height: 1.32;
+  }
+  .course-v12 #v7-p034 .perceptron-explainer p { font-size: var(--lecture-detail) !important; line-height: 1.32 !important; }
+  .course-v12 #v7-p034b :is(.xor-detector-rules b, .xor-detector-rules span) { font-size: var(--lecture-detail); }
+  .course-v12 #v7-p034b .xor-stepper-controls :is(button, output) { font-size: var(--lecture-caption); }
+
+  .course-v12 :is(#v7-ch12-3, #v7-ch13-overview, #v7-p030, #v7-ch13-rl, #v7-p033-ismap, #v7-p034-bayes-connection)
+    figcaption { font-size: var(--lecture-caption); }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-detail {
+    flex: 0 0 auto;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-detail > :is(figure, article) {
+    padding: 10px 12px;
+  }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-detail svg { height: min(52svh, 420px); }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-timeline { gap: 6px; }
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-timeline li { padding: 5px 9px; }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b)
+    :is(.source-network-takeaway, .source-network-summary, .source-network-timeline b, .source-network-timeline span) {
+    font-size: var(--lecture-detail);
+    line-height: 1.35;
+  }
+
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.deep17-layout, .deep17-three) { gap: 12px; }
+  .course-v12 :is(.deep17-page, .deep18-page) .deep17-layout > :is(figure, article) { padding: 10px 12px; }
+  .course-v12 :is(.deep17-page, .deep18-page) .deep17-layout h3:not(:first-child) { margin-top: 10px; }
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.deep17-layout article p, .deep17-three p, .source-network-summary) {
+    font-size: var(--lecture-reading);
+    line-height: 1.38;
+  }
+
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.source-network-summary, .seq2seq-history-title, .sequence-history-title) {
+    margin-block: 8px 5px;
+  }
+
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.deep17-milestones, .sequence-research, .seq2seq-history) { gap: 7px; }
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.deep17-milestones, .sequence-research, .seq2seq-history) li { padding: 6px 8px; }
+  .course-v12 :is(.deep17-page, .deep18-page) :is(.deep17-milestones, .sequence-research, .seq2seq-history) :is(b, span) {
+    font-size: var(--lecture-detail);
+    line-height: 1.33;
+  }
+
+  .course-v12 :is(#v7-p039, #v7-p040b, #v7-p041c, #v7-p042, #v7-p042b)
+    :is(.deep17-milestones, .seq2seq-history, .sequence-research) :is(b, span) {
+    font-size: var(--lecture-detail);
+    line-height: 1.33;
+  }
+
+  .course-v12 #v7-p039 .deep17-layout article p { font-size: var(--lecture-reading); line-height: 1.38; }
+  .course-v12 #v7-p039 .deep17-milestones :is(b, span) { display: inline; }
+  .course-v12 #v7-p039 .deep17-milestones b { margin-inline-end: .45em; }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b, .deep17-page, .deep18-page) > .source-network-lead {
+    margin: 0 0 9px !important;
+    padding-block: 0;
+    font-size: var(--lecture-reading) !important;
+    line-height: 1.4 !important;
+  }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b, .deep17-page, .deep18-page) figcaption {
+    font-size: var(--lecture-caption);
+  }
+
+  .course-v12 #v7-p040 :is(.embedding-learning p, .embedding-learning ul, .embedding-followup) {
+    font-size: var(--lecture-detail);
+    line-height: 1.36;
+  }
+
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps article { padding: 8px 9px; }
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps p {
+    margin-block: 3px;
+    font-size: var(--lecture-reading);
+    line-height: 1.36;
+  }
+
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps { align-content: start; gap: 5px; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps > div { padding-block: 3px; }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .learning-principle-steps p {
+    margin-block: 3px;
+    font-size: var(--lecture-reading);
+    line-height: 1.36;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b, #v7-p046b, #v7-p049b, #v7-p050, #v7-p050b, #v7-p051)
+    :is(.late-background, .challenge-lead, .late-notes p, .challenge-supplement p, .challenge-key-pair p,
+      .challenge-status p, .rk-explanation, .rk-reliability p, .agent-role-row p, .late-takeaway) {
+    font-size: var(--lecture-reading);
+    line-height: 1.36;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b, #v7-p046b, #v7-p049b, #v7-p050, #v7-p050b, #v7-p051)
+    :is(.late-history li, .late-history li b, .late-mini-cards > div, .diffusion-audio-strip p, .rk-limit) {
+    font-size: var(--lecture-detail);
+    line-height: 1.34;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b, #v7-p046b, #v7-p049b, #v7-p050, #v7-p050b, #v7-p051)
+    :is(.late-background, .challenge-supplement, .challenge-status, .late-takeaway) {
+    margin-block: 7px;
+    padding-block: 7px;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-lead {
+    margin: 0 0 9px !important;
+    padding: 0;
+    font-size: var(--lecture-reading) !important;
+    line-height: 1.4 !important;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b, #v7-p050, #v7-p050b, #v7-p051) :is(.late-figure, .late-notes) {
+    padding: 10px 12px;
+  }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-figure .late-media { min-height: 0; }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-figure .late-source-crop { height: min(33svh, 300px); }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-layout h3 { margin-bottom: 6px; }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-notes > p + p { margin-top: 7px; }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-key-pair { margin-top: 7px; }
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-key-pair > div { padding: 7px 10px; }
+  .course-v12 #v7-p044 .challenge-pattern-example { margin-block: 7px; }
+
+  .course-v12 #v7-p045 :is(.transformer-lead, .transformer-bottom, .transformer-explain p) {
+    font-size: var(--lecture-reading);
+    line-height: 1.35;
+  }
+
+  .course-v12 #v7-p045 :is(.transformer-side-intro, .transformer-heads b, .transformer-heads span, .transformer-side-end) {
+    font-size: var(--lecture-detail);
+  }
+
+  .course-v12 #v7-p046 :is(.llm-timeline span, .llm-gpt-heading p, .llm-gpt-explain dd, .llm-gpt-token) {
+    font-size: var(--lecture-detail);
+    line-height: 1.38;
+  }
+
+  .course-v12 #v7-p046 .llm-timeline { gap: 12px; margin-bottom: 10px; }
+  .course-v12 #v7-p046 .llm-gpt-panel { padding: 9px 12px; }
+  .course-v12 #v7-p046 .llm-gpt-explain { padding: 9px 10px; }
+  .course-v12 #v7-p046 .llm-gpt-explain dl { gap: 4px; }
+  .course-v12 #v7-p046 .llm-gpt-explain dl > div { padding-bottom: 4px; }
+  .course-v12 #v7-p046 .llm-gpt-figure img { min-height: 0; height: min(34svh, 315px); }
+
+  .course-v12 #v7-p046b .llm-rk-panel { padding: 9px 11px; }
+  .course-v12 #v7-p046b .rk-reliability { margin-top: 7px; }
+  .course-v12 #v7-p046b .rk-reliability article { padding: 7px 9px; }
+  .course-v12 #v7-p049b .agent-role-row { margin-top: 7px; }
+  .course-v12 #v7-p049b .agent-original-figure { height: min(25svh, 225px); }
+  .course-v12 #v7-p049b .agent-role-row p { font-size: clamp(16px, 1.27vw, 19px); }
+  .course-v12 #v7-p049b .agent-sources { margin-bottom: 7px; font-size: 14px; }
+  .course-v12 :is(#v7-p050, #v7-p050b, #v7-p051) .late-history { margin-top: 7px; }
+  .course-v12 :is(#v7-p050, #v7-p050b, #v7-p051) .late-history li { padding: 6px 8px; }
+  .course-v12 :is(#v7-p050b, #v7-p051) .late-media { min-height: 0; }
+  .course-v12 #v7-p050b .late-video { gap: 9px; }
+  .course-v12 #v7-p051 .late-media-split .late-source-crop { height: min(30svh, 260px); }
+}
+
+@media screen and (min-width: 1350px) {
+  .course-v12 :is(#v7-ch12-4, #v7-hidden-multi-loss, #v7-ch12-6, #v7-ch12-5, #v7-ch12-overfit)
+    :is(.gradient-descent-cards, .multi-loss-notes, .final-boundary-notes, .model-test-cards, .overfit-notes, .model-test-question) p {
+    font-size: 18px;
+    line-height: 1.38;
+  }
+
+  .course-v12 :is(#v7-ch12-5, #v7-ch12-overfit) > .model-test-opening { font-size: 19px; }
+  .course-v12 #v7-p033 .neural-mapping-table { font-size: 17px; }
+  .course-v12 #v7-p033 .neural-biology-history span { font-size: 16px; }
+  .course-v12 #v7-p034c :is(.neural-mlp-config, .neural-training-flow p) { font-size: 18px; }
+}
+
+@media screen and (min-width: 901px) {
+  .course-v12 #v7-ch13-rl .rl-learning-steps {
+    grid-template-columns: repeat(3, minmax(0,1fr) auto) minmax(0,1fr);
+  }
+
+  .course-v12 #v7-ch13-rl .rl-learning-steps i { transform: none; }
+
+  .course-v12 main #v7-p034 {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+    grid-template-rows: repeat(5, auto) 1fr auto;
+    column-gap: 14px;
+  }
+
+  .course-v12 #v7-p034 > :is(.v4-kicker, h2, .neural-lead, .neural-references, footer) {
+    grid-column: 1 / -1;
+  }
+
+  .course-v12 #v7-p034 > .neural-xor-layout { display: contents; }
+  .course-v12 #v7-p034 .neural-xor-chart { grid-area: 4 / 1; align-self: start; }
+  .course-v12 #v7-p034 .neural-steps { grid-area: 4 / 2 / 6; align-self: start; }
+  .course-v12 #v7-p034 .neural-history-strip { grid-area: 5 / 1; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .course-v12 #v7-p034 > .neural-references { grid-row: 6; align-self: start; }
+  .course-v12 #v7-p034 > footer { grid-row: 7; }
+  .course-v12 #v7-p034b .neural-xor-single-layout .xor-transform-chart svg { max-height: 49svh; }
+
+  .course-v12 #v7-p039 .deep17-layout {
+    grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
+    align-items: start;
+    margin-bottom: 8px;
+  }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .course-v12 #v7-p034-bayes-connection .strategy-bayes-connection-figure img { height: 16svh; }
+  .course-v12 #v7-p034-bayes-connection .strategy-clarifier p { margin-block: 4px; line-height: 1.32; }
+  .course-v12 #v7-p033 :is(.neural-origin-content, .neural-threshold) { padding: 7px 9px; }
+  .course-v12 #v7-p033 .neural-origin-layout { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: 9px; }
+  .course-v12 #v7-p033 .neural-origin-visuals { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; }
+  .course-v12 #v7-p033 .neural-origin-visuals img { height: 100px; }
+  .course-v12 #v7-p033 :is(.neural-model-caveat, .neural-explain, .neural-threshold p) { padding-block: 4px; margin-block: 4px; line-height: 1.32; }
+  .course-v12 #v7-p033 :is(th, td) { padding: 3px 6px; }
+  .course-v12 #v7-p033 .neural-and-example { margin-block: 6px; }
+  .course-v12 #v7-p034 .neural-xor-chart svg { height: 31svh; }
+  .course-v12 #v7-p034 .neural-xor-layout .neural-steps { gap: 5px; }
+  .course-v12 #v7-p034 .neural-history-strip { margin-top: 6px; }
+  .course-v12 #v7-p034c .neural-framework-grid pre { max-height: 160px; font-size: 14px; }
+  .course-v12 #v7-p034c .neural-architecture-card svg { max-height: 122px; }
+  .course-v12 #v7-p034c :is(.neural-bp-summary, .neural-architecture-card, .neural-training-flow article) { padding: 7px 9px; }
+  .course-v12 #v7-p034b .neural-xor-single-layout .xor-transform-chart svg { max-height: 43svh; }
+
+  .course-v12 :is(#v7-p035, #v7-p035b, #v7-p036, #v7-p036b) .source-network-detail svg { height: 42svh; }
+  .course-v12 #v7-p039 .deep17-layout { grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); }
+  .course-v12 #v7-p039 .paper-structure-panel img { height: 95px; }
+  .course-v12 #v7-p039 .paper-structure-panel:nth-child(2) img { height: 188px; }
+  .course-v12 #v7-p040 .embedding-card svg { height: 24svh; }
+  .course-v12 #v7-p040b .seq2seq-figure { padding: 5px 8px; }
+  .course-v12 #v7-p040b .seq2seq-figure svg { height: 14svh; }
+  .course-v12 #v7-p041 .deep17-layout svg { height: 30svh; }
+
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps { gap: 7px; margin-top: 6px; }
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps article { padding: 6px 7px; }
+  .course-v12 :is(#v7-p040b, #v7-p041b) .seq2seq-steps p { margin-block: 3px; line-height: 1.3; }
+  .course-v12 #v7-p041b .self-attention-figure svg { max-height: 20svh; }
+
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .deep17-layout {
+    grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .deep17-layout :is(svg, img) {
+    height: 27svh;
+    object-fit: contain;
+  }
+  .course-v12 :is(#v7-p041c, #v7-p042, #v7-p042b) .source-network-summary { padding-block: 6px; }
+  .course-v12 :is(#v7-p040b, #v7-p041c, #v7-p042b) :is(.sequence-research, .seq2seq-history) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr);
+  }
+  .course-v12 :is(#v7-p040b, #v7-p041c, #v7-p042b) :is(.sequence-research, .seq2seq-history) li { padding: 5px 7px; }
+  .course-v12 :is(#v7-p040b, #v7-p041c, #v7-p042b) :is(.sequence-research, .seq2seq-history) span { line-height: 1.28; }
+
+  .course-v12 :is(#v7-p043, #v7-p044, #v7-p044b) .challenge-figure .late-source-crop { height: 27svh; }
+  .course-v12 #v7-p044 .challenge-pattern-example .late-source-crop { height: 16svh; }
+  .course-v12 #v7-p044b .challenge-status { grid-template-columns: 155px minmax(0,1fr); }
+  .course-v12 #v7-p046 .llm-lead { margin-bottom: 9px; font-size: 17px; }
+  .course-v12 #v7-p046 .llm-gpt-main { gap: 12px; }
+  .course-v12 #v7-p046 .llm-gpt-heading { margin-bottom: 5px; }
+  .course-v12 #v7-p046b .rk-original a { height: 19svh; }
+  .course-v12 #v7-p049b .agent-original-figure { height: 21svh; }
+  .course-v12 #v7-p050 .diffusion-visual-pair .late-source-crop { height: 21svh; }
+  .course-v12 #v7-p050 .diffusion-audio-strip { margin-top: 6px; padding-block: 6px; }
+  .course-v12 #v7-p051 .late-media-split .late-source-crop { height: 26svh; }
+}
+
+@media screen and (max-width: 640px) {
+  .course-v12 #v7-ch12-3 .fruit-boundary-chart { min-height: 0; }
+  .course-v12 #v7-ch12-3 .fruit-boundary-chart svg { height: auto; }
+  .course-v12 #v7-ch13-overview :is(.learning-method-cards, .method-source-gallery),
+  .course-v12 #v7-p033-ismap :is(.strategy-school-lead, .strategy-four-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-v12 #v7-p034b .xor-stepper-controls { flex-wrap: wrap; }
+  .course-v12 #v7-p034b .xor-stepper-controls output { flex-basis: 100%; }
+}
+
+/* Pages 63–64: threshold rules, truth table, and the perceptron example. */
+@media screen {
+  .course-v12 #v7-p033 .neural-and-example {
+    --logic-size: clamp(18px, min(1.48vw, 2.5svh), 24px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .course-v12 #v7-p033 .neural-and-example .neural-threshold {
+    padding: 9px 13px;
+    border-color: #9fc2b7;
+  }
+
+  .course-v12 #v7-p033 .neural-and-example .neural-threshold h3 {
+    margin-bottom: 6px;
+    font-size: calc(var(--logic-size) + 2px);
+    line-height: 1.25;
+  }
+
+  .course-v12 #v7-p033 .neural-and-example .neural-equation--logic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    justify-items: stretch;
+    gap: 6px;
+    margin-block: 0 6px;
+  }
+
+  .course-v12 #v7-p033 .neural-and-example .neural-equation--logic span {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #f8fbf8;
+    font-size: var(--logic-size);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .course-v12 #v7-p033 .neural-and-example .neural-threshold p {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(15px, min(1.22vw, 2.13svh), 20px) !important;
+    line-height: 1.3 !important;
+  }
+
+  .course-v12 #v7-p033 .neural-truth-table--logic {
+    width: min(100%, 350px);
+    table-layout: fixed;
+    font-size: var(--logic-size, clamp(18px, min(1.48vw, 2.5svh), 24px));
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  .course-v12 #v7-p033 .neural-truth-table--logic :is(th, td) {
+    padding: clamp(2px, calc(.8svh - 4px), 5px) 6px;
+    text-align: center;
+  }
+
+  .course-v12 #v7-p033 .neural-truth-table--logic td:nth-child(n + 3) {
+    background: #edf5f0;
+    color: #126860;
+    font-weight: 700;
+  }
+
+  .course-v12 #v7-p034 {
+    --perceptron-copy: clamp(17px, min(1.43vw, 2.55svh), 24px);
+    --perceptron-secondary: clamp(15px, 1.06vw, 18px);
+  }
+
+  .course-v12 #v7-p034 > .neural-lead,
+  .course-v12 #v7-p034 .neural-xor-layout .neural-steps :is(p, .neural-formula) {
+    font-size: var(--perceptron-copy);
+    line-height: 1.36;
+  }
+
+  .course-v12 #v7-p034 .neural-steps .perceptron-explainer p {
+    font-size: var(--perceptron-copy) !important;
+    line-height: 1.36 !important;
+  }
+
+  .course-v12 #v7-p034 .neural-steps h3 {
+    font-size: max(18px, var(--perceptron-copy));
+    line-height: 1.25;
+  }
+
+  .course-v12 #v7-p034 .neural-xor-chart figcaption,
+  .course-v12 #v7-p034 .neural-history-strip--xor :is(b, p) {
+    font-size: var(--perceptron-secondary);
+    line-height: 1.35;
+  }
+
+  .course-v12 #v7-p034 .neural-references { font-size: 13px; }
+  .course-v12 #v7-p034 .neural-xor-chart :is(.xor-small, .xor-point-label) { font-size: 17px; }
+  .course-v12 #v7-p034 .neural-xor-chart :is(.xor-legend-one, .xor-legend-zero) { font-size: 15px; }
+  .course-v12 #v7-p034 .perceptron-explainer .perceptron-unit { height: clamp(82px, 13svh, 142px); }
+}
+
+@media screen and (min-width: 1101px) {
+  .course-v12 #v7-p034 .neural-xor-chart svg { height: min(42svh, 465px); }
+  .course-v12 #v7-p034 .neural-steps article { padding: 10px 13px; }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+  .course-v12 #v7-p034 .perceptron-explainer .perceptron-unit { height: 90px; }
+}
+
+@media screen and (max-width: 900px) {
+  .course-v12 #v7-p034 .neural-xor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .course-v12 #v7-p034 .neural-xor-chart svg { height: auto; }
+}
+
+@media screen and (max-width: 720px) {
+  .course-v12 #v7-p033 .neural-and-example,
+  .course-v12 #v7-p033 .neural-and-example .neural-equation--logic { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-labelledby="title desc">
+  <title id="title">四个区域两两共边的地图</title>
+  <desc id="desc">三角形内的 A、B、C 各占一个区域，互相共边。外侧的 D 包围整个三角形，分别沿三条边与它们相邻。</desc>
+  <rect x="5" y="5" width="410" height="230" rx="12" fill="#edf1f2" stroke="#526b72" stroke-width="3"/>
+  <g stroke="#334f53" stroke-width="3" stroke-linejoin="round">
+    <path d="M205 24 68 202 205 136Z" fill="#73bbb3"/>
+    <path d="M68 202 343 202 205 136Z" fill="#f3cd76"/>
+    <path d="M343 202 205 24 205 136Z" fill="#eca58c"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="29" font-weight="bold" fill="#203e42" text-anchor="middle">
+    <text x="166" y="136">A</text><text x="205" y="185">B</text>
+    <text x="245" y="136">C</text><text x="346" y="66">D</text>
+  </g>
+</svg>

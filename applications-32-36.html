@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="zh-CN" class="course-v12">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三篇 · 人工智能应用 | 第 32–36 节</title>
+
+<style>
+:root{
+ --course-line:#c2d5d1; --course-accent:#007974; --course-panel:#edf4f1; --course-ink:#203e42; --course-muted:#45616b;
+ --paper:#faf8f2; --navy:#102c42; --gap:clamp(12px,1.7svh,24px); --edge:15px;
+ --body:clamp(18px,min(1.5vw,2.45svh),25px); --sub:clamp(15px,min(1.2vw,1.95svh),20px);
+ --h:clamp(280px,min(43svh,31vw),560px);
+}
+*{box-sizing:border-box}
+body,figure,p,h2,h3,h4{margin:0}
+body{background:#dfe7e6;color:var(--course-muted);font:var(--body)/1.54 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--course-accent);text-underline-offset:.2em}
+button{font:inherit;border:0;background:transparent;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e29d34;outline-offset:2px}
+strong{color:var(--course-ink);font-weight:650}
+main{padding:var(--edge) 0 var(--edge) 17px;display:grid;grid-template-columns:minmax(0,1fr);gap:calc(2 * var(--edge))}
+.lesson{position:relative;width:100%;max-width:1720px;min-height:calc(100svh - 2 * var(--edge));margin:auto;padding:clamp(16px,2.6svh,32px) clamp(24px,2.6vw,48px) 0;display:flex;flex-direction:column;gap:calc(var(--gap) * .72);background:var(--paper);scroll-margin-top:var(--edge);outline:none}
+.bookmark{position:absolute;top:0;scroll-margin-top:var(--edge)}
+.v4-kicker{color:#466269;font-weight:600;font-size:clamp(14px,.76em,19px);letter-spacing:.035em}
+.lesson>h2{font:600 clamp(27px,min(2.37vw,4.2svh),42px)/1.26 "Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--course-ink);text-wrap:balance}
+.lead{color:#385962;font-size:1.05em;line-height:1.48}
+.bodygrid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;flex:1 0 auto;gap:clamp(22px,2.4vw,55px);padding:5px 0}
+.bodygrid>*,.study>*,.pair>*,.answer>*{min-width:0}
+.explain{display:grid;gap:calc(.77 * var(--gap))}
+.step+.step{border-top:1px solid var(--course-line);padding-top:calc(.73 * var(--gap))}
+.step h3,.exp h3,.tabbox caption{font-weight:650;color:var(--course-accent);font-size:1.1em;line-height:1.35;margin-bottom:.22em}
+.art{display:grid;justify-items:stretch;gap:7px}
+.zoom{display:block;position:relative;width:100%;height:var(--h);padding:0;cursor:zoom-in;overflow:hidden;background:#fff;border:1px solid var(--course-line);border-radius:10px}
+.zoom>img,.zoom>svg,.enlarged>img,.enlarged>svg{display:block;width:100%;height:100%;object-fit:contain}
+.zoom span{position:absolute;right:6px;bottom:6px;color:var(--course-ink);background:#f2f8f7ef;border:1px solid var(--course-line);border-radius:6px;line-height:1.3;padding:1px 6px;font-size:18px}
+.zoom:hover span{background:var(--course-accent);color:white}
+.art figcaption{text-align:center;line-height:1.42;font-size:var(--sub);text-wrap:pretty}
+.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pair.asym{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.pair:not(.stack) .zoom{height:min(30svh,21vw)}
+.pair.stack{grid-template-columns:1fr;gap:10px}
+.pair.stack .zoom{height:calc(var(--h)*.48)}
+.study{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;background:var(--course-panel);border-left:4px solid var(--course-accent);padding:.5em .86em;border-radius:0 8px 8px 0}
+.task{flex:1 1 58%}
+.task b{color:var(--course-accent);margin-right:.75em;white-space:nowrap}
+.task>p{font-size:.96em;font-weight:500;line-height:1.5}
+summary{cursor:pointer;width:fit-content;font-size:var(--sub);color:#006e69;line-height:1.65}
+summary:hover{text-decoration:underline;text-underline-offset:.19em}
+.refs{display:flex;flex-direction:column;gap:.15em;text-align:right;font-size:clamp(14px,.76em,18px);line-height:1.45}
+.study:has(details[open]) .task{flex-basis:100%}
+.study:has(details[open]) .refs{flex-flow:row wrap;gap:5px 18px}
+.task details:not([open])>.answer{display:none}
+.answer{border-top:1px solid var(--course-line);padding:.8em 0 .55em;margin-top:.3em}
+.answer.illustrated{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.2em}
+.answer p+p{margin-top:.65em}
+.answer .zoom{height:min(33svh,24vw)}
+.answer .stack{grid-template-columns:1fr 1fr}
+.answer .stack .zoom{height:min(26svh,17vw)}
+.lesson footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--course-line);font-size:clamp(14px,.76em,18px);font-weight:550;min-height:clamp(40px,6svh,68px)}
+.lesson footer a{color:var(--course-ink);padding:.38em;width:fit-content}
+.course-next{justify-self:end}
+.course-page-number{font-variant-numeric:tabular-nums}
+.data .bodygrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.tabbox,.exp{background:#fff;border:1px solid var(--course-line);border-radius:12px;padding:clamp(13px,1.5vw,30px)}
+.tabbox caption{text-align:left;margin-bottom:.84em}
+.tabbox p{font-size:.85em;margin-top:.9em;line-height:1.5}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--course-line);padding:.68em .22em}
+th{font-weight:600}
+thead{background:#e2efeb;color:#066f6b}
+.tabbox td:first-child,.tabbox th:first-child{text-align:left;padding-left:.52em}
+.tabbox td:not(:first-child){color:#214a50;font-size:1.08em;font-weight:600;white-space:nowrap}
+.exp{display:grid;gap:calc(.9 * var(--gap));padding:clamp(12px,1.1vw,24px)}
+.exp h3{margin:0}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button{padding:.34em .62em;background:#f3f7f6;border:1px solid #b0cbc6;font-size:.87em;font-weight:550;color:#22565a;border-radius:6px;line-height:1.45}
+.choices button:hover{border-color:var(--course-accent)}
+.choices [aria-pressed=true]{background:#067974;border-color:#067974;color:white}
+.exp output{display:block;line-height:1.45;font-size:.92em;background:#edf4f1;color:#294b51;padding:.45em .65em;border-radius:6px}
+/* 井字棋残局 */
+#v9-game-ppt-2{--cross:#007a76;--ring:#bc512d}
+#v9-game-ppt-2 .bodygrid{grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:2vw}
+#v9-game-ppt-2 .explain{line-height:1.46;gap:.51em}
+#v9-game-ppt-2 .step+.step{padding-top:.45em}
+#v9-game-ppt-2 .step h3{font-size:1.06em;margin-bottom:.14em}
+.x-ink{color:var(--cross)}
+.o-ink{color:var(--ring)}
+#demo-tree{grid-template-columns:minmax(0,1fr);gap:.62em}
+.grid-head,.grid-head h3{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.grid-reset,.grid-options button{border-radius:6px;font-weight:600;font-size:.87em;line-height:1.5;color:#255b5a;border:1px solid #afd0c9;background:#f4f9f7;padding:.36em .7em}
+.grid-reset:hover,.grid-options button:hover{border-color:var(--cross)}
+.grid-play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1em}
+.xo-board{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;background:#81a19e;width:min(100%,34svh);aspect-ratio:1;margin:auto;isolation:isolate}
+.xo-board button{background:white;display:grid;place-items:center;padding:0;position:relative;font-weight:550;line-height:1;color:var(--course-ink);font-size:.9em}
+.xo-board button:disabled{cursor:default;opacity:1}
+.xo-board button:enabled{background:#edf5f1;color:#2c645f}
+.xo-board button:enabled:hover,.xo-board button:focus-visible{background:#cfe9de;z-index:1}
+.xo-board .X:before,.xo-board .X:after{content:"";position:absolute;left:46%;top:13%;height:74%;width:8%;background:var(--cross);border-radius:20px;transform:rotate(45deg)}
+.xo-board .X:after{transform:rotate(-45deg)}
+.xo-board .O:before{content:"";width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,transparent 73%,var(--ring) 75% 98%,transparent 100%)}
+.xo-board .recent.X{background:#d3f1e9}
+.xo-board .recent.O{background:#ffe7da}
+.xo-board .triple.O{background:#ffdac5}
+.xo-board .triple.X{background:#b8eadb}
+.grid-who h3{font-size:1em;line-height:1.4}
+.grid-who p{margin-top:.35em;font-size:.91em;line-height:1.52}
+.grid-options{display:grid;gap:.45em;margin-top:.65em}
+.grid-options:empty{display:none}
+.grid-options button{text-align:left;padding:.42em .6em}
+.grid-options button[aria-pressed=true]{border-color:var(--ring);background:#fff2e9;color:#963e1e}
+#demo-tree output{min-height:3.8em}
+.grid-review caption{text-align:left;padding:0 0 .55em;font-weight:600}
+.grid-table{margin-bottom:.8em}
+.grid-table td,.grid-table th{padding:.42em .22em}
+.grid-table .omitted{color:#506c70;background:#f9f8ef}
+.grid-more{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.1em;border-top:1px solid var(--course-line);margin-top:1em;padding-top:1em}
+@media(min-width:961px) and (max-height:825px){
+ #v9-game-ppt-2 .explain{line-height:1.4;gap:.36em}
+ #v9-game-ppt-2 .step+.step{padding-top:.33em}
+ #demo-tree{gap:.5em}
+}
+@media(min-width:961px) and (max-width:1120px){
+ .grid-play{gap:.65em}
+ .grid-options button{font-size:.82em;padding:.5em .42em}
+}
+@media(max-width:960px){
+ .grid-play{gap:12px}
+ .xo-board{width:min(100%,315px)}
+ #v9-game-ppt-2 .bodygrid{gap:1.2em}
+ .grid-more{grid-template-columns:1fr}
+ .grid-table{font-size:15px}
+}
+@media(max-width:580px){
+ .grid-play{grid-template-columns:minmax(0,1fr);gap:13px}
+ .xo-board{width:min(100%,252px)}
+ .grid-who{text-align:center}
+ .grid-who p{margin-top:.08em}
+ .grid-options{grid-template-columns:1fr 1fr;margin-top:.4em}
+ .grid-options button{padding:.5em .2em;text-align:center;font-size:14px}
+ .grid-head h3{gap:.6em;font-size:1em}
+ .grid-table{font-size:14px}
+ .grid-table td,.grid-table th{padding:.45em .13em}
+}
+
+.trial .zoom{height:clamp(104px,17svh,230px)}
+.trial .visual{display:grid;gap:var(--gap)}
+#demo-visits{gap:calc(.57 * var(--gap))}
+.rates{display:grid;gap:.32em;font-variant-numeric:tabular-nums}
+.rates>div{display:grid;grid-template-columns:2.4em 1fr 4.3em;align-items:center;gap:.65em}
+.rates span{background:#e9f0ed;height:.76em;border-radius:3px}
+.rates i{display:block;height:100%;background:#087d78;border-radius:3px;transition:width .24s}
+.rates>div+div i{background:#ce8935}
+.rates em{text-align:right;font-style:normal;font-weight:600}
+.rank-history{font-size:.95em}
+.matrix{font-size:.94em}
+.matrix th,.matrix td{padding:.38em .16em}
+.matrix td{color:#94a3a1}
+.matrix .hit{color:#087d78}
+.matrix tr:last-child{background:#f3f7f6;color:#264a50}
+.matrix td.kept{color:white;background:#087d78;font-weight:bold}
+aside{position:fixed;inset:0 auto 0 0;z-index:4;width:min(315px,86vw);background:var(--navy);color:#f4faf9;transform:translateX(calc(17px - 100%));transition:transform .18s ease;font-size:16px}
+aside.open,aside:focus-within{transform:translateX(0);box-shadow:4px 0 20px #13334123}
+#handle{position:absolute;right:0;top:0;bottom:0;width:17px;padding:0;font-size:23px;color:#bcd6db}
+aside.open #handle{transform:rotate(180deg)}
+nav{height:100%;overflow:auto;padding:34px 22px 28px 17px}
+nav p{font-size:23px;font-weight:650;margin:0 8px .7em}
+nav h2{font-size:15px;color:#abcad0;margin:1em 0 .55em;padding:1.25em .6em .5em;border-top:1px solid #779397}
+nav a{display:flex;align-items:center;gap:.6em;color:inherit;text-decoration:none;padding:.69em .62em;margin:.2em 0;border-radius:6px}
+nav a.home{display:block;text-decoration:underline;margin-block:1.1em}
+nav a.minor{font-size:15px;padding-left:3.1em;color:#d4e7eb}
+nav a[aria-current],nav a:hover{background:#235268}
+nav small{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.8}
+dialog{background:#fff;border:0;border-radius:10px;width:96vw;max-width:96vw;max-height:96svh;color:var(--course-ink);padding:12px}
+dialog::backdrop{background:#081d27cf}
+dialog .close{display:block;margin-left:auto;color:#135d60;background:#edf4f1;padding:4px 13px;border-radius:6px;font-size:16px}
+.enlarged{height:74svh;margin:8px 0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+dialog>p{font-size:clamp(16px,1.1vw,20px);text-align:center}
+@media(min-width:961px) and (max-height:825px){
+ :root{--body:clamp(17px,min(1.44vw,2.5svh),20px);--gap:12px;--sub:clamp(14px,1.12vw,16px);--h:min(42svh,31vw);--edge:11px}
+ body{line-height:1.45}
+ .lesson{padding-top:15px;gap:8px}
+ .step+.step{padding-top:8px}
+ .bodygrid{padding:2px 0;gap:1.6vw}
+ .explain{gap:8px}
+ .study{padding:.42em .8em}
+ .pair.stack .zoom{height:calc(var(--h)*.45)}
+ .trial .visual{gap:8px}
+ .trial .zoom{height:15svh}
+ .exp{padding:12px}
+}
+@media(min-width:961px) and (max-width:1150px){
+ .bodygrid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ .step h3{font-size:1.07em}
+ .exp{font-size:.96em}
+ .choices button{padding:.32em .37em}
+}
+@media(max-width:960px){
+ :root{--body:18px;--h:clamp(195px,60vw,420px);--edge:8px}
+ .lesson{padding:19px clamp(14px,4vw,35px) 0;gap:14px}
+ .lesson>h2{font-size:clamp(24px,4.6vw,32px)}
+ .lead{font-size:1em}
+ .lesson .bodygrid,.answer.illustrated{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+ .art figcaption{text-align:left}
+ .pair,.pair.asym,.answer .stack{grid-template-columns:1fr;gap:18px}
+ .pair.stack .zoom,.pair:not(.stack) .zoom,.answer .zoom,.answer .stack .zoom{height:var(--h)}
+ .trial .zoom{height:clamp(90px,30vw,180px)}
+ .exp{font-size:17px;padding:12px 10px}
+ .choices button{font-size:15px}
+ .matrix{font-size:clamp(13px,3.5vw,16px)}
+ .matrix th,.matrix td{padding:.52em .06em}
+ .matrix th:first-child{width:21%}
+ .tabbox{padding:13px}
+ .tabbox table{font-size:clamp(14px,3.7vw,18px)}
+ .task{flex:1 0 100%}
+ .task>p{font-size:1em}
+ .study{padding:.72em}
+ .refs{flex-flow:row wrap;gap:5px 12px;text-align:left}
+ .lesson footer{min-height:52px}
+ .enlarged{height:65svh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:landscape;margin:7mm}
+ :root{--body:13pt;--gap:9px;--sub:11pt;--h:75mm}
+ body{background:white}
+ .lesson{padding:0;min-height:0;gap:5px;break-after:page}
+ main{display:block;padding:0}
+ aside,dialog,.zoom span{display:none}
+ .lesson>h2{font-size:21pt}
+ .lesson footer{min-height:25px}
+}
+
+.compare{display:grid;gap:12px}
+.compare .pair.stack .zoom{height:min(39svh,27vw)}
+.compare .art{grid-area:1 / 1}
+.compare .art[hidden]{display:none}
+@media(max-width:960px){.compare .pair.stack .zoom{height:clamp(165px,48vw,350px)}}
+@media print{.compare .choices{display:none}.compare .art[hidden]{display:grid}.compare .art{grid-area:auto}.compare .pair.stack .zoom{height:33mm}}
+
+
+/* 第 147 页 · 局面与搜索树 */
+@media(max-width:480px){#v9-game-ppt-2>h2 span{display:block}}
+.grid-head .xt-controls{display:flex;align-items:center;gap:.45em}
+.xt-launch,.xt-exit,.xt-switch button{font-size:.87em;line-height:1.5;padding:.36em .72em;border-radius:6px;font-weight:600}
+.xt-launch,.xt-switch button[aria-pressed=true]{color:white;background:#007873;border:1px solid #007873}
+.xt-launch:hover,.xt-switch button[aria-pressed=true]:hover{background:#005f5c}
+.xt-launch{display:flex;align-items:center;gap:.28em}
+.xt-launch svg{width:1.15em;height:1.15em}
+.xt-open{overflow:hidden}
+#xo-tree-view{width:min(98vw,1980px);max-width:98vw;height:min(97svh,1130px);max-height:97svh;padding:0;background:#faf8f2;border-radius:12px}
+.xt-window{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.5em;padding:clamp(12px,1.12vw,24px) clamp(14px,1.6vw,32px) .8em}
+.xt-bar,.xt-switch{display:flex;align-items:center;gap:.5em}
+.xt-bar{justify-content:space-between}
+.xt-bar h2{font:600 clamp(25px,2.1vw,41px)/1.26 "Songti SC",STSong,serif;color:var(--course-ink)}
+.xt-switch{margin-left:auto;margin-right:.5em;gap:.33em}
+.xt-switch button,.xt-exit{background:white;border:1px solid var(--course-line);color:#2a5358;font-size:clamp(15px,1.2vw,21px)}
+.xt-exit{color:#193e44;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.22em}
+.xt-switch button:hover,.xt-exit:hover{border-color:#007873}
+.xt-canvas{display:grid;grid-template-columns:100%;grid-template-rows:100%;background:white;overflow:auto;overscroll-behavior:contain;border:1px solid var(--course-line);border-radius:10px}
+.xt-map{display:block;width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.xt-map g[data-path]{cursor:pointer;outline:none}
+.xt-map g[data-path]:hover>rect:first-child,.xt-map g[data-path]:focus-visible>rect:first-child{stroke:#c88319;stroke-width:4}
+.xt-caption{display:block;line-height:1.46;font-size:clamp(16px,1.32vw,24px);color:#23494d;font-weight:500;border-left:4px solid #007873;padding:.48em .78em;background:#e7f1ed}
+@media(max-width:1100px){
+ .xt-bar{gap:.15em}
+ .xt-switch{margin-right:.1em}
+ .xt-switch button,.xt-exit{padding:.42em .58em}
+}
+@media(max-width:950px),(max-height:610px){
+ #xo-tree-view{height:100svh;width:100vw;max-height:100svh;max-width:100vw;border-radius:0}
+ .xt-window{gap:7px;padding:9px}
+ .xt-canvas{overscroll-behavior:contain}
+ .xt-map{min-width:0;min-height:0}
+ .xt-bar{flex-wrap:wrap}
+ .xt-caption{font-size:15px}
+}
+@media(max-width:690px){
+ .xt-switch{order:3;width:100%;margin:4px 0 1px;gap:5px}
+ .xt-switch button{font-size:14px}
+ .xt-bar h2{font-size:23px}
+ .xt-canvas{scrollbar-width:thin}
+ .xt-caption{font-size:14px}
+}
+@media(max-width:580px){
+ .grid-head{gap:.2em}
+ .grid-head .xt-controls{gap:.28em}
+ .xt-launch,.grid-head .grid-reset{font-size:14px;padding:.4em .45em}
+ .xt-launch svg{display:none}
+}
+@media(max-width:385px){
+ .grid-head{flex-wrap:wrap;row-gap:6px}
+ .grid-head h3{font-size:15px}
+ .grid-head .xt-controls{margin-left:auto}
+}
+
+
+@media(max-width:720px) and (orientation:portrait){
+  .xt-map{min-height:min(130vw,760px)}
+  .xt-window{padding:8px 5px;gap:5px}
+  .xt-bar{padding:0 5px}
+  .xt-switch button{font-size:clamp(12px,3.6vw,16px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .xt-map{min-height:365px}
+  .xt-switch{order:0;width:auto;margin-left:auto}
+  .xt-bar h2{font-size:18px}
+  .xt-bar button{font-size:13px}
+  .xt-caption{font-size:13px;padding:5px 8px}
+  .xt-canvas{display:block}
+}
+</style>
+</head>
+<body>
+<aside>
+<button id="handle" type="button" aria-controls="outline" aria-expanded="false" aria-label="展开或收起课程目录">›</button>
+<nav id="outline" aria-label="第三篇目录"><p>人工智能概论</p><a class="home" href="index.html#v9-game-intro">返回 V12 完整版 ↗</a>
+<h2>第三篇　人工智能应用</h2>
+<a href="#v9-game-intro"><b>32</b> 围棋国手<small>146</small></a>
+<a href="#v9-game-ppt-7"><b>33</b> AI 游戏<small>153</small></a>
+<a href="#v9-game-ppt-10"><b>34</b> 扫地机器人<small>157</small></a>
+<a class="minor" href="#v9-game-ppt-13">示范与反馈<small>160</small></a><a class="minor" href="#v9-app-34-1">定位与路径规划<small>165</small></a><a href="#v9-app-35-1"><b>35</b> 搜索引擎<small>168</small></a>
+<a href="#v9-app-36-1"><b>36</b> 商品推荐<small>170</small></a>
+
+<a class="home" href="index.html#v11-frontiers">进入第四篇 →</a>
+</nav>
+</aside>
+<main aria-label="第三篇第 32 至 36 节">
+<section id="v9-game-intro" class="v4-page lesson " data-page="146" tabindex="-1"><span class="bookmark" id="chapter-32"></span>
+<p class="v4-kicker">32 / 围棋国手　·　博弈决策与智能机器人</p>
+<h2>从下一手棋到下一次转弯，机器怎样做决定？</h2>
+<p class="lead">上一节的同声翻译要决定现在就译，还是再等几个词。下棋也要在有限时间内作选择。不同之处在于，<strong>你走的这一步，会改变对手下一步能做什么</strong>。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 下棋也叫“手谈”。每落一子，都在给对手出一道新的选择题。"><svg viewBox="47 76 410 230" role="img" aria-label="下棋也叫“手谈”。每落一子，都在给对手出一道新的选择题。"><svg viewBox="47 76 410 230" x="47" y="76" width="410" height="230" overflow="hidden"><image href="assets/graphai-part3/p075-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>下棋也叫“手谈”。每落一子，都在给对手出一道新的选择题。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>先想想对方会怎么做</h3><p>你发现一条很快就能赢的走法，前提是对手没看出你的打算。要是对方下一步就能封住这条路，你还会这样走吗？</p></div><div class="step"><h3>换个场景，谁会改变局面？</h3><p>下棋时，对手会回应。打砖块时，即使你不动，小球也在飞。扫地时，椅子还可能被人挪开。机器得靠观察决定动作，再根据结果调整下一步。</p></div><div class="step"><h3>从“我该怎么走”到“给谁看什么”</h3><p>搜索引擎和推荐系统也要作选择。它们面对的是成千上万条候选结果，最终要决定把哪几条放在前面。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>你玩过井字棋吗？假如你再走两步就能连成一线，可对手下一步就能赢。轮到你，该先看哪里？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>先看自己有没有一步就能赢的走法。如果没有，就要找出对手下一步能连成线的空格，先把它堵住。下一页有一个可以直接试走的残局。</p><p>可以带着三个问题读下去。机器能观察到什么？它可以做哪些选择？怎样评价一串选择带来的结果？</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 棋盘、电子游戏和真实环境。三类任务都要选择动作，获得反馈的方式各不相同。"><img src="assets/game-pptx-3-3/image1.png" loading="lazy" alt="棋盘、电子游戏和真实环境。三类任务都要选择动作，获得反馈的方式各不相同。"><span aria-hidden="true">⤢</span></button><figcaption>棋盘、电子游戏和真实环境。三类任务都要选择动作，获得反馈的方式各不相同。</figcaption></figure></div></details></div></div>
+<footer><a class="course-prev" href="index.html#v9-app-31-3">← 返回第 145 页</a><span class="course-page-number">146 / 224</span><a class="course-next" href="#v9-game-ppt-2">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-2" class="v4-page lesson narrow" data-page="147" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　井字棋与博弈搜索</p>
+<h2>井字棋还剩三格，<span style="white-space:nowrap">你会下在哪里？</span></h2>
+<p class="lead">你用 <strong class="x-ink">×</strong>，电脑用 <strong class="o-ink">○</strong>，轮流在空格里落子。横、竖、斜，谁先连成三个谁赢。填满还没分出胜负就算平局。<strong>现在轮到你。</strong></p>
+<div class="bodygrid">
+<div class="visual">
+<div id="demo-tree" class="exp">
+<div class="grid-head"><h3><span class="x-ink">× 你</span><span class="o-ink">○ 电脑</span></h3><div class="xt-controls"><button type="button" class="xt-launch" aria-haspopup="dialog" aria-controls="xo-tree-view"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 7v5M4 16v-4h16v4M12 12v4"/><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="1.5" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="17.5" y="16" width="5" height="5" rx="1"/></svg>看搜索树</button><button type="button" class="grid-reset">回到原局</button></div></div>
+<div class="grid-play">
+<div class="xo-board" role="group" aria-label="井字棋棋盘，按从上到下、从左到右的顺序排列"></div>
+<div class="grid-notes">
+<div class="grid-who"></div>
+<div class="grid-options" role="group" aria-label="比较电脑的两种回应"></div>
+</div>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+</div>
+</div>
+<article class="explain">
+<div class="step"><h3>先试试左下角</h3><p>你在左下落子，底行就有两个 ×，再占右下就能赢。可轮到电脑时，它只要在右上补一个 ○，顶行就连成了三个。你还有机会走下一步吗？</p></div>
+<div class="step"><h3>回到原局，改走右上角</h3><p>右上这步既能挡住顶行，又能沿斜线进攻。电脑若走右下，你就能走左下取胜。电脑若走左下挡住你，你只能走右下，双方打平。</p></div>
+<div class="step"><h3>怎样找出最稳的一步？</h3><p>把每步的选择画成分叉，就得到<strong>搜索树</strong>。你赢记 +1，平记 0，输记 −1。电脑会选让你得分最低的回应。右上、左下、右下的最低分依次是 0、−1、−1。再从中选最高的 0，走右上。这叫<strong>极小极大搜索</strong>。</p></div>
+<div class="step"><h3>哪些走法可以少算？</h3><p>先算出走右上能保平。再看左下，一旦发现电脑能立刻获胜，就可以跳过它的另一种回应。省去这些不影响选择的分支，叫作<strong>α–β 剪枝</strong>。</p></div>
+</article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>如果你第一步走右下，电脑最好的回应是什么？它还需要挡住你的底行吗？</p>
+<details><summary>查看三种走法和电脑的计算过程</summary><div class="answer">
+<div class="grid-review">
+<table class="grid-table"><caption>假设你先试右上，再试左下和右下。分数都从你的角度看。</caption><thead><tr><th>你先走</th><th>电脑的最佳回应</th><th>电脑的另一种回应</th><th>你能保证的分数</th></tr></thead><tbody></tbody></table>
+<p>你走右下时，电脑走右上就能结束比赛。即使你已经在底行连了两个 ×，也没有下一次落子的机会。试着把电脑的回应换成左下，看看它放弃了什么。</p>
+<p>表中列出了全部六种结果。程序先检查你走右上后的两种回应，确定你能保平。再看你走左下或右下的情况，只要先检查电脑走右上这一种回应，就知道你会输。这样只需检查 2 + 1 + 1 = 4 种结果。换个检查顺序，省下的计算量也会变。</p>
+</div>
+<div class="grid-more"><div><p>如果把每次落子后的棋盘画出来，起点就是原局，第一层是你能走的三步，下一层是电脑的回应。井字棋能一路算到输赢，大棋盘上常常只能提前停下，估计局面对谁更有利。</p><p>两幅图展示了更大的搜索树。先找到最下方的分数，再逐层往上算。方框表示你选较大的数，圆圈表示对手选较小的数。打叉的分支可以跳过。</p><p>在相同的搜索深度和评分方法下，正确剪枝会保留原来的最佳得分。估分本身若有偏差，程序仍可能走错。</p></div><div class="pair stack"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 方框取大，圆圈取小。根节点在 0 和 1 之间选择右支。"><img src="assets/game-pptx-3-3/image2.png" loading="lazy" alt="方框取大，圆圈取小。根节点在 0 和 1 之间选择右支。"><span aria-hidden="true">⤢</span></button><figcaption>方框取大，圆圈取小。根节点在 0 和 1 之间选择右支。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从左往右读。比较已有的界限，找出打叉的分支。"><img src="assets/game-pptx-3-3/image3.png" loading="lazy" alt="从左往右读。比较已有的界限，找出打叉的分支。"><span aria-hidden="true">⤢</span></button><figcaption>从左往右读。比较已有的界限，找出打叉的分支。</figcaption></figure></div></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-intro">← 上一页</a><span class="course-page-number">147 / 224</span><a class="course-next" href="#v9-game-ppt-3">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-3" class="v4-page lesson " data-page="148" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　围棋规则与局面评价</p>
+<h2>井字棋能算到最后，围棋算不完怎么办？</h2>
+<p class="lead">上一局只剩三格，电脑可以把每种走法算到输赢。换成围棋，它常常得在半途停下来，给眼前的局面<strong>估分</strong>。分数越高，表示程序认为这一方越有利。这个分数从哪里来？</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 先找右上角密集的黑白棋，再看中央大片空处。眼前吃到棋子和最终控制多少区域，是两个问题。"><img src="assets/game-pptx-3-3/image4.jpg" loading="lazy" alt="先找右上角密集的黑白棋，再看中央大片空处。眼前吃到棋子和最终控制多少区域，是两个问题。"><span aria-hidden="true">⤢</span></button><figcaption>先找右上角密集的黑白棋，再看中央大片空处。眼前吃到棋子和最终控制多少区域，是两个问题。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>先看棋子怎样落下</h3><p>围棋起源于中国，古称“弈”，英文叫 Go。双方轮流在交叉点上放一颗黑子或白子。标准棋盘纵横各 19 条线，空盘有 <strong>19 × 19 = 361</strong> 个落子点。</p></div><div class="step"><h3>再看一块棋能不能被吃掉</h3><p>棋子上下左右紧邻的空点叫作“气”。沿这些方向连在一起的同色棋子共用这些气。对方若占完一整块棋的气，就能把这块棋从棋盘上拿走。</p></div><div class="step"><h3>吃到几颗子，就一定领先吗？</h3><p>你在角上吃到几颗子，对方却趁机围住更大的区域。估分还得看一片棋能影响多大范围，会怎样改变后续攻防。这就是棋手所说的“势”。如果现在看不准，多算几步行吗？</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>把一颗孤立的棋子分别放在空棋盘的角、边和中央，最多各有几口气？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>角上 2 口，边上非角位置 3 口，中央 4 口。斜对角不算气。同一颗子换个位置，局部处境就不同了。</p><p>1997 年，IBM 的国际象棋程序“深蓝”在比赛中战胜了世界冠军卡斯帕罗夫。在国际象棋中，双方都要保护自己的“王”。给棋局估分时，可以参考王是否安全和还剩哪些棋子。围棋里没有“王”，要结合全盘判断双方能控制多少区域。</p><p>围棋终局的数子、数目和贴目规则各有约定。这里先用双方控制的区域理解目标，不据此判断照片里哪一方获胜。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 古棋谱把棋局保存下来。今天，棋谱还可以成为模型学习选点的示范。"><svg viewBox="479 74 456 243" role="img" aria-label="古棋谱把棋局保存下来。今天，棋谱还可以成为模型学习选点的示范。"><svg viewBox="479 74 456 243" x="479" y="74" width="456" height="243" overflow="hidden"><image href="assets/graphai-part3/p075-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>古棋谱把棋局保存下来。今天，棋谱还可以成为模型学习选点的示范。</figcaption></figure></div></details></div><div class="refs"><a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener noreferrer">IBM · 深蓝 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-2">← 上一页</a><span class="course-page-number">148 / 224</span><a class="course-next" href="#v9-game-ppt-4">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-4" class="v4-page lesson " data-page="149" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　搜索树与计算量</p>
+<h2>多算几步，就能看清一盘棋吗？</h2>
+<p class="lead">刚才的井字棋只有三个空格，你走一步后电脑只剩两种选择。围棋开局却有 361 个落子点。把当前局面画在搜索树的起点，每多算一步，树就多一层。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 沿国际象棋的棋盘往右看。一条分支是一种走法，接下来还要考虑对方的回应。"><img src="assets/game-pptx-3-3/image5.gif" loading="lazy" alt="沿国际象棋的棋盘往右看。一条分支是一种走法，接下来还要考虑对方的回应。"><span aria-hidden="true">⤢</span></button><figcaption>沿国际象棋的棋盘往右看。一条分支是一种走法，接下来还要考虑对方的回应。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>每多一层，都要再乘一次</h3><p>假设每个局面只挑 10 种走法。算两手有 100 条路径，算六手就有 <strong>10⁶ 条</strong>，再多两手会变成 1 亿条。</p></div><div class="step"><h3>提前停下，怎么给没下完的棋打分？</h3><p>在树的末端，程序需要一个评价函数，用当前局面估计未来结果。如果它偏爱眼前多吃一子，便可能忽略几步后整片棋被围住的风险。</p></div><div class="step"><h3>有限的时间先花在哪里？</h3><p>剪枝能省掉一部分分支。面对大量尚未分出高下的候选，我们还得决定优先深入哪几条，以及怎样估计没算完的局面。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>同样只算六手，若每层由 10 种走法减到 5 种，剩多少条路径？这会付出什么代价？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>剩 5⁶ = 15,625 条，是原来的 1/64。若一开始就漏掉关键走法，后面算得再深也难以补救。</p><p>这里数的是走法序列。不同次序有时会得到同一个局面。数字用于说明分支扩张的速度，不能当作围棋实际的合法局面总数。</p></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-3">← 上一页</a><span class="course-page-number">149 / 224</span><a class="course-next" href="#v9-game-ppt-5">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-5" class="v4-page lesson trial" data-page="150" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　蒙特卡洛树搜索</p>
+<h2>甲赢了六次，乙只赢了一次，下一轮还值得试乙吗？</h2>
+<p class="lead">甲试过十次，乙只试过两次。乙的记录太少，再试一次就可能改变判断。<strong>蒙特卡洛树搜索（MCTS）</strong>通过反复试走，决定下一轮把计算花在哪里。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从左到右依次是选择、扩展、模拟、回传。沿红箭头看结果怎样回到此前经过的节点。"><img src="assets/game-pptx-3-3/image6.png" loading="lazy" alt="从左到右依次是选择、扩展、模拟、回传。沿红箭头看结果怎样回到此前经过的节点。"><span aria-hidden="true">⤢</span></button><figcaption>从左到右依次是选择、扩展、模拟、回传。沿红箭头看结果怎样回到此前经过的节点。</figcaption></figure><div class="exp" id="demo-visits"><h3>模拟结局怎样改变统计？</h3><div class="choices" role="group" aria-label="模拟结局怎样改变统计？"><button type="button" data-key="0" aria-pressed="true">初始记录</button><button type="button" data-key="1" aria-pressed="false">再试一次，胜</button><button type="button" data-key="2" aria-pressed="false">再试一次，负</button></div><div class="rates"><div><b>甲</b><span><i style="width:60%"></i></span><em>6 / 10</em></div><div><b>乙</b><span><i id="rate" style="width:50%"></i></span><em id="fraction">1 / 2</em></div></div><output aria-live="polite">课堂简例只记胜负。甲暂时胜率 60%，乙只有两次记录。</output></div></div>
+<article class="explain"><div class="step"><h3>沿着已有的树往下走</h3><p>程序偏向目前表现好的分支，也给试得少的分支留出机会。前者叫利用，后者叫探索。到达树的边缘后，加入新的候选节点。</p></div><div class="step"><h3>试走的这一次，结果怎样？</h3><p>可以快速模拟到终局，看谁获胜，也可以让网络估计局面价值。DeepMind 的围棋程序 AlphaGo 在早期版本中结合了两类信息。</p></div><div class="step"><h3>把结果带回经过的节点</h3><p>沿原路更新访问次数和平均评价，下一轮再据此选择。最终落子时，AlphaGo 会看根节点各走法的访问次数。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>乙原来 1 胜 1 负。只加一次胜局，乙的胜率会超过甲吗？这足以判定乙更好吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>乙会变成 2/3，约 66.7%，超过甲的 60%。若第三次改为输，胜率就只有 1/3。记录很少时，单次结果的影响很大。</p><p>切换按钮比较的是从同一初始状态出发的两种可能结果。图表只演示胜负统计。真正的搜索还考虑轮到哪一方、网络给出的先验偏好和探索程度。</p></div></div></details></div><div class="refs"><a href="https://www.nature.com/articles/nature16961" target="_blank" rel="noopener noreferrer">AlphaGo · 2016 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-4">← 上一页</a><span class="course-page-number">150 / 224</span><a class="course-next" href="#v9-game-ppt-6">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-6" class="v4-page lesson " data-page="151" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　策略网络与价值网络</p>
+<h2>AlphaGo 怎样学会先看哪里，又怎样估计谁会赢？</h2>
+<p class="lead">2016 年，DeepMind 的 AlphaGo 以 4 比 1 战胜李世石。它在搜索中反复调用两种神经网络。一个回答“下一手先试哪里”，另一个回答“走到这里有多大胜算”。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 左图的柱子落在棋盘的不同位置。右图把整个局面汇成一个评价。"><img src="assets/game-pptx-3-3/image8.png" loading="lazy" alt="左图的柱子落在棋盘的不同位置。右图把整个局面汇成一个评价。"><span aria-hidden="true">⤢</span></button><figcaption>左图的柱子落在棋盘的不同位置。右图把整个局面汇成一个评价。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>策略网络给走法排个序</h3><p>输入当前棋盘，给各个落点分配概率。某个点概率高，表示策略更倾向在那里落子。<strong>选点概率和赢棋概率是两个量。</strong></p></div><div class="step"><h3>价值网络给整个局面打分</h3><p>假如从这个局面继续下，当前一方最终能得到怎样的结果？价值网络用以往棋局的胜负学习估计。搜索用它比较不同走法带来的局面。</p></div><div class="step"><h3>没有新棋谱，还能继续学吗？</h3><p>早期 AlphaGo 先学人类棋谱，再自我对弈。2017 年的 AlphaGo Zero 从规则和自我对弈开始，用搜索得到的走法分布和最终胜负，训练同一个网络的两种输出。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>某个落点的策略概率是 70%，能把它读成“走这里有七成胜算”吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>不能。70% 说的是策略有多倾向于选择这一点。想估计胜负，要进一步看走完后的局面、对手的回应和后续评价。</p><p>2017 年 AlphaGo 战胜柯洁。自我对弈的关键是把搜索取得的经验留给网络。下一次遇到相似局面，它就能更快地挑出值得深入计算的走法。后来的 AlphaZero 把自我对弈方法拓展到国际象棋和将棋。每种棋仍有各自的规则和胜负条件。</p></div><div class="pair stack"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 自我对弈时，同一个程序可以轮流执黑、执白。"><img src="assets/game-pptx-3-3/image7.png" loading="lazy" alt="自我对弈时，同一个程序可以轮流执黑、执白。"><span aria-hidden="true">⤢</span></button><figcaption>自我对弈时，同一个程序可以轮流执黑、执白。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 每下一盘，就有一组新的局面和一个最终结果。"><svg viewBox="363 323 276 197" role="img" aria-label="每下一盘，就有一组新的局面和一个最终结果。"><svg viewBox="363 323 276 197" x="363" y="323" width="276" height="197" overflow="hidden"><image href="assets/graphai-part3/p076-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>每下一盘，就有一组新的局面和一个最终结果。</figcaption></figure></div></div></details></div><div class="refs"><a href="https://deepmind.google/research/alphago/" target="_blank" rel="noopener noreferrer">AlphaGo 对局记录 ↗</a><a href="https://www.nature.com/articles/nature24270" target="_blank" rel="noopener noreferrer">AlphaGo Zero · 2017 ↗</a><a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener noreferrer">AlphaZero · 多种棋类 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-5">← 上一页</a><span class="course-page-number">151 / 224</span><a class="course-next" href="#v9-app-32-3">下一页 →</a></footer>
+</section>
+<section id="v9-app-32-3" class="v4-page lesson data" data-page="152" tabindex="-1">
+<p class="v4-kicker">32 / 围棋国手　·　效果评估</p>
+<h2>把输过的局面重新下，会让程序更强吗？</h2>
+<p class="lead">回到开头那手“对手很可能看穿”的棋。如果模型当时很有把握，最后却输了，这个局面就值得回看。怎样检验这样的复盘有没有用？</p>
+<div class="bodygrid">
+<div class="visual"><div class="tabbox"><table><caption>在 9 × 9 棋盘上与 KataGo 对弈</caption><thead><tr><th>比较阶段</th><th>胜率</th><th>变化</th></tr></thead><tbody><tr><td>继续训练前</td><td>69.3%</td><td>基准</td></tr><tr><td>使用 RGSC 继续训练后</td><td>78.2%</td><td>+8.9 个百分点</td></tr></tbody></table><p>Tsai 等，2026 年。KataGo 是对手程序。比较的是同一个模型继续训练前后的表现。</p></div></div>
+<article class="explain"><div class="step"><h3>找出判断与结果相差很大的局面</h3><p>若估计自己稳赢，结果却输了，判断与结果的差距就很大。研究者训练一个网络找出这类局面，优先从这里重新对弈。这种训练方法简称 RGSC。</p></div><div class="step"><h3>让比赛条件可比</h3><p>固定对手版本、棋盘和规则，平衡先后手，限定每步的用时或搜索次数，再比较多盘胜率。论文中，另外两种对照方法继续训练后，胜率没有提高。</p></div><div class="step"><h3>回到最初的问题</h3><p>深蓝和 AlphaGo 都要考虑对手的回应。面对围棋的大量分支，网络帮助选择走法和评价局面，搜索再把有希望的走法算得更仔细。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>“胜率提高了 8.9%”这句话哪里不准确？能把这个结果写成职业棋手的比赛成绩吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>两次胜率相减得到 8.9 个百分点。若以 69.3% 为基数计算相对增幅，约为 12.8%。这里的对手是程序，棋盘是 9 × 9，不能直接推广到 19 × 19 的职业比赛。</p><p>预测棋手的下一手有多准，可以衡量模仿得像不像。棋力还要靠对局检验。若条件不同，应把速度、硬件和搜索次数分开报告。两种对照方法分别是常规的 AlphaZero 训练和从过去局面中抽样的 Go-Exploit。</p></div></div></details></div><div class="refs"><a href="https://arxiv.org/abs/2602.20809" target="_blank" rel="noopener noreferrer">RGSC · 2026 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-6">← 上一页</a><span class="course-page-number">152 / 224</span><a class="course-next" href="#v9-game-ppt-7">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-7" class="v4-page lesson " data-page="153" tabindex="-1"><span class="bookmark" id="chapter-33"></span>
+<p class="v4-kicker">33 / AI 游戏　·　从画面中识别状态</p>
+<h2>棋手可以停下来想，小球会等你吗？</h2>
+<p class="lead">看左上角的打砖块画面。小球朝下飞来，玩家只能左右移动底部的托板。只要慢了一点，下一次应该做的动作就可能变了。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 先找左上角的打砖块，再挑一幅赛车画面。找出你能控制的对象，以及仍在自行移动的对象。"><img src="assets/game-pptx-3-3/image9.gif" loading="lazy" alt="先找左上角的打砖块，再挑一幅赛车画面。找出你能控制的对象，以及仍在自行移动的对象。"><span aria-hidden="true">⤢</span></button><figcaption>先找左上角的打砖块，再挑一幅赛车画面。找出你能控制的对象，以及仍在自行移动的对象。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>从“轮到谁”到“什么时候动”</h3><p>围棋下完一手才轮到对手。电子游戏的画面不断刷新，智能体要在有限时间内读懂屏幕、选动作，并观察下一帧。</p></div><div class="step"><h3>只看一张截图，能接住球吗？</h3><p>球在同一位置，可能正飞向左下，也可能飞向右上。比较相邻几帧里球的位置变化，才能推测它的方向和速度。</p></div><div class="step"><h3>给机器什么样的练习机会？</h3><p>2015 年，DeepMind 用同一套深度 Q 网络（DQN）方法分别训练智能体，在 49 款雅达利游戏上测试。网络从连续画面中提取球、托板等线索，再用得分变化学习。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>把两张连续截图的顺序对调。球出现过的位置没变，判断出的运动方向会怎样？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>方向会反过来。单张图只能告诉你球在哪里，前后顺序才给出它怎样移动的线索。相同的观察可能对应不同的真实状态。</p><p>训练方法可以通用，每个游戏仍然要积累自己的交互经验。会打砖块的网络并不会因此自动掌握赛车。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 玩家根据不断变化的画面操纵角色。智能体也需要一条从画面通向动作的途径。"><svg viewBox="51 77 392 231" role="img" aria-label="玩家根据不断变化的画面操纵角色。智能体也需要一条从画面通向动作的途径。"><svg viewBox="51 77 392 231" x="51" y="77" width="392" height="231" overflow="hidden"><image href="assets/graphai-part3/p077-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>玩家根据不断变化的画面操纵角色。智能体也需要一条从画面通向动作的途径。</figcaption></figure></div></details></div><div class="refs"><a href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener noreferrer">DQN · 2015 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-app-32-3">← 上一页</a><span class="course-page-number">153 / 224</span><a class="course-next" href="#v9-game-ppt-8">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-8" class="v4-page lesson " data-page="154" tabindex="-1">
+<p class="v4-kicker">33 / AI 游戏　·　强化学习与动作价值</p>
+<h2>托板向左挪了一步，为什么几秒后才知道这步有用？</h2>
+<p class="lead">小球还没碰到砖块，分数暂时没变。刚才的移动却可能决定能不能接住球。<strong>强化学习</strong>要把后来的得分和前面做过的动作联系起来。</p>
+<div class="bodygrid">
+<div class="visual"><div class="pair asym"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 红色托板还没触球，分数没有变化。"><img src="assets/game-pptx-3-3/image10.jpg" loading="lazy" alt="红色托板还没触球，分数没有变化。"><span aria-hidden="true">⤢</span></button><figcaption>红色托板还没触球，分数没有变化。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从左到右读。卷积层提取线索，右端为可选动作打分。"><img src="assets/game-pptx-3-3/image11.png" loading="lazy" alt="从左到右读。卷积层提取线索，右端为可选动作打分。"><span aria-hidden="true">⤢</span></button><figcaption>从左到右读。卷积层提取线索，右端为可选动作打分。</figcaption></figure></div></div>
+<article class="explain"><div class="step"><h3>观察和行动组成一个循环</h3><p>程序读取连续画面，选择左移、右移或不动。游戏更新球和托板的位置，再给出新的画面和本次分数变化。这个变化可以作为奖励。</p></div><div class="step"><h3>给动作打分，眼光放远一点</h3><p>DQN 给每个可选动作估计一个 Q 值，表示从这里先做这个动作、之后继续按策略玩下去，预计能积累多少奖励。当前奖励是 0，动作仍可能很有价值。</p></div><div class="step"><h3>预测错了，怎样改？</h3><p>把下一画面中最高的动作价值打个折，再加上刚得到的奖励，就有了这一步的学习目标。网络按估计与目标的差距调整参数。训练时，智能体也会偶尔探索别的动作。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>假设这一步奖励为 0，下一画面最好的预计回报为 10，只计入它的九成。学习目标是多少？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>0 + 0.9 × 10 = 9。若原来对这一步的估计是 4，训练会推动它向 9 靠近。这里的 9 是学习目标，屏幕上并没有立刻增加 9 分。</p><p>0.9 叫折扣因子，表示计算当前价值时，下一步以后的奖励要打多少折扣。反复利用连续的经验，较晚出现的得分就能影响较早的动作评价。</p></div></div></details></div><div class="refs"><a href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener noreferrer">DQN · 2015 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-7">← 上一页</a><span class="course-page-number">154 / 224</span><a class="course-next" href="#v9-game-ppt-9">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-9" class="v4-page lesson " data-page="155" tabindex="-1">
+<p class="v4-kicker">33 / AI 游戏　·　多智能体的对抗与学习</p>
+<h2>没教过“把箱子当墙”，它为什么学会了？</h2>
+<p class="lead">打砖块的规则一直不变。换成捉迷藏，今天能藏住的地方，明天可能被对手识破。<strong>另一个会学习的参与者，也在改变你面对的环境。</strong></p>
+<div class="bodygrid">
+<div class="visual"><div class="compare" id="demo-compare155"><div class="choices" role="group" aria-label="切换对照图"><button type="button" data-key="0" aria-pressed="true">捉迷藏 · 看见对手</button><button type="button" data-key="1" aria-pressed="false">星际争霸 · 侦察对手</button></div><div class="pair stack"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 虚拟捉迷藏。看蓝方如何借助箱子和挡板避开红方的视线。"><img src="assets/game-pptx-3-3/image12.gif" loading="lazy" alt="虚拟捉迷藏。看蓝方如何借助箱子和挡板避开红方的视线。"><span aria-hidden="true">⤢</span></button><figcaption>虚拟捉迷藏。看蓝方如何借助箱子和挡板避开红方的视线。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · AlphaStar 的对局。地图上有许多单位，玩家只能看到部分区域。"><img src="assets/game-pptx-3-3/image13.jpg" loading="lazy" alt="AlphaStar 的对局。地图上有许多单位，玩家只能看到部分区域。"><span aria-hidden="true">⤢</span></button><figcaption>AlphaStar 的对局。地图上有许多单位，玩家只能看到部分区域。</figcaption></figure></div></div></div>
+<article class="explain"><div class="step"><h3>先规定目标，让双方自己找办法</h3><p>在 OpenAI 的捉迷藏实验里，准备时间结束后，蓝方尽量不被看到，红方想办法发现它。奖励取决于能否被看见，规则没有逐条教它们怎样搬箱子。</p></div><div class="step"><h3>一方学会新招，另一方就得变</h3><p>蓝方用障碍物挡住视线，红方就可能利用斜坡翻过障碍。蓝方又有动力提前移开斜坡。新策略改变了对手下一轮要解决的问题。</p></div><div class="step"><h3>看不见对手时怎么办？</h3><p>《星际争霸 II》里，未侦察的区域可能藏着对方的单位。AlphaStar 先从人类对局中学习，再和不同风格的对手练习。它得一边侦察，一边调配资源、指挥多个单位。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>如果训练时红方永远只沿一条路寻找，蓝方每次都赢，能说明它很会隐藏吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>还不能。它可能只记住了那条路。可以换一批从未见过的对手，改变起点和障碍物的位置，检查原来的办法是否仍有效。</p><p>捉迷藏的奖励随双方可见性变化。观察到利用工具的行为，可以说明某些策略在给定规则下有用，尚不足以证明智能体理解现实世界中工具的所有用途。</p></div></div></details></div><div class="refs"><a href="https://openai.com/index/emergent-tool-use/" target="_blank" rel="noopener noreferrer">捉迷藏实验 ↗</a><a href="https://deepmind.google/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/" target="_blank" rel="noopener noreferrer">AlphaStar ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-8">← 上一页</a><span class="course-page-number">155 / 224</span><a class="course-next" href="#v9-app-33-3">下一页 →</a></footer>
+</section>
+<section id="v9-app-33-3" class="v4-page lesson data" data-page="156" tabindex="-1">
+<p class="v4-kicker">33 / AI 游戏　·　效果评估</p>
+<h2>一场得 600 分，另一场得 70 分，哪次表现更好？</h2>
+<p class="lead">两个游戏的计分单位不同。我们先给每款游戏找两个参照，分别是随机操作的分数和人类测试者的分数。再看智能体走过了这段差距的多少。</p>
+<div class="bodygrid">
+<div class="visual"><div class="tabbox"><table><caption>课堂算例 · 两种游戏各有自己的计分方式</caption><thead><tr><th>游戏</th><th>随机操作</th><th>人类参考</th><th>智能体</th></tr></thead><tbody><tr><td>甲</td><td>100</td><td>1,100</td><td>600</td></tr><tr><td>乙</td><td>20</td><td>70</td><td>70</td></tr></tbody></table><p>先减去随机得分，再除以人类参考分与随机分的差。这里两款游戏的人类参考分均高于随机分。</p></div></div>
+<article class="explain"><div class="step"><h3>先算一遍，再比较</h3><p>甲的相对成绩是 (600 − 100) ÷ (1,100 − 100) = <strong>50%</strong>。乙是 (70 − 20) ÷ (70 − 20) = <strong>100%</strong>。乙达到了该游戏的人类参考水平。</p></div><div class="step"><h3>还要问，练了多少次？</h3><p>统一游戏版本、可见画面和允许的动作，再报告训练帧数、计算投入及多次测试的波动。同样的分数，练习一万次和练习一百万次，学习效率不同。</p></div><div class="step"><h3>能不能先在脑中试一遍？</h3><p>DreamerV3 学习一个“世界模型”，预测某个动作之后可能看到什么、得到多少奖励，再利用预测出的经历训练策略。最终表现仍要回到实际环境里检验。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>如果游戏乙的智能体得了 95 分，按表里的方法换算，结果会超过 100% 吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>会。相对成绩为 (95 − 20) ÷ (70 − 20) = 150%。100% 代表选定的人类参考分，并没有规定最高分。</p><p>2025 年发表的 DreamerV3 研究用同一套配置考察了包括 Atari、Minecraft 和机器人控制在内的多种任务。模型想象得越远，预测偏差越可能累积。接下来要考虑现实中的失败代价。</p></div></div></details></div><div class="refs"><a href="https://www.nature.com/articles/s41586-025-08744-2" target="_blank" rel="noopener noreferrer">DreamerV3 · 2025 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-9">← 上一页</a><span class="course-page-number">156 / 224</span><a class="course-next" href="#v9-game-ppt-10">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-10" class="v4-page lesson " data-page="157" tabindex="-1"><span class="bookmark" id="chapter-34"></span>
+<p class="v4-kicker">34 / 扫地机器人　·　从屏幕走到现实</p>
+<h2>昨晚扫得很干净，今天挪了椅子还行吗？</h2>
+<p class="lead">想象宿舍里的一台扫地机器人。昨天它沿桌边直走，再转入床下。今天有人把椅子拉了出来，挡在原路上。照着昨天的动作再走一遍，会发生什么？</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 把地砖想成一张方格图。扫地机知道自己要去哪一格，是否就一定走得到？"><svg viewBox="69 79 393 239" role="img" aria-label="把地砖想成一张方格图。扫地机知道自己要去哪一格，是否就一定走得到？"><svg viewBox="69 79 393 239" x="69" y="79" width="393" height="239" overflow="hidden"><image href="assets/graphai-part3/p079-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>把地砖想成一张方格图。扫地机知道自己要去哪一格，是否就一定走得到？</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>机器需要知道什么？</h3><p>它要估计自己在房间里的位置，看出前方多了一条椅子腿，还要记得椅子后面那块地有没有扫过。</p></div><div class="step"><h3>机器可以做什么？</h3><p>它可以减速、停下、绕到另一边，或暂时去扫别处。执行以后还得重新观察，确认自己有没有到达预想的位置。</p></div><div class="step"><h3>怎样学会这些选择？</h3><p>接下来借驾驶看怎样向人学，借机械臂看怎样从结果学，再看语言指令怎样变成动作。最后回到这把椅子，拼出一条完整的清扫路线。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>已知椅子挡住原路线，机器换了方向。仅凭这个动作，能断定它已经知道自己在哪里吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>不能。最简单的碰撞开关也能触发转向。若能绕开椅子、补扫椅子后方、最后回到充电座，就有更多理由去检查它怎样记录位置和路线。</p><p>请比较图片中的人形机器人和扫地机器人。前者要判断织物是否拿稳，后者要判断地面是否扫过。两者都要根据执行结果调整下一步。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从洗衣篮中取衣物也要观察、动作、再观察。"><img src="assets/game-pptx-3-3/image14.png" loading="lazy" alt="从洗衣篮中取衣物也要观察、动作、再观察。"><span aria-hidden="true">⤢</span></button><figcaption>从洗衣篮中取衣物也要观察、动作、再观察。</figcaption></figure></div></details></div></div>
+<footer><a class="course-prev" href="#v9-app-33-3">← 上一页</a><span class="course-page-number">157 / 224</span><a class="course-next" href="#v9-game-ppt-11">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-11" class="v4-page lesson " data-page="158" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　感知与反馈</p>
+<h2>会按程序做饭，就能应付被挪动的锅吗？</h2>
+<p class="lead">机械臂能按固定步骤切菜，也能根据食材的位置调整动作。判断它能适应多少变化，要看环境改变后，它获得了什么信息，又用这些信息改了什么动作。</p>
+<div class="bodygrid">
+<div class="visual"><div class="pair even"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 看机械臂、工具和餐盘的相对位置。"><img src="assets/game-pptx-3-3/image15.jpg" loading="lazy" alt="看机械臂、工具和餐盘的相对位置。"><span aria-hidden="true">⤢</span></button><figcaption>看机械臂、工具和餐盘的相对位置。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 想象把操作台上的物品向左挪一点。"><img src="assets/game-pptx-3-3/image16.png" loading="lazy" alt="想象把操作台上的物品向左挪一点。"><span aria-hidden="true">⤢</span></button><figcaption>想象把操作台上的物品向左挪一点。</figcaption></figure></div></div>
+<article class="explain"><div class="step"><h3>动作可以提前写好</h3><p>在摆放固定的工作台上，工程师可以规定关节移动的顺序和幅度。电机能精确转到指定角度，却未必知道锅已经移开。</p></div><div class="step"><h3>反馈要用在合适的地方</h3><p>相机重新找到锅的位置，程序修订落点，机械臂执行后再检查。<strong>观察、判断、执行、再观察</strong>，这样反复就构成了任务层面的闭环。</p></div><div class="step"><h3>回到椅子旁</h3><p>扫地机检测到前方有障碍就转弯，也用到了反馈。是否能绕过去补扫，还要看它能不能记住哪些地方已经去过。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>仅凭这两张照片，能判断哪台机器更智能吗？你会安排什么观察？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>照片没有告诉我们控制方法。可以在可控的演示环境里比较物品位置改变前后，系统能否发现变化、修正动作、检查结果。外形和动作复杂程度都不够。</p><p>电机控制器可能一直在根据关节反馈纠正角度，而上层仍按预先设定的路线运行。讨论“闭环”时，要说明所用的反馈是在纠正关节位置、目标位置，还是整个任务的完成情况。</p></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-10">← 上一页</a><span class="course-page-number">158 / 224</span><a class="course-next" href="#v9-game-ppt-12">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-12" class="v4-page lesson " data-page="159" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　仿真与现实</p>
+<h2>仿真里能搬动箱子，换成真实箱子会怎样？</h2>
+<p class="lead">游戏里让角色向前一步，程序按规则更新位置。真实机器人发出同样的控制指令，两次到达的位置却可能不同。仿真与实物之间的这些差异，常称为 <strong>Reality Gap</strong>。</p>
+<div class="bodygrid">
+<div class="visual"><div class="compare" id="demo-compare159"><div class="choices" role="group" aria-label="切换对照图"><button type="button" data-key="0" aria-pressed="true">仿真中的接触</button><button type="button" data-key="1" aria-pressed="false">真实机械臂抓取</button></div><div class="pair stack"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 虚拟世界里的箱子有程序设定的质量和摩擦。"><img src="assets/game-pptx-3-3/image17.jpg" loading="lazy" alt="虚拟世界里的箱子有程序设定的质量和摩擦。"><span aria-hidden="true">⤢</span></button><figcaption>虚拟世界里的箱子有程序设定的质量和摩擦。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 真实机械臂需要同实际物体接触。"><img src="assets/game-pptx-3-3/image18.gif" loading="lazy" alt="真实机械臂需要同实际物体接触。"><span aria-hidden="true">⤢</span></button><figcaption>真实机械臂需要同实际物体接触。</figcaption></figure></div></div></div>
+<article class="explain"><div class="step"><h3>看到的位置可能有偏差</h3><p>游戏也可能遮住一部分信息。现实中还会遇到反光、阴影和传感器噪声。亮面箱子的边缘，换一个角度就可能很难辨认。</p></div><div class="step"><h3>做出的动作也会有偏差</h3><p>夹爪合拢后，箱子可能因重量不同而滑动。扫地机从地砖开上地毯，轮子转了相同圈数，实际前进的距离也可能改变。</p></div><div class="step"><h3>失败之后的代价变了</h3><p>仿真能重新设置场景。真机掉落物体可能损坏设备。研究者可以先利用人的示范获得起点，再在受控条件下检验遇到偏差时会怎样。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>扫地机以为前进了 1 米，实际只走了 90 厘米。哪些新的观察能帮它发现偏差？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>可以比较前后两次测得的墙面距离，或检查门框等固定标志在图中的位置。再读一次轮子转数，仍可能带着原来的误差。</p><p>现实差异有两种来源。传感器可能没有准确反映外界，执行机构也可能没有达到预期效果。排查时先区分“看错了”和“没走到”。</p></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-11">← 上一页</a><span class="course-page-number">159 / 224</span><a class="course-next" href="#v9-game-ppt-13">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-13" class="v4-page lesson " data-page="160" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　从示范中学习</p>
+<h2>看过许多次示范，机器怎样学会选择动作？</h2>
+<p class="lead">先看一个也会遇到“前方突然多了障碍”的例子。人驾驶车辆时，相机记录了路况，车辆也能记录驾驶者当时的操作。把两种记录按时间配对，就能得到学习材料。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 小窗是道路画面，主图叠加了感知线索。图上能看到道路和目标，驾驶者的操作还要从另一份记录中取得。"><img src="assets/game-pptx-3-3/image19.png" loading="lazy" alt="小窗是道路画面，主图叠加了感知线索。图上能看到道路和目标，驾驶者的操作还要从另一份记录中取得。"><span aria-hidden="true">⤢</span></button><figcaption>小窗是道路画面，主图叠加了感知线索。图上能看到道路和目标，驾驶者的操作还要从另一份记录中取得。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>一条示范由什么组成？</h3><p>例如，在同一时刻，画面显示前方有路口，仪表记录车速，控制系统记录人的转向和制动。画面和车速是输入，转向和制动是希望模型学会的动作。</p></div><div class="step"><h3>怎样从示范中学？</h3><p>让模型根据观察预测动作，比较预测和示范之间的差距，再调整参数。这样直接学习“在这种情况下，人怎么做”的方法叫<strong>行为克隆</strong>，属于模仿学习。</p></div><div class="step"><h3>搬到扫地任务里试想</h3><p>如果人示范了十次怎样从左侧绕过椅子，机器可能学会相似的转弯。可要是左边紧挨着墙，示范里有没有能借鉴的情形？</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>只保留驾驶录像，删掉同步的操作记录，还能直接按上述办法训练吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>缺少了要模仿的动作标签。录像里可能看得出车在转弯，却不一定能准确还原那一刻的控制量。画面和动作若错开几个时刻，也会教给模型错误的对应关系。</p><p>训练数据还要覆盖不同的道路、天气、行人和车辆。只见过晴天的示范，遇到大雨时就可能失去可靠的线索。图中的道路感知示例只说明机器可能接收的信息，无法仅凭图像确定整辆车采用了哪一种训练方法。</p></div></div></details></div><div class="refs"><a href="https://proceedings.mlr.press/v15/ross11a.html" target="_blank" rel="noopener noreferrer">模仿学习与纠偏 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-12">← 上一页</a><span class="course-page-number">160 / 224</span><a class="course-next" href="#v9-game-ppt-14">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-14" class="v4-page lesson " data-page="161" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　连续决策中的偏差</p>
+<h2>每一步只偏一点，为什么后来会偏得很远？</h2>
+<p class="lead">假设训练录像中的车辆大多沿车道中央行驶。模型在这些画面上模仿得很好。轮到它连续作决定时，一次很小的偏差就可能让下一幅画面变得陌生。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 设想相机逐渐离开车道中央。此时画面中的路面边线会移到什么位置？"><img src="assets/game-pptx-3-3/image20.png" loading="lazy" alt="设想相机逐渐离开车道中央。此时画面中的路面边线会移到什么位置？"><span aria-hidden="true">⤢</span></button><figcaption>设想相机逐渐离开车道中央。此时画面中的路面边线会移到什么位置？</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>动作会改写下一次输入</h3><p>回放录像时，下一帧早已拍好。实际运行时，这一刻的动作会改变下一帧。如果模型见过的都是居中画面，它可能没学过怎样从偏离状态恢复。</p></div><div class="step"><h3>少见的情形尤其值得检查</h3><p>施工改道、遮挡或临时指挥在普通数据里占比很低。这些长尾情形容易被平均分掩盖。可以在仿真回放中比较偏离前后，由专家复核困难片段。</p></div><div class="step"><h3>把“出错以后”也纳入考题</h3><p>扫地机即使能绕过椅子，也可能偏离原来的清扫带。观察它能不能发现漏扫、重新定位并补回来，比只看第一次转弯更有信息。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>一个系统在 1,000 张图里只错 10 张。如果错的全是同一类场景，99% 的总分还缺什么信息？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>要看这类场景共有多少张。如果恰好只有 10 张，它在这一类上的正确率就是 0。还要考察连续运行时，第一次失误会不会引起更多失误。</p><p>把训练时常见的画面和实际运行中遇到的画面分开统计，可以看到输入分布发生了变化。模仿学习研究会特别考察由模型自己的动作带来的这类变化。</p></div></div></details></div><div class="refs"><a href="https://proceedings.mlr.press/v15/ross11a.html" target="_blank" rel="noopener noreferrer">模仿学习与纠偏 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-13">← 上一页</a><span class="course-page-number">161 / 224</span><a class="course-next" href="#v9-game-ppt-15">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-15" class="v4-page lesson " data-page="162" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　从结果中学习</p>
+<h2>夹爪合上了，算抓取成功吗？</h2>
+<p class="lead">如果没有人逐次演示夹爪该怎么动，能不能让机器从抓取结果中学习？先说清任务。我们要它把物体从箱中拿出来，<strong>放进目标区域并松手</strong>。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 跟着一只夹爪看。接近物体、合拢、抬起、移动和放下，哪一刻才能确认任务完成？"><img src="assets/game-pptx-3-3/image18.gif" loading="lazy" alt="跟着一只夹爪看。接近物体、合拢、抬起、移动和放下，哪一刻才能确认任务完成？"><span aria-hidden="true">⤢</span></button><figcaption>跟着一只夹爪看。接近物体、合拢、抬起、移动和放下，哪一刻才能确认任务完成？</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>机器每一步知道什么？</h3><p>相机提供物体和夹爪的相对位置，关节传感器记录手臂姿态。策略根据这些观察选择往哪里移动、何时合拢或张开夹爪。</p></div><div class="step"><h3>奖励设在哪里，学到的行为就可能不同</h3><p>只要合拢就得分，空抓也能得分。只要抬起就得分，中途掉落也可能得分。把放稳也纳入奖励，就能像打砖块那样，用最后的得失修正前面动作的价值估计。</p></div><div class="step"><h3>怎样检验它有没有学会？</h3><p>换一批练习时没见过的物体，分别记录抓起、搬运和放稳的次数。若前两项很好、最后一项很差，就知道问题集中在哪里。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>20 次尝试有 16 次抓起，只有 12 次放稳。抓起成功率和整项任务成功率各是多少？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>分别是 16/20 = 80% 和 12/20 = 60%。若只问“已经抓起后有多少放稳”，分母变成 16，答案是 75%。</p><p>同样的道理适用于扫地机。轮子转动、机器经过地面和灰尘被吸走，是三个不同的结果。只奖励行驶距离，可能反而鼓励重复绕圈。</p></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-14">← 上一页</a><span class="course-page-number">162 / 224</span><a class="course-next" href="#v9-game-ppt-16">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-16" class="v4-page lesson " data-page="163" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　从仿真迁移到现实</p>
+<h2>在同一张桌上练一万次，换张桌子还能抓准吗？</h2>
+<p class="lead">假如只在亮桌面上练习，模型可能碰巧利用了物体投下的影子。换成深色桌面，影子看不清了。怎样在进实验室之前发现这样的依赖？</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 左边是仿真场景，右边是真实机械臂。先找相同的任务，再看背景、光照和物体边缘的差别。"><img src="assets/game-pptx-3-3/image21.png" loading="lazy" alt="左边是仿真场景，右边是真实机械臂。先找相同的任务，再看背景、光照和物体边缘的差别。"><span aria-hidden="true">⤢</span></button><figcaption>左边是仿真场景，右边是真实机械臂。先找相同的任务，再看背景、光照和物体边缘的差别。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>给同一任务安排不同条件</h3><p>训练时有意改变仿真里的光照、纹理和视角，也可以改变质量、摩擦或测量噪声。让模型在许多不同条件下练习，称为<strong>域随机化</strong>。</p></div><div class="step"><h3>什么应该跟着变，什么应该保持？</h3><p>如果只换桌布，目标没动，落点应该大致不变。如果物体变重，原来的动作未必还合适。训练希望模型分清哪些差异与任务有关。</p></div><div class="step"><h3>从仿真走到实物</h3><p>这一步叫 Sim2Real。研究者要在未见场景和受控真机上分别测试，记录差距，再考虑校准。扫地机也可以分别检验换地砖颜色和换地面摩擦的影响。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>想知道模型是不是靠桌布颜色来找物体，应先改颜色、改重量，还是两项一起改？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>先只改颜色，保持其他条件一致。若表现明显变化，就有理由怀疑模型利用了背景线索。再单独改变重量，才能看清第二种影响。</p><p>训练时同时改变多种条件有助于覆盖不同环境。解释失败原因时，则常常要一次只改一个因素，并重复检验。</p></div></div></details></div><div class="refs"><a href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener noreferrer">域随机化研究 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-15">← 上一页</a><span class="course-page-number">163 / 224</span><a class="course-next" href="#v9-game-ppt-17">下一页 →</a></footer>
+</section>
+<section id="v9-game-ppt-17" class="v4-page lesson " data-page="164" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　语言与动作</p>
+<h2>说一句“把蓝色衣服放进篮子”，机器要弄懂什么？</h2>
+<p class="lead">抓取练习已经指定了目标。现在把几件衣服和几个篮子放在一起，目标藏在一句话里。视觉、语言与动作模型（<strong>VLA</strong>）把指令和眼前场景联系起来。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 在图里找出衣物和篮子。若只说“放进那个篮子”，机器人还缺少什么信息？"><img src="assets/game-pptx-3-3/image22.png" loading="lazy" alt="在图里找出衣物和篮子。若只说“放进那个篮子”，机器人还缺少什么信息？"><span aria-hidden="true">⤢</span></button><figcaption>在图里找出衣物和篮子。若只说“放进那个篮子”，机器人还缺少什么信息？</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>视觉和语言共同确定目标</h3><p>视觉给出物体的位置、颜色和遮挡关系。语言给出要拿哪一件、放在哪里。把指令中的“蓝色”换成“白色”，画面不变，目标就可能改变。</p></div><div class="step"><h3>让模型的输出落实到动作</h3><p>模型可输出一段动作，例如手臂移动和夹爪开合，再由控制器执行。衣物会变形，执行一段后需要重新观察，确认目标是否仍在夹爪里。</p></div><div class="step"><h3>把指令换成“只扫桌子下面”</h3><p>扫地机要把“桌子下面”对应到房间里的一块区域。即使普通机型能按指定区域清扫，也可能只用了地图和规则。接下来看看地图从哪里来。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>把两个篮子交换位置，指令仍是“放进左边的篮子”。正确动作应跟着哪一项变化？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>先约定以谁的视角区分左右。若按机器人的视角，目标始终是现在位于左侧的篮子。若指令改为“放进白色篮子”，目标就会随白色篮子移动。</p><p>V、L、A 分别对应 Vision、Language 和 Action。这里用家务场景解释输入和输出，照片本身不足以证明图中的具体机器使用了某个 VLA 模型。</p></div></div></details></div><div class="refs"><a href="https://robotics-transformer2.github.io/" target="_blank" rel="noopener noreferrer">RT-2 · 图文与动作 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-16">← 上一页</a><span class="course-page-number">164 / 224</span><a class="course-next" href="#v9-app-34-1">下一页 →</a></footer>
+</section>
+<section id="v9-app-34-1" class="v4-page lesson " data-page="165" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　同步定位与建图</p>
+<h2>第一次进这间屋，没地图怎么知道自己在哪里？</h2>
+<p class="lead">回到宿舍。把充电座当成起点，扫地机第一次只看见半面墙、一个门框和几条椅子腿。它可以先画一张局部草图，在草图上把自己标在原点。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从左上到右下读四幅图。找出一段一直可见的墙，再看新探索的区域怎样接到旧图上。"><svg viewBox="365 329 257 157" role="img" aria-label="从左上到右下读四幅图。找出一段一直可见的墙，再看新探索的区域怎样接到旧图上。"><svg viewBox="365 329 257 157" x="365" y="329" width="257" height="157" overflow="hidden"><image href="assets/graphai-part3/p080-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>从左上到右下读四幅图。找出一段一直可见的墙，再看新探索的区域怎样接到旧图上。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>走了 1 米，还是 0.8 米？</h3><p>假设机器正对一面墙，距离 3 米。轮子转了相当于 1 米的圈数，测距仪却显示离墙还有 2.2 米。若测距准确，机器只前进了 <strong>0.8 米</strong>，轮子可能打滑了。</p></div><div class="step"><h3>边定位，边扩展地图</h3><p>把新旧观察里的门框对齐，能修正机器的位置。有了位置，新看见的墙面又能接到旧图上。反复做这两件事，就是<strong>同步定位与建图（SLAM）</strong>。</p></div><div class="step"><h3>椅子和门框对不上，该信谁？</h3><p>若墙角、门框都能对齐，只有椅子腿错了位置，就要考虑椅子被挪过。可以先把它当作当前障碍，继续观察，再判断要不要更新长期地图。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>机器人绕了一圈又看见起点的门框，画出的两扇“门”却错开了。它能用这条线索做什么？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>先核实这确实是同一个门框。如果是，就可以用这个约束修正沿途累积的位置误差，避免把一个门框重复画进地图。这叫回环检测与校正。</p><p>上面的 0.8 米来自 3 − 2.2，假设机器始终朝正前方走，墙也没有移动。若测距同样有误差，就需要结合多个参照物和多次测量来判断。</p><p>早期机型可以碰到障碍就改变方向。后来出现了用激光测距或利用相机特征定位的机型。两种传感器各有局限，关键在于能否提供可靠的位置参照。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从碰撞转向到传感器辅助定位，家用扫地机采用过不同的感知方式。"><svg viewBox="108 328 816 157" role="img" aria-label="从碰撞转向到传感器辅助定位，家用扫地机采用过不同的感知方式。"><svg viewBox="108 328 816 157" x="108" y="328" width="816" height="157" overflow="hidden"><image href="assets/graphai-part3/p079-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>从碰撞转向到传感器辅助定位，家用扫地机采用过不同的感知方式。</figcaption></figure></div></details></div></div>
+<footer><a class="course-prev" href="#v9-game-ppt-17">← 上一页</a><span class="course-page-number">165 / 224</span><a class="course-next" href="#v9-app-34-2">下一页 →</a></footer>
+</section>
+<section id="v9-app-34-2" class="v4-page lesson " data-page="166" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　覆盖路径规划</p>
+<h2>已经有地图了，怎样少走回头路，又不漏掉床边？</h2>
+<p class="lead">从门口去充电座，只要找到一条能走通的路。清扫任务还要让刷头经过每一块够得着的地面。<strong>去一个地方</strong>与<strong>覆盖一片区域</strong>给规划器出了两道不同的题。</p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 左图遇障转向，右图分区往返。先看两条路线如何绕过蓝色方块，再找可能重复经过的地方。"><svg viewBox="483 99 434 177" role="img" aria-label="左图遇障转向，右图分区往返。先看两条路线如何绕过蓝色方块，再找可能重复经过的地方。"><svg viewBox="483 99 434 177" x="483" y="99" width="434" height="177" overflow="hidden"><image href="assets/graphai-part3/p080-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>左图遇障转向，右图分区往返。先看两条路线如何绕过蓝色方块，再找可能重复经过的地方。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>先看左图，为什么总在原地打转？</h3><p>随机转向可以绕开障碍。若没有记录哪里扫过，折线就可能反复穿过房间中央，远处的角落却迟迟到不了。</p></div><div class="step"><h3>再看右图，怎样有计划地覆盖？</h3><p>把地图分成能通过的区域和障碍，在每个区域内按刷头宽度安排相邻清扫带。机器经过一条就标记一条，剩余的空白告诉它接下来去哪里。</p></div><div class="step"><h3>椅子突然挡路，马上改哪一段？</h3><p>先更新眼前能通过的范围，绕到另一条清扫带，并把暂时无法进入的地面留在待扫清单。等通道恢复，再规划补扫和回充路线。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>如果只让机器人找一条最短路径回到充电座，它一定会经过所有待扫区域吗？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>不会。最短路径可能直接穿过房间中央。覆盖规划还要记录已扫和未扫区域，让刷头覆盖目标地面，必要时允许少量重复行走。</p><p>图中的蓝线代表行走路线。机器有宽度，贴墙距离和刷头覆盖范围也会影响结果。镜面可能干扰测距，低矮的电线可能漏检，宠物还会突然横穿路线。仅凭线条整齐，很难判断每个角落是否真的清扫到了。</p></div></div></details></div></div>
+<footer><a class="course-prev" href="#v9-app-34-1">← 上一页</a><span class="course-page-number">166 / 224</span><a class="course-next" href="#v9-app-34-3">下一页 →</a></footer>
+</section>
+<section id="v9-app-34-3" class="v4-page lesson data" data-page="167" tabindex="-1">
+<p class="v4-kicker">34 / 扫地机器人　·　效果评估</p>
+<h2>覆盖了 98.25% 的地面，就扫掉了 98.25% 的灰尘吗？</h2>
+<p class="lead">回到那把挪动的椅子。机器人绕过去了，后来还补扫了椅子后方。要评价这趟清扫，先把<strong>去过哪里、走了几遍、清掉多少灰尘</strong>分开。</p>
+<div class="bodygrid">
+<div class="visual"><div class="tabbox"><table><caption>动态障碍实验 · 20 × 20 网格仿真</caption><thead><tr><th>相对速度</th><th>覆盖率</th><th>重叠率</th></tr></thead><tbody><tr><td>机器人较快</td><td>98.25%</td><td>3.06%</td></tr><tr><td>障碍物较快</td><td>96.52%</td><td>11.2%</td></tr></tbody></table><p>2025 年 D-STC 研究。数字来自仿真中的路径记录，图表没有测量灰尘。</p></div></div>
+<article class="explain"><div class="step"><h3>先读分母</h3><p>假设有 100 格可扫，机器经过了其中 95 个不同的格子，覆盖率就是 95%。再经过同一格，不会增加覆盖面积，却可能多花时间和电量。</p></div><div class="step"><h3>对比两行，哪一项变化更大？</h3><p>障碍物较快时，覆盖率下降 <strong>1.73 个百分点</strong>，重叠率上升 <strong>8.14 个百分点</strong>。这组实验中，重复经过的比例变化更明显。</p></div><div class="step"><h3>还需要一项独立测量</h3><p>在相同地面上比较清扫前后的灰尘残留，另记耗时、卡困、碰撞和能否回充。地图能帮助补扫，清洁效果还取决于刷头和吸力。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>两台机器都覆盖了 95% 的区域。一台更快，一台清扫后灰尘更少。你还需要什么信息才能选择？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer"><div><p>先说明任务更看重时间、能耗还是灰尘残留。再比较两台机器漏掉的 5% 分别在哪里。若总漏掉餐桌下面，面积很小也可能很影响使用。</p><p>这几页的共同点是，执行动作会改变下一次观察。模仿给出初始选择，结果反馈帮助改进，地图则让机器人记住自己走过哪里。</p></div></div></details></div><div class="refs"><a href="https://ieeexplore.ieee.org/document/11029278/" target="_blank" rel="noopener noreferrer">动态覆盖实验 · 2025 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-app-34-2">← 上一页</a><span class="course-page-number">167 / 224</span><a class="course-next" href="#v9-app-35-1">下一页 →</a></footer>
+</section>
+<section id="v9-app-35-1" class="v4-page lesson matrixpage" data-page="168" tabindex="-1"><span class="bookmark" id="chapter-35"></span>
+<p class="v4-kicker">35 / 搜索引擎　·　倒排索引</p>
+<h2>搜“谷歌创始人”，为什么不用把所有网页读一遍？</h2>
+<p class="lead">扫地机把探过的地方画成地图，下一次就不用从头探索。搜索引擎也提前做了一份“地图”。把“每篇文档有哪些词”反过来，记下“每个词出现在哪些文档里”，就有了<strong>倒排索引</strong>。</p>
+<div class="bodygrid">
+<div class="visual"><div class="exp" id="demo-query"><h3>从 5 篇文档中取交集</h3><div class="choices" role="group" aria-label="从 5 篇文档中取交集"><button type="button" data-key="0" aria-pressed="true">谷歌＋创始人</button><button type="button" data-key="1" aria-pressed="false">谷歌＋之父</button><button type="button" data-key="2" aria-pressed="false">社交＋网站＋项目</button></div><table class="matrix"><thead><tr><th>关键词</th><th>文档 1</th><th>文档 2</th><th>文档 3</th><th>文档 4</th><th>文档 5</th></tr></thead><tbody></tbody></table><output aria-live="polite"></output></div></div>
+<article class="explain"><div class="step"><h3>搜索发生以前，先把清单备好</h3><p>处理文档 3 时，如果里面出现“谷歌”和“创始人”，就在两个词的清单里都写入 3。以后有人来查，不必重新打开五篇原文。</p></div><div class="step"><h3>查询时，只比有关的几张清单</h3><p>“谷歌”出现在 1、2、3、4、5，“创始人”只出现在 3。要求两个词同时出现，就取清单的交集，只留下文档 3。</p></div><div class="step"><h3>换个说法，结果为什么变了？</h3><p>试着改搜“谷歌＋之父”。表中“之父”的记录与“创始人”不同。严格匹配找的是词，理解两种说法可能指向同一件事，还需要额外的语义判断。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>先猜再选。“社交＋网站＋项目”三个词各有记录，为什么仍可能一篇都找不到？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>“社交”和“网站”只在文档 5，“项目”只在文档 4。三张清单没有共同编号。真实检索系统还可改写查询、放宽条件或加入语义匹配。</p><p>1990 年的 Archie 可以帮人找 FTP 服务器上的文件。面对网页，搜索系统还要处理正文和网页间的链接。放大原表，试查“谷歌”和“地图”，两者的清单都含五篇。候选太多时就需要排序。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 五篇文档的原始倒排表。左列是词的编号，中列是词，右列是包含这个词的文档编号。"><svg viewBox="729 327 198 202" role="img" aria-label="五篇文档的原始倒排表。左列是词的编号，中列是词，右列是包含这个词的文档编号。"><svg viewBox="729 327 198 202" x="729" y="327" width="198" height="202" overflow="hidden"><image href="assets/graphai-part3/p081-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>五篇文档的原始倒排表。左列是词的编号，中列是词，右列是包含这个词的文档编号。</figcaption></figure></div></details></div></div>
+<footer><a class="course-prev" href="#v9-app-34-3">← 上一页</a><span class="course-page-number">168 / 224</span><a class="course-next" href="#v9-app-35-2">下一页 →</a></footer>
+</section>
+<section id="v9-app-35-2" class="v4-page lesson " data-page="169" tabindex="-1">
+<p class="v4-kicker">35 / 搜索引擎　·　从检索到排序</p>
+<h2>五篇都含“谷歌”和“地图”，哪一篇应该排第一？</h2>
+<p class="lead">想查今天怎样去图书馆，一篇介绍地图发展史的文章也可能反复出现“谷歌地图”。我们还要问，<strong>哪篇能回答眼前的问题，哪篇又更值得信赖？</strong></p>
+<div class="bodygrid">
+<div class="visual"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 圆点越大，网页的重要性越高。C 只有一个网页指向它，为什么仍有 34.3%？看看这个链接来自哪里。"><svg viewBox="431 323 191 163" role="img" aria-label="圆点越大，网页的重要性越高。C 只有一个网页指向它，为什么仍有 34.3%？看看这个链接来自哪里。"><svg viewBox="431 323 191 163" x="431" y="323" width="191" height="163" overflow="hidden"><image href="assets/graphai-part3/p082-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>圆点越大，网页的重要性越高。C 只有一个网页指向它，为什么仍有 34.3%？看看这个链接来自哪里。</figcaption></figure></div>
+<article class="explain"><div class="step"><h3>先看它是否切题</h3><p>查询词出现在标题还是页脚？页面是在介绍产品，还是提供可用的路线？关键词、语义和更新时间，都能帮助系统把更合适的结果往前排。</p></div><div class="step"><h3>PageRank 怎样给链接分量？</h3><p>起初每页分数相同。假设某页本轮能传出 6 分，它只链接两页，每页就分到 3 分。收到的分数会影响下一轮分配。再考虑少量随机跳转，反复更新，分数逐渐稳定。</p></div><div class="step"><h3>越重要就越应该排第一吗？</h3><p>链接能反映网页在网络中的相对重要性。一个很少被引用的校内通知，却可能最准确地说明今天哪扇门关闭。排在前面的结果还要接受相关性检验。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>甲页从 3 个网页各收到 1 分，乙页从 1 个网页收到 4 分。只看本轮传来的分数，谁更高？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>甲收到 3 分，乙收到 4 分。乙的入链少，收到的分数反而更多。再看图中橙色的 C。它只收到来自 B 的链接，但 B 很重要，且只链接到 C，所以 C 也有很高的分数。人为堆砌的链接还可能干扰排序。</p><p>排序常用 nDCG@K 评价。它让靠前的相关结果获得更高权重，再与理想顺序比较。TREC 2025 检索任务中，东京大学与一桥大学团队的两套方案在前 30 名上分别得到 0.693 和 0.652。这个指标不能读成有多少百分比的答案属实。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 沿网页之间的箭头看链接方向。一个页面可以同时给多个页面传递分数。"><svg viewBox="692 82 232 205" role="img" aria-label="沿网页之间的箭头看链接方向。一个页面可以同时给多个页面传递分数。"><svg viewBox="692 82 232 205" x="692" y="82" width="232" height="205" overflow="hidden"><image href="assets/graphai-part3/p082-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>沿网页之间的箭头看链接方向。一个页面可以同时给多个页面传递分数。</figcaption></figure></div></details></div><div class="refs"><a href="https://trec.nist.gov/pubs/trec34/papers/UTokyo.rag.pdf#page=4" target="_blank" rel="noopener noreferrer">TREC 2025 · 表 7 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-app-35-1">← 上一页</a><span class="course-page-number">169 / 224</span><a class="course-next" href="#v9-app-36-1">下一页 →</a></footer>
+</section>
+<section id="v9-app-36-1" class="v4-page lesson " data-page="170" tabindex="-1"><span class="bookmark" id="chapter-36"></span>
+<p class="v4-kicker">36 / 商品推荐　·　商品匹配与协同过滤</p>
+<h2>我没搜过皮鞋，首页为什么会推荐它？</h2>
+<p class="lead">搜索时，你先告诉系统想找什么。打开商城首页时，系统只能从以往的行为猜测你现在可能需要什么。猜测可以从商品本身出发，也可以从购买过它们的人出发。</p>
+<div class="bodygrid">
+<div class="visual"><div class="pair even"><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 手机和耳机用途互补。推荐搭配商品可以利用商品属性。"><svg viewBox="181 350 181 163" role="img" aria-label="手机和耳机用途互补。推荐搭配商品可以利用商品属性。"><svg viewBox="181 350 181 163" x="181" y="350" width="181" height="163" overflow="hidden"><image href="assets/graphai-part3/p083-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>手机和耳机用途互补。推荐搭配商品可以利用商品属性。</figcaption></figure><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 沿橙色连线找两位用户都喜欢的商品，再找只有一人买过的皮鞋。"><svg viewBox="660 337 252 181" role="img" aria-label="沿橙色连线找两位用户都喜欢的商品，再找只有一人买过的皮鞋。"><svg viewBox="660 337 252 181" x="660" y="337" width="252" height="181" overflow="hidden"><image href="assets/graphai-part3/p083-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>沿橙色连线找两位用户都喜欢的商品，再找只有一人买过的皮鞋。</figcaption></figure></div></div>
+<article class="explain"><div class="step"><h3>看商品之间的关系</h3><p>买了手机，系统可以先依据型号和接口，找出能搭配的耳机。这利用了商品知识。用途互补的两件东西，外观完全可以不同。</p></div><div class="step"><h3>看其他人留下的线索</h3><p>你和另一位顾客都买过类似的上衣、裤子和帽子。对方又买了皮鞋，系统把它列为你的候选。利用许多人的行为推断偏好，叫作<strong>协同过滤</strong>。</p></div><div class="step"><h3>新顾客怎么办？</h3><p>新用户还没有足够的购买记录，新商品也缺少互动。遇到这种“冷启动”，可以先询问偏好，利用商品说明，并留出机会展示不同类别。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>如果那顶帽子是替同学买的，这条购买记录会怎样影响下一次推荐？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>系统可能把同学的喜好也算进你的偏好。允许标明“送礼”、移除记录或反馈“不感兴趣”，能帮助系统修正这种误判。</p><p>同一条推荐可能有几种解释。要区分基于商品信息的匹配和基于行为的协同过滤，关键是查看系统用到了什么证据。推荐结果本身无法告诉我们算法如何工作。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 从面对所有人的同一条介绍，到分别选择每个人首先看到的内容。"><svg viewBox="60 75 389 240" role="img" aria-label="从面对所有人的同一条介绍，到分别选择每个人首先看到的内容。"><svg viewBox="60 75 389 240" x="60" y="75" width="389" height="240" overflow="hidden"><image href="assets/graphai-part3/p083-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>从面对所有人的同一条介绍，到分别选择每个人首先看到的内容。</figcaption></figure></div></details></div></div>
+<footer><a class="course-prev" href="#v9-app-35-2">← 上一页</a><span class="course-page-number">170 / 224</span><a class="course-next" href="#v9-app-36-2">下一页 →</a></footer>
+</section>
+<section id="v9-app-36-2" class="v4-page lesson matrixpage" data-page="171" tabindex="-1">
+<p class="v4-kicker">36 / 商品推荐　·　向量与排序</p>
+<h2>多一条购买记录，推荐顺序为什么会变？</h2>
+<p class="lead">用一组数表示一件商品，这叫<strong>向量表示</strong>。先看一个可手算的例子。两个数暂时表示偏正式、偏运动的程度，皮鞋为 (1, 0)，球鞋为 (0, 1)。</p>
+<div class="bodygrid">
+<div class="visual"><div class="exp" id="demo-rank"><h3>两件候选商品，哪件排在前面？</h3><div class="choices" role="group" aria-label="两件候选商品，哪件排在前面？"><button type="button" data-key="0" aria-pressed="true">最初两次购买</button><button type="button" data-key="1" aria-pressed="false">再买一件运动服</button><button type="button" data-key="2" aria-pressed="false">剔除送礼记录</button></div><div class="rank-history"></div><div class="rates"><div><b>皮鞋</b><span><i></i></span><em></em></div><div><b>球鞋</b><span><i></i></span><em></em></div></div><output aria-live="polite"></output></div></div>
+<article class="explain"><div class="step"><h3>先把购买记录合在一起</h3><p>外套是 (3, 0)，休闲裤是 (1, 2)。把对应位置的数分别相加再取平均，得到用户向量 <strong>(2, 1)</strong>。一条新记录会改变这个平均值。</p></div><div class="step"><h3>再给候选商品打分</h3><p>把对应位置的数相乘再相加，这叫点积。皮鞋得 2×1 + 1×0 = 2，球鞋得 1。加入运动服后再看，谁排到了前面？</p></div><div class="step"><h3>模型学到了什么？</h3><p>神经网络可以从共同购买和浏览记录中学到商品向量，这叫<strong>嵌入</strong>。例如，常被同一群人购买的裙子和鞋，在向量空间中可能很接近。学出的每个维度未必能用一个词命名。</p></div></article>
+</div>
+<div class="study"><div class="task"><p><b>自己试一试</b>运动服是替朋友买的。试着剔除这条记录。你希望系统还能提供哪些调整推荐的办法？</p>
+<details><summary>参考思路与延伸阅读</summary><div class="answer illustrated"><div><p>移除送礼记录后，用户向量回到 (2, 1)，皮鞋重新排第一。还可以允许用户编辑兴趣、查看推荐理由或关闭个性化。行为记录也可能被用于差别定价，使用目的和选择权都值得追问。</p><p>购物记录涉及个人隐私。即使只用来推荐，也要考虑收集了什么、谁能使用、能否删除。图中，同类商品往往聚在一起。把兴趣接近的用户分组，叫作用户聚类。小众商品有机会被合适的用户发现，但过度依赖旧兴趣也可能形成信息茧房。</p><p>研究案例中，GRACE 利用连续浏览行为建模。在 Home 数据上，论文报告的 nDCG@10 相对所比基线最高提高 106.7%。这评估的是前十位排序，不能推断购买人数翻倍。课堂例子只演示平均与点积。</p></div><figure class="art"><button type="button" class="zoom" aria-label="放大图示 · 由左至右看商品关联、商品向量的二维展示和用户分组。颜色表示类别，坐标轴没有预先指定的消费含义。"><svg viewBox="88 73 838 247" role="img" aria-label="由左至右看商品关联、商品向量的二维展示和用户分组。颜色表示类别，坐标轴没有预先指定的消费含义。"><svg viewBox="88 73 838 247" x="88" y="73" width="838" height="247" overflow="hidden"><image href="assets/graphai-part3/p084-graphics.png" width="960" height="540"/></svg></svg><span aria-hidden="true">⤢</span></button><figcaption>由左至右看商品关联、商品向量的二维展示和用户分组。颜色表示类别，坐标轴没有预先指定的消费含义。</figcaption></figure></div></details></div><div class="refs"><a href="https://arxiv.org/abs/2507.14758" target="_blank" rel="noopener noreferrer">GRACE · 2025 ↗</a></div></div>
+<footer><a class="course-prev" href="#v9-app-36-1">← 上一页</a><span class="course-page-number">171 / 224</span><a class="course-next" href="index.html#v11-frontiers">第四篇 →</a></footer>
+</section>
+</main>
+<dialog id="xo-tree-view" aria-labelledby="xt-title">
+<div class="xt-window">
+<header class="xt-bar">
+<h2 id="xt-title">井字棋的搜索树</h2>
+<div class="xt-switch" role="group" aria-label="选择搜索树视图">
+<button type="button" data-mode="all">全部走法</button>
+<button type="button" data-mode="mine" hidden>我的走法</button>
+<button type="button" data-mode="prune">看哪些能跳过</button>
+</div>
+<button class="xt-exit" type="button" autofocus>返回棋盘 ×</button>
+</header>
+<div class="xt-canvas"><svg class="xt-map" viewBox="0 0 1480 738" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="井字棋搜索树，点击小棋盘可查看路线"></svg></div>
+<p class="xt-caption" aria-live="polite"></p>
+</div>
+</dialog>
+<dialog aria-label="放大查看图示"><button class="close" type="button" autofocus>关闭 ×</button><div class="enlarged"></div><p></p></dialog>
+<script>
+(() => {
+  const $ = (s, root = document) => root.querySelector(s);
+  const all = (s, root = document) => [...root.querySelectorAll(s)];
+  const pages = all('main > section');
+  function setup(id, render) {
+    const block = $('#demo-' + id);
+    const buttons = all('.choices button', block);
+    function select(i) {
+      buttons.forEach((button, k) => button.setAttribute('aria-pressed', k === i));
+      $('output',block).textContent = render(i,block);
+    }
+    buttons.forEach((button,i) => button.addEventListener('click', () => select(i)));
+    select(0);
+  }
+  // × 希望得分最高，○ 希望 × 的得分最低。只在出现三连或棋盘填满时计分。
+  const game = $('#demo-tree');
+  const origin = 'OO.XXO.X.';
+  const places = ['左上','上中','右上','中左','正中','中右','左下','下中','右下'];
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const free = b => Array.from(b, (v,i)=>v==='.'?i:-1).filter(i=>i>=0);
+  const move = (b,i,v) => b.slice(0,i)+v+b.slice(i+1);
+  const win = b => lines.find(row=>b[row[0]]!=='.' && row.every(i=>b[i]===b[row[0]]));
+  function evaluate(b,turn,alpha=-Infinity,beta=Infinity) {
+    const line=win(b);
+    if(line)return b[line[0]]==='X'?1:-1;
+    if(!b.includes('.'))return 0;
+    const max=turn==='X';
+    let value=max?-Infinity:Infinity;
+    for(const i of free(b)){
+      const score=evaluate(move(b,i,turn),max?'O':'X',alpha,beta);
+      value=max?Math.max(value,score):Math.min(value,score);
+      if(max)alpha=Math.max(alpha,value);
+      else beta=Math.min(beta,value);
+      if(beta<=alpha)break;
+    }
+    return value;
+  }
+  // 对照表列出全部结果，学生也可以让电脑尝试次优回应。
+  function replies(first) {
+    const b=move(origin,first,'X');
+    return free(b).map(at=>({at,score:evaluate(move(b,at,'O'),'X')})).sort((a,b)=>a.score-b.score);
+  }
+  const scores=['输','平','赢'];
+  const trText=(r)=>places[r.at]+'，'+(r.score===0?'平局':'你'+scores[r.score+1]);
+  const tableBody=$('.grid-table tbody');
+  let best=-Infinity;
+  for(const i of free(origin)) {
+    const [a,b]=replies(i);
+    const row=tableBody.insertRow();
+    const skip=a.score<=best;
+    for(const label of [places[i],trText(a),trText(b)+(skip?'（可跳过）':''),['−1','0','+1'][a.score+1]])row.insertCell().textContent=label;
+    if(skip)row.cells[2].className='omitted';
+    best=Math.max(best,a.score);
+  }
+  const grid=$('.xo-board',game), info=$('.grid-who',game), options=$('.grid-options',game), report=$('output',game);
+  const squares=Array.from(origin,(_,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.addEventListener('click',()=>{
+      if(first===null){ first=i; choice=0; }
+      else complete=true;
+      renderGame();
+    });
+    grid.append(button);
+    return button;
+  });
+  let first=null, choice=0, complete=false;
+  function renderGame(){
+    let board=origin,answer=null,last=null;
+    options.replaceChildren();
+    if(first===null){
+      info.innerHTML='<h3>轮到你了</h3><p>三个空格都能下。点一个空格，电脑会接着走。</p>';
+      report.textContent='先看一眼顶行和底行。如果双方都想连成三个，谁能更快一步？';
+    }else{
+      const list=replies(first);
+      answer=list[choice].at;
+      board=move(move(origin,first,'X'),answer,'O');
+      if(complete && !win(board)){
+        last=free(board)[0];
+        board=move(board,last,'X');
+      }
+      info.innerHTML='<h3>你走了'+places[first]+'</h3><p>换个回应看结果</p>';
+      list.forEach(({at},k)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent='○ 走'+places[at]+(k?'':' · 最佳');
+        button.setAttribute('aria-pressed',String(choice===k));
+        button.addEventListener('click',()=>{choice=k;complete=false;renderGame();});
+        options.append(button);
+      });
+    }
+    const line=win(board);
+    squares.forEach((cell,i)=>{
+      const value=board[i];
+      const active=value==='.' && !line;
+      cell.disabled=!active;
+      cell.className=(value==='.'?'empty':value)+(line?.includes(i)?' triple':'')+(i===first||i===answer||i===last?' recent':'');
+      cell.textContent=active?places[i]:'';
+      cell.setAttribute('aria-label',places[i]+(active?'，点击落子':value==='.'?'，空格':value==='X'?'，你的叉':'，电脑的圈')+(line?.includes(i)?'，三连':''));
+    });
+    if(first===null)return;
+    if(line){
+      report.textContent=board[line[0]]==='O'
+        ? '电脑赢了。你走'+places[first]+'，电脑在右上落子，顶行三个 ○ 连成一线。试试它的另一种回应。'
+        : '你赢了！电脑漏挡了斜线。右上、正中、左下连成了三个 ×。';
+    }else if(complete){
+      report.textContent='平局。最后一步落在'+places[last]+'，九格已满，双方都没能连成三个。'+(first===2?'你挡住了横线，电脑也挡住了斜线。':'电脑错过了在右上直接获胜的机会。');
+    }else{
+      const remaining=free(board)[0];
+      report.textContent='你下'+places[first]+'，电脑下'+places[answer]+'。现在只剩'+places[remaining]+'。点一下这个空格，看看是你赢还是平局。';
+    }
+  }
+  $('.grid-reset',game).addEventListener('click',()=>{first=null;choice=0;complete=false;renderGame()});
+  renderGame();
+
+  // 第 147 页的图与对弈共用棋盘和判胜函数。每个节点只比父节点多一手。
+  const treeDialog = $('#xo-tree-view');
+  const treeSvg = $('.xt-map',treeDialog);
+  const rootGame = $('#v9-game-ppt-2');
+  const switchers = all('.xt-switch button',treeDialog);
+  const moveWords = {2:'右上',6:'左下',8:'右下'};
+  const ink='#203e42', teal='#007874', rust='#b54b27', muted='#506c71', normal='#94aba9';
+  const pointName=n=>['−1','0','+1'][n+1];
+  const resultName=n=>['你输','平局','你赢'][n+1];
+  const Xpos=[374,812,1250];
+  const childX=(k,j)=>Xpos[k]+(j===0?-99:99);
+  const records = new Map();
+  const branches = [];
+  const skipped = new Set();
+  const boardValue = (board,p) => evaluate(board,p.length%2?'O':'X');
+  function addNode(path,board,x,y,size){
+    const n={path,board,x,y,size,score:boardValue(board,path),line:win(board)};
+    records.set(path,n);
+    if(path.length) branches.push({a:records.get(path.slice(0,-1)),b:n});
+    return n;
+  }
+  addNode('',origin,812,72,112);
+  let guaranteed=-Infinity;
+  free(origin).forEach((at,k)=>{
+    const b = move(origin,at,'X');
+    const parent = addNode(String(at),b,Xpos[k],246,108);
+    let minimum=Infinity;
+    // 与教材表格一致，按右上、左下、右下的顺序查看仍然空着的格子。
+    free(b).forEach((r,j)=>{
+      const path=String(at)+r;
+      const reply=move(b,r,'O');
+      if(minimum<=guaranteed)skipped.add(path);
+      const node=addNode(path,reply,childX(k,j),428,104);
+      minimum=Math.min(minimum,node.score);
+      if(!node.line && reply.includes('.')){
+        const end=free(reply)[0];
+        addNode(path+end,move(reply,end,'X'),node.x,606,104);
+      }
+    });
+    guaranteed=Math.max(guaranteed,parent.score);
+  });
+  const optimal = [...records.values()].filter(n=>n.path.length===1).sort((a,b)=>b.score-a.score)[0];
+  const finishPath=p=>[...records.keys()].filter(key=>key.startsWith(p)).pop();
+  const principal=finishPath(optimal.path+replies(Number(optimal.path))[0].at);
+  const textAt=(x,y,str,size=22,color=ink,weight=500,anchor='middle')=>
+    '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+str+'</text>';
+  const stroke=(d,color,width,dash='')=>
+    '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+  const rect=(x,y,w,h,fill,r=0,edge='none',sw=0)=>
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+sw+'"/>';
+  function markXO(x,y,player,r=10){
+    if(player==='X')return stroke('M'+(x-r)+' '+(y-r)+'l'+(2*r)+' '+(2*r)+'m0 '+(-2*r)+'l'+(-2*r)+' '+(2*r),teal,4.2);
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.14)+'" fill="none" stroke="'+rust+'" stroke-width="4.2"/>';
+  }
+  function smallBoard(n,active) {
+    const unit=n.size/3, x=n.x-n.size/2, y=n.y-n.size/2;
+    const pos=i=>[x+(i%3+.5)*unit,y+(Math.floor(i/3)+.5)*unit];
+    let res=rect(x-3,y-3,n.size+6,n.size+6,'#fff',7,active?teal:'#b8cdcb',active?3.8:1.8);
+    if(n.path){
+      const i=Number(n.path.slice(-1)),[a,b]=pos(i);
+      res+=rect(a-unit/2,b-unit/2,unit,unit,n.board[i]==='X'?'#b5e6db':'#ffd4b8',3);
+    }
+    for(const i of [1,2]){
+      res+=stroke('M'+(x+i*unit)+' '+y+'v'+n.size+'M'+x+' '+(y+i*unit)+'h'+n.size,'#b4c8c7',1.6);
+    }
+    Array.from(n.board).forEach((p,i)=>{if(p!=='.')res+=markXO(...pos(i),p,unit*.249);});
+    if(n.line){
+      const [a,b]=pos(n.line[0]),[c,d]=pos(n.line[2]);
+      const sx=(c-a)*.174, sy=(d-b)*.174;
+      res+=stroke('M'+(a-sx)+' '+(b-sy)+'L'+(c+sx)+' '+(d+sy),n.score===1?teal:rust,3.8);
+    }
+    return res;
+  }
+  function outcome(n){
+    const color=[rust,'#225987',teal][n.score+1];
+    const fill=['#fceae2','#e4effa','#dbf2eb'][n.score+1];
+    const y=n.line && n.path.length===2?516:695;
+    let out=rect(n.x-71,y-22,142,43,fill,8)+textAt(n.x,y+8,resultName(n.score)+'　'+pointName(n.score),23,color,700);
+    if(n.path.length===2)out+=textAt(n.x,y+55,'顶行已连成三个',20,muted,500)+textAt(n.x,y+84,'对局结束',20,muted,500);
+    return out;
+  }
+  function drawEdge(a,b,chosen,skip) {
+    const y=a.y+a.size/2+5, end=b.y-b.size/2-11;
+    const mid=(y+end)/2, color=skip?'#a39e97':chosen?teal:normal;
+    const sign=Math.sign(b.x-a.x), bend=sign*11;
+    const d=a.x===b.x?'M'+a.x+' '+y+'V'+end:
+        'M'+a.x+' '+y+'V'+(mid-11)+'q0 11 '+bend+' 11H'+(b.x-bend)+'q'+bend+' 0 '+bend+' 11V'+end;
+    return stroke(d,color,chosen?5:2.7,skip?'7 7':'')+
+        '<path d="M'+(b.x-7)+' '+(end-4)+'h14l-7 11z" fill="'+color+'"/>';
+  }
+  function rowHeading(y,head,sub,player){
+    let part=textAt(80,y+4,head,24,ink,650)+textAt(80,y+35,sub,19,muted);
+    if(player)part+=markXO(80,y-37,player,11);
+    return part;
+  }
+  function drawNode(n,chosen,skip){
+    const p=n.path, len=p.length;
+    const moveLabel=moveWords[p.slice(-1)];
+    let tag=smallBoard(n,chosen);
+    if(len===1) {
+      tag+=textAt(n.x-112,n.y+8,moveLabel,25,teal,650);
+      const options=branches.filter(e=>e.a===n).map(e=>pointName(e.b.score));
+      tag+=textAt(n.x+77,n.y-4,'最低 '+pointName(n.score),24,ink,700,'start');
+      tag+=textAt(n.x+77,n.y+28,options.join(' 和 '),19,muted,500,'start');
+    }
+    if(len>1){
+      tag+=textAt(n.x+65,n.y+7,moveLabel,20,len===2?rust:teal,600,'start');
+      if(n.line||!n.board.includes('.'))tag+=outcome(n);
+    }
+    const description=Array.from(p,(v,i)=>(i===1?'电脑走':'你走')+moveWords[v]).join('，')||'初始局面';
+    return '<g data-path="'+p+'" data-board="'+n.board+'" data-score="'+n.score+'" tabindex="0" role="button" aria-label="'+description+'，局面分值 '+pointName(n.score)+'"'+
+      (skip?' opacity=".28"':'')+'>'+tag+'</g>';
+  }
+  function userLine(){
+    if(first===null)return '';
+    const pair=String(first)+replies(first)[choice].at;
+    return complete?finishPath(pair):pair;
+  }
+  let treeMode='all', trace=principal;
+  // 窄屏把落点写到棋盘下方，同一行仍然能对照六种回应。
+  const smallScreen=matchMedia('(max-width: 720px) and (orientation:portrait)');
+  function compactTree(onPath,pruned,cut){
+    const mini=new Map();
+    for(const [p,n] of records){
+      const k=free(origin).indexOf(Number(p[0]));
+      const j=p.length>1?free(records.get(p[0]).board).indexOf(Number(p[1])):0;
+      mini.set(p,{...n,x:p.length>1?50+200*k+100*j:p?100+200*k:300,
+        y:[78,262,495,686][p.length],size:[110,100,76,76][p.length]});
+    }
+    let art=markXO(42,53,'X',12)+textAt(70,62,'你',26,ink,650,'start')
+      +markXO(42,102,'O',12)+textAt(70,111,'电脑',26,ink,650,'start')
+      +textAt(478,64,'先走右上',27,teal,700)+textAt(478,109,'可保平局',26,ink,600);
+    for(const {a,b} of [...branches].sort((i,j)=>Number(onPath(i.b))-Number(onPath(j.b)))){
+      const from=mini.get(a.path),to=mini.get(b.path);
+      const delta=[0,77,47][a.path.length];
+      art+=drawEdge({...from,y:from.y+delta},to,onPath(b),pruned(b));
+    }
+    for(const [p,n] of mini){
+      const len=p.length, end=n.line||!n.board.includes('.');
+      let label=smallBoard(n,onPath(n));
+      if(len===1) {
+        label+=textAt(n.x,n.y+87,'× '+moveWords[p],27,teal,700);
+        label+=textAt(n.x,n.y+122,'最低 '+pointName(n.score),25,ink,550);
+      }else if(len>1){
+        label+=textAt(n.x,n.y+76,(len===2?'○ ':'× ')+moveWords[p.slice(-1)],23,len===2?rust:teal,650);
+      }
+      if(end) {
+        const color=n.score===1?teal:n.score===-1?rust:'#225987';
+        label+=rect(n.x-47,n.y+94,94,48,n.score===1?'#daf3e9':n.score===-1?'#fce4da':'#e2eefb',7);
+        label+=textAt(n.x,n.y+127,scores[n.score+1]+' '+pointName(n.score),26,color,700);
+        if(len===2)label+=textAt(n.x,n.y+181,'已结束',22,muted,500);
+      }
+      art+='<g data-path="'+p+'" data-board="'+n.board+'" data-score="'+n.score+'" tabindex="0" role="button" aria-label="'+
+        (Array.from(p,(v,i)=>(i===1?'电脑走':'你走')+moveWords[v]).join('，')||'初始局面')+'，局面分值 '+pointName(n.score)+'"'+
+        (pruned(n)?' opacity=".26"':'')+'>'+label+'</g>';
+    }
+    if(cut)for(const p of skipped){
+      const x=mini.get(p).x;
+      art+=stroke('M'+(x-11)+' 404l22 22m0 -22l-22 22',rust,5);
+      art+=rect(x-46,582,92,42,'#faeae1',7)+textAt(x,611,'跳过',24,rust,650);
+    }
+    return art;
+  }
+  smallScreen.addEventListener('change',()=>{
+    if(treeDialog.open)renderSearch(treeMode,trace);
+  });
+
+  function renderSearch(mode,path='') {
+    treeMode=mode;
+    trace=mode==='mine'?userLine():mode==='trace'?path:principal;
+    const cut=mode==='prune';
+    const onPath=n=>trace.startsWith(n.path);
+    const pruned=n=>cut&&skipped.has(n.path.slice(0,2));
+    let content='<title>井字棋的搜索树</title><desc>从上往下读落子顺序。三种首步各有两种回应。面对最优对手，走右上能保平，另两步会输。</desc>';
+    treeSvg.setAttribute('viewBox',smallScreen.matches?'0 0 600 846':'0 0 1480 738');
+    if(smallScreen.matches)content+=compactTree(onPath,pruned,cut);
+    else {
+    content+=rect(0,0,1480,738,'#fff',14);
+    content+=rect(0,0,163,738,'#edf4f1',12);
+    content+=rowHeading(62,'初始局面','还剩 3 格','')+rowHeading(252,'你先走','3 种选择','X')+rowHeading(435,'电脑回应','每步 2 种','O')+rowHeading(619,'你再走','只剩 1 格','X');
+    [158,332,508].forEach(y=>{content+=stroke('M20 '+y+'H143','#b7ceca',1.6);});
+    content+=markXO(245,49,'X',11)+textAt(270,57,'你',24,ink,650,'start')+markXO(352,49,'O',11)+textAt(378,57,'电脑',24,ink,650,'start');
+    content+=textAt(230,99,'浅色格标出这一步新落的棋子',21,muted,500,'start');
+    content+=textAt(974,58,'第一步走右上，可以保平',27,teal,700,'start');
+    content+=textAt(974,101,'在 0、−1、−1 中取最大值 0',23,ink,500,'start');
+    const sorted=[...branches].sort((a,b)=>Number(onPath(a.b))-Number(onPath(b.b)));
+    for(const {a,b} of sorted)content+=drawEdge(a,b,onPath(b),pruned(b));
+    for(const n of records.values())content+=drawNode(n,onPath(n),pruned(n));
+    if(cut)for(const p of skipped){
+      const n=records.get(p);
+      content+=stroke('M'+(n.x-10)+' 325l20 20m0 -20l-20 20','#b04426',4.5);
+      content+=rect(n.x-56,494,112,41,'#fcece3',7)+textAt(n.x,522,'可跳过',22,rust,650);
+    }
+    }
+    treeSvg.innerHTML=content;
+    switchers.forEach(b=>{
+      b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+      b.hidden=b.dataset.mode==='mine'&&first===null;
+    });
+    let note='';
+    if(cut)note='先算右上，已能保住 0 分。左下和右下都能被电脑一步击败，另两条灰色分支可跳过。只需检查 6 个结局中的 4 个。';
+    else if(mode==='all')note='绿线是双方都走出最佳一步的路线。由下往上算，电脑取小，你取大。点击任意棋盘，查看走到这里的过程。';
+    else if(!trace)note='从这个棋盘开始。你可以选右上、左下或右下。点击下方任意棋盘，沿绿线看它是怎样走到的。';
+    else{
+      const here=records.get(trace);
+      const walk=Array.from(trace,(v,k)=>(k===1?'电脑走':'你走')+moveWords[v]).join(' → ');
+      note=walk+'。';
+      if(here.line||!here.board.includes('.'))note+='对局结束，'+resultName(here.score)+'，你的得分为 '+pointName(here.score)+'。';
+      else if(trace.length===1)note+='看下面两种回应。电脑选对它更有利的那一步，你的得分就是 '+pointName(here.score)+'。';
+      else note+='最后只剩'+moveWords[free(here.board)[0]]+'。填上这一格，'+['你会输','双方打平','你能连成三个'][here.score+1]+'。';
+    }
+    $('.xt-caption',treeDialog).textContent=note;
+  }
+
+  function focusTreePath(e){
+    const node=e.target.closest('[data-path]');
+    if(!node)return;
+    const p=node.dataset.path;
+    renderSearch('trace',p);
+    if(e.type==='keydown')$('[data-path="'+p+'"]',treeSvg)?.focus({preventScroll:true});
+  }
+  treeSvg.addEventListener('click',focusTreePath);
+  treeSvg.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();focusTreePath(e);}
+  });
+  switchers.forEach(b=>b.addEventListener('click',()=>{
+    renderSearch(b.dataset.mode);
+    if(b.dataset.mode!=='prune')scrollToBranch();
+  }));
+  function scrollToBranch(){
+    const scroller=$('.xt-canvas',treeDialog);
+    const i=Math.max(0,free(origin).indexOf(Number(trace[0])));
+    const center=trace?Xpos[i]:812;
+    scroller.scrollLeft=center/1480*treeSvg.clientWidth-scroller.clientWidth/2;
+    scroller.scrollTop=0;
+  }
+  const graphicHash='#v9-game-tree';
+  function showSearch(){
+    renderSearch(first===null?'all':'mine');
+    if(!treeDialog.open)treeDialog.showModal();
+    scrollToBranch();
+    document.documentElement.classList.add('xt-open');
+  }
+  $('.xt-launch').addEventListener('click',()=>{
+    if(location.hash!==graphicHash)history.replaceState(null,'',graphicHash);
+    showSearch();
+  });
+  $('.xt-exit',treeDialog).addEventListener('click',()=>treeDialog.close());
+  treeDialog.addEventListener('click',e=>{if(e.target===treeDialog)treeDialog.close();});
+  treeDialog.addEventListener('close',()=>{
+    document.documentElement.classList.remove('xt-open');
+    if(location.hash===graphicHash)history.replaceState(null,'','#v9-game-ppt-2');
+  });
+
+
+  setup('visits', i => {
+    $('#rate').style.width = [50,200/3,100/3][i] + '%';
+    $('#fraction').textContent = ['1 / 2','2 / 3','1 / 3'][i];
+    return ['甲的胜率暂为 60%。乙只有两次记录，胜率暂为 50%。','如果乙第三次获胜，胜率变为 66.7%，暂时超过甲。','如果乙第三次落败，胜率变为 33.3%，低于甲。'][i];
+  });
+  const postings = {'谷歌':[1,2,3,4,5], '创始人':[3], '之父':[1,2,4,5], '社交':[5], '网站':[5], '项目':[4]};
+  setup('query', (i,block) => {
+    const terms = [['谷歌','创始人'],['谷歌','之父'],['社交','网站','项目']][i];
+    const body = $('tbody',block);
+    const docIds = [1,2,3,4,5];
+    const hits = docIds.filter(id => terms.every(t=>postings[t].includes(id)));
+    body.replaceChildren();
+    for(const term of [...terms,'交集']) {
+      const tr = body.insertRow();
+      const th = document.createElement('th');
+      th.scope = 'row'; th.textContent = term; tr.append(th);
+      docIds.forEach(id => {
+        const cell = tr.insertCell();
+        const last = term === '交集';
+        const match = (last ? hits : postings[term]).includes(id);
+        cell.textContent = match ? (last ? '保留' : '●') : '—';
+        if(match) cell.className = last ? 'kept' : 'hit';
+        cell.setAttribute('aria-label',last ? (match?'保留':'排除') : (match?'出现':'未出现'));
+      });
+    }
+    return hits.length ? '圆点表示出现过这个词。每行都有圆点的列是文档 ' + hits.join('、') + '。' : '没有一列同时有三个圆点。三个词都有记录，但交集为空。';
+  });
+  setup('rank', (i,block) => {
+    const items = [[3,0],[1,2]];
+    if(i===1) items.push([0,5]);
+    const mean = [0,1].map(axis=>items.reduce((s,v)=>s+v[axis],0)/items.length);
+    const num = v => Number.isInteger(v) ? String(v) : v.toFixed(2);
+    $('.rank-history',block).textContent = (i===1?'外套、休闲裤、运动服 (0, 5)':'外套、休闲裤') + ' → 用户向量 ' + (i===1?'(4/3, 7/3)':'(2, 1)');
+    all('.rates>div',block).forEach((r,k) => {
+      $('i',r).style.width = mean[k]/3*100+'%';
+      $('em',r).textContent = num(mean[k]) + ' 分';
+    });
+    return ['皮鞋暂时领先。这里的分数用于排序，不能当成购买概率。','运动服的第二个数较大，把平均值推向运动一侧。球鞋排到了第一。','去掉替朋友买的运动服，皮鞋又排到了第一。'][i];
+  });
+  const aside = $('aside'), handle = $('#handle'), dialog = $('dialog[aria-label="放大查看图示"]');
+  const menu = open => {
+    aside.classList.toggle('open',open);
+    handle.setAttribute('aria-expanded',open);
+    if(!open && aside.contains(document.activeElement)) document.activeElement.blur();
+  };
+  aside.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') menu(true); });
+  aside.addEventListener('pointerleave', e=>{ if(e.pointerType==='mouse') menu(false); });
+  handle.addEventListener('click',()=>menu(!aside.classList.contains('open')));
+  aside.addEventListener('click',e=>{ if(e.target.closest('a')) menu(false); });
+  document.addEventListener('pointerdown',e=>{ if(!aside.contains(e.target)) menu(false); });
+  const display = $('.enlarged',dialog);
+  document.addEventListener('click',e=>{
+    const trigger = e.target.closest('.zoom');
+    if(!trigger) return;
+    const media = trigger.firstElementChild;
+    const copy = media.cloneNode(true);
+    if(copy.matches('img')) copy.loading='eager';
+    display.replaceChildren(copy);
+    $(':scope>p',dialog).textContent = $('figcaption',trigger.parentElement).textContent;
+    dialog.showModal();
+  });
+  $('.close',dialog).onclick = () => dialog.close();
+  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
+  dialog.addEventListener('close',()=>display.replaceChildren());
+  const current = () => pages.filter(p=>p.getBoundingClientRect().top<innerHeight*.42).pop() || pages[0];
+  const chapterLinks = all('nav a[href^="#"]');
+  let active,queued = false;
+  function mark() {
+    queued = false;
+    const s = current();
+    if(active===s) return;
+    active=s;
+    const link = chapterLinks.filter(a=>$(a.hash).dataset.page<=s.dataset.page).pop();
+    for(const a of chapterLinks) a===link ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current');
+  }
+  addEventListener('scroll',()=>{if(!queued) {queued=true; requestAnimationFrame(mark);}}, {passive:true});
+  addEventListener('resize',mark);
+  document.addEventListener('keydown',e=>{
+    if(dialog.open || treeDialog.open || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if(e.key==='Escape'){menu(false);return;}
+    if(e.target.closest('audio,input,select,textarea,nav'))return;
+    const forward = ['ArrowRight','PageDown'].includes(e.key);
+    if(!forward && !['PageUp','ArrowLeft'].includes(e.key))return;
+    const s = current(),rect = s.getBoundingClientRect();
+    if(e.key==='PageDown' && rect.bottom > innerHeight+2 || e.key==='PageUp' && rect.top < -2) return;
+    e.preventDefault();
+    $(forward?'.course-next':'.course-prev',s).click();
+  });
+  for(const d of all('.task details')) {
+    d.addEventListener('toggle', () => {
+      if (!d.matches(':focus-within')) return;
+      if (d.open) {
+        d.closest('.study').scrollIntoView({block:'nearest'});
+      } else {
+        const page = d.closest('section');
+        if(page.offsetHeight<=innerHeight) page.scrollIntoView({block:'start'});
+        else d.closest('.study').scrollIntoView({block:'nearest'});
+      }
+    });
+  }
+  function align() {
+    if(location.hash===graphicHash){
+      rootGame.scrollIntoView({block:'start'});
+      showSearch();
+      mark();
+      return;
+    }
+    if(treeDialog.open)treeDialog.close();
+    const dest = document.getElementById(location.hash.slice(1))?.closest('section');
+    if(dest){dest.scrollIntoView({block:'start'});dest.focus({preventScroll:true});}
+    mark();
+  }
+  addEventListener('load',align);
+  addEventListener('hashchange',align);
+  mark();
+})();
+
+document.querySelectorAll('.compare').forEach(block=>{
+  const buttons = [...block.querySelectorAll('.choices button')];
+  const panels = [...block.querySelectorAll('figure')];
+  function show(index) {
+    panels.forEach((fig,i)=>{fig.hidden = i!==index});
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  show(0);
+});
+
+</script>
+</body>
+</html>

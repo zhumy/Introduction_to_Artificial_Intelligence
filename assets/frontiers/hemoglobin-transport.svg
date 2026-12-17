@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 274" role="img" aria-labelledby="title desc">
+  <title id="title">从肺部到运动中的肌肉</title>
+  <desc id="desc">氧气在肺部进入血液，氧分子与红细胞内血红蛋白的血红素结合。血红蛋白由两条绿色的 α 链和两条橙色的 β 链组成。在不断耗氧的肌肉附近，血红蛋白释放氧。示意图未按实际比例绘制。</desc>
+  <defs>
+    <g id="oxygen" stroke="#ae393c" stroke-width="1.5">
+      <circle cx="-6" cy="3.5" r="7.5" fill="#ed7770"/><circle cx="6" cy="-3.5" r="7.5" fill="#d94e4e"/>
+    </g>
+    <g id="chain" stroke-width="2.1">
+      <path d="M-33 -11 Q-38 -32 -15 -32 C1 -46 30 -35 30 -21 Q47 -13 33 5 C44 21 30 32 16 30 Q1 42 -14 30 C-37 33 -44 11 -33 -11Z"/>
+      <path d="M-32 -8 Q-26 -15 -28 -21 M-20 24 Q-8 30 0 27 M24 -18 Q30 -16 29 -9" fill="none" stroke-linecap="round"/>
+      <path d="M2 -25 L22 -23 20 -3 0 -5Z" fill="#fff6d2" stroke="#89622c"/>
+      <circle cx="11" cy="-14" r="5.5" fill="#795321" stroke="none"/>
+    </g>
+    <g id="lung">
+      <path d="M-9 -41 C-20 -58 -39 -30 -49 -2 S-64 64 -39 52 Q-29 46 -14 44 C-1 42 -5 22 -6 4Z" fill="#f8bcb2" stroke="#b65d50" stroke-width="2.2"/>
+      <path d="M-2 -16 L-22 1 -34 27 M-22 1 L-38 6 M-28 14 L-19 25" fill="none" stroke="#fff7f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="fiber">
+      <rect width="104" height="19" x="-52" y="-9.5" rx="9.5" fill="#f8b5a7" stroke="#a55248" stroke-width="1.7"/>
+      <path d="M-41 -7v14 M-31 -7v14 M-21 -7v14 M-11 -7v14 M-1 -7v14 M9 -7v14 M19 -7v14 M29 -7v14" fill="none" stroke="#ce7367" stroke-width="3.7"/>
+      <ellipse cx="42" rx="9" ry="9.2" fill="#f1a092" stroke="#a55248" stroke-width="1.6"/>
+      <path d="M40 -4h.2 M45 0h.2 M39 3h.2" stroke="#954c43" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#1d4247" font-size="22" font-weight="600">
+    <g transform="translate(73 111)">
+      <use href="#lung"/><use href="#lung" transform="scale(-1 1)"/>
+      <path d="M0 -61V-15M-17 0L0 -15 17 0" fill="none" stroke="#6c9395" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(564 107) rotate(-39)">
+      <use href="#fiber" y="-31"/><use href="#fiber" y="-10"/><use href="#fiber" y="11"/><use href="#fiber" y="32"/>
+    </g>
+    <g transform="translate(320 101)">
+      <g fill="#bce6d9" stroke="#197965">
+        <use href="#chain" x="-39" y="-37"/><use href="#chain" x="39" y="37"/>
+      </g>
+      <g fill="#ffdaab" stroke="#be641d">
+        <use href="#chain" x="39" y="-37"/><use href="#chain" x="-39" y="37"/>
+      </g>
+      <g font-size="25" font-family="Georgia,serif">
+        <text x="-48" y="-24">α</text><text x="30" y="-24">β</text>
+        <text x="-48" y="50">β</text><text x="30" y="50">α</text>
+      </g>
+      <g stroke="#8f5c36" stroke-width="2">
+        <path d="M-28 -51l9 -12M50 -51l9 -12M-28 23l9 -12M50 23l9 -12"/>
+      </g>
+      <use href="#oxygen" x="-15" y="-66"/><use href="#oxygen" x="63" y="-66"/>
+      <use href="#oxygen" x="-15" y="8"/><use href="#oxygen" x="63" y="8"/>
+    </g>
+    <g stroke="#217d78" stroke-linecap="round" stroke-width="3.5" fill="none">
+      <path d="M141 107h83m-12 -9 12 9 -12 9M415 107h75m-12 -9 12 9 -12 9"/>
+    </g>
+    <g fill="#096b65"><text x="182" y="88">结合氧</text><text x="453" y="88">释放氧</text></g>
+    <use href="#oxygen" x="182" y="138"/><use href="#oxygen" x="453" y="138"/>
+    <text x="73" y="206">肺部</text><text x="320" y="206">红细胞中的血红蛋白</text><text x="562" y="206">运动的肌肉</text>
+    <path stroke="#d3e2dc" d="M10 222h620"/>
+    <g font-size="19" font-weight="500" fill="#36565a" text-anchor="start">
+      <use href="#oxygen" x="66" y="247"/><text x="90" y="254">氧分子</text>
+      <path d="M185 237h20v20h-20Z" fill="#fff6d2" stroke="#89622c" stroke-width="2"/>
+      <circle cx="195" cy="247" r="5.5" fill="#795321"/><text x="216" y="254">血红素与中心的铁</text>
+      <rect x="400" y="238" width="18" height="18" rx="4" fill="#bce6d9" stroke="#197965" stroke-width="2"/><text x="426" y="254">α 链</text>
+      <rect x="502" y="238" width="18" height="18" rx="4" fill="#ffdaab" stroke="#be641d" stroke-width="2"/><text x="528" y="254">β 链</text>
+    </g>
+  </g>
+</svg>

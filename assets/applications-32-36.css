@@ -1,0 +1,302 @@
+/* 第三篇第 32–36 节。布局限于这 26 页和两个对话框。 */
+/* Keep the chapter separator in the scroll view. A directory jump lands on the slide. */
+@media screen {
+  .v4-chapter:has(> .app-lesson) {
+    --app-heading-height: 3.5rem;
+    scroll-margin-top: calc(-1 * var(--app-heading-height));
+  }
+  .v4-chapter:has(> .app-lesson) > .chapter-heading {
+    box-sizing: border-box;
+    height: var(--app-heading-height);
+    padding-block: 0;
+    display: flex;
+    align-items: center;
+  }
+}
+.course-v12 main section.v4-page.app-lesson{color:var(--course-muted)}
+:is(.app-lesson,.app-dialog){
+ --course-line:#c2d5d1; --course-accent:#007974; --course-panel:#edf4f1; --course-ink:#203e42; --course-muted:#45616b;
+ --gap:clamp(12px,1.7svh,24px);
+ --body:clamp(18px,min(1.5vw,2.45svh),25px); --sub:clamp(15px,min(1.2vw,1.95svh),20px);
+ --h:clamp(280px,min(43svh,31vw),560px);
+}
+:is(.app-lesson,.app-dialog) *{box-sizing:border-box}
+:is(.app-lesson,.app-dialog) figure,:is(.app-lesson,.app-dialog) p,:is(.app-lesson,.app-dialog) h2,:is(.app-lesson,.app-dialog) h3,:is(.app-lesson,.app-dialog) h4{margin:0}
+:is(.app-lesson,.app-dialog){color:var(--course-muted);font:var(--body)/1.54 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:is(.app-lesson,.app-dialog) a{color:var(--course-accent);text-underline-offset:.2em}
+:is(.app-lesson,.app-dialog) button{font:inherit;border:0;border-radius:0;padding:0;background:transparent;cursor:pointer;color:inherit}
+:is(.app-lesson,.app-dialog) a:focus-visible,:is(.app-lesson,.app-dialog) button:focus-visible,:is(.app-lesson,.app-dialog) summary:focus-visible{outline:3px solid #e29d34;outline-offset:2px}
+:is(.app-lesson,.app-dialog) strong{color:var(--course-ink);font-weight:650}
+.course-v12 main section.v4-page.app-lesson{padding:clamp(16px,2.6svh,32px) clamp(24px,2.6vw,48px) 0!important;position:relative;display:flex;flex-direction:column;gap:calc(var(--gap) * .72);outline:none}
+.course-v12 main section.v4-page.app-lesson>.v4-kicker{margin:0!important;color:#466269;font-weight:600;font-size:clamp(14px,.76em,19px);letter-spacing:.035em}
+.course-v12 main section.v4-page.app-lesson>h2{margin:0!important;font:600 clamp(27px,min(2.37vw,4.2svh),42px)/1.26 "Songti SC","STSong","Noto Serif CJK SC",serif!important;color:var(--course-ink);text-wrap:balance}
+.app-lesson .lead{color:#385962;font-size:1.05em;line-height:1.48}
+.app-lesson .bodygrid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;flex:1 0 auto;gap:clamp(22px,2.4vw,55px);padding:5px 0}
+.app-lesson .bodygrid>*,.app-lesson .study>*,.app-lesson .pair>*,.app-lesson .answer>*{min-width:0}
+.app-lesson .explain{display:grid;gap:calc(.77 * var(--gap))}
+.app-lesson .step+.step{border-top:1px solid var(--course-line);padding-top:calc(.73 * var(--gap))}
+.app-lesson .step h3,.app-lesson .exp h3,.app-lesson .tabbox caption{font-weight:650;color:var(--course-accent);font-size:1.1em;line-height:1.35;margin-bottom:.22em}
+.app-lesson .art{display:grid;justify-items:stretch;gap:7px}
+.app-lesson .zoom{display:block;position:relative;width:100%;height:var(--h);padding:0;cursor:zoom-in;overflow:hidden;background:#fff;border:1px solid var(--course-line);border-radius:10px}
+:is(.app-lesson,.app-dialog) .zoom>img,:is(.app-lesson,.app-dialog) .zoom>svg,.app-dialog .enlarged>img,.app-dialog .enlarged>svg{display:block;width:100%;height:100%;object-fit:contain}
+.app-lesson .zoom span{position:absolute;right:6px;bottom:6px;color:var(--course-ink);background:#f2f8f7ef;border:1px solid var(--course-line);border-radius:6px;line-height:1.3;padding:1px 6px;font-size:18px}
+.app-lesson .zoom:hover span{background:var(--course-accent);color:white}
+.course-v12 main .app-lesson .art figcaption{display:block;background:transparent;padding:0;min-height:0;text-align:center;color:var(--course-muted);line-height:1.42;font-size:var(--sub);text-wrap:pretty}
+.app-lesson .pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.app-lesson .pair.asym{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+.app-lesson .pair:not(.stack) .zoom{height:min(30svh,21vw)}
+.app-lesson .pair.stack{grid-template-columns:1fr;gap:10px}
+.app-lesson .pair.stack .zoom{height:calc(var(--h)*.48)}
+.app-lesson .study{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;background:var(--course-panel);border-left:4px solid var(--course-accent);padding:.5em .86em;border-radius:0 8px 8px 0}
+.app-lesson .task{flex:1 1 58%}
+.app-lesson .task b{color:var(--course-accent);margin-right:.75em;white-space:nowrap}
+.app-lesson .task>p{font-size:.96em;font-weight:500;line-height:1.5}
+:is(.app-lesson,.app-dialog) summary{cursor:pointer;width:fit-content;font-size:var(--sub);color:#006e69;line-height:1.65}
+:is(.app-lesson,.app-dialog) summary:hover{text-decoration:underline;text-underline-offset:.19em}
+.app-lesson .refs{display:flex;flex-direction:column;gap:.15em;text-align:right;font-size:clamp(14px,.76em,18px);line-height:1.45}
+.app-lesson .study:has(details[open]) .task{flex-basis:100%}
+.app-lesson .study:has(details[open]) .refs{flex-flow:row wrap;gap:5px 18px}
+.app-lesson details:not([open])>.answer{display:none}
+.app-lesson .answer{border-top:1px solid var(--course-line);padding:.8em 0 .55em;margin-top:.3em}
+.app-lesson .answer.illustrated{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.2em}
+.app-lesson .answer p+p{margin-top:.65em}
+.app-lesson .answer .zoom{height:min(33svh,24vw)}
+.app-lesson .answer .stack{grid-template-columns:1fr 1fr}
+.app-lesson .answer .stack .zoom{height:min(26svh,17vw)}
+.app-lesson.data .bodygrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.app-lesson .tabbox,.app-lesson .exp{background:#fff;border:1px solid var(--course-line);border-radius:12px;padding:clamp(13px,1.5vw,30px)}
+.app-lesson .tabbox caption{text-align:left;margin-bottom:.84em}
+.app-lesson .tabbox p{font-size:.85em;margin-top:.9em;line-height:1.5}
+.app-lesson table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.app-lesson th,.app-lesson td{border-bottom:1px solid var(--course-line);padding:.68em .22em}
+.app-lesson th{font-weight:600}
+.app-lesson thead{background:#e2efeb;color:#066f6b}
+.app-lesson .tabbox td:first-child,.app-lesson .tabbox th:first-child{text-align:left;padding-left:.52em}
+.app-lesson .tabbox td:not(:first-child){color:#214a50;font-size:1.08em;font-weight:600;white-space:nowrap}
+.app-lesson .exp{display:grid;gap:calc(.9 * var(--gap));padding:clamp(12px,1.1vw,24px)}
+.app-lesson .exp h3{margin:0}
+.app-lesson .choices{display:flex;flex-wrap:wrap;gap:6px}
+.app-lesson .choices button{padding:.34em .62em;background:#f3f7f6;border:1px solid #b0cbc6;font-size:.87em;font-weight:550;color:#22565a;border-radius:6px;line-height:1.45}
+.app-lesson .choices button:hover{border-color:var(--course-accent)}
+.app-lesson .choices [aria-pressed=true]{background:#067974;border-color:#067974;color:white}
+.app-lesson .exp output{display:block;line-height:1.45;font-size:.92em;background:#edf4f1;color:#294b51;padding:.45em .65em;border-radius:6px}
+/* 井字棋残局 */
+#v9-game-ppt-2{--cross:#007a76;--ring:#bc512d}
+#v9-game-ppt-2 .bodygrid{grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:2vw}
+#v9-game-ppt-2 .explain{line-height:1.46;gap:.51em}
+#v9-game-ppt-2 .step+.step{padding-top:.45em}
+#v9-game-ppt-2 .step h3{font-size:1.06em;margin-bottom:.14em}
+:is(.app-lesson,.app-dialog) .x-ink{color:var(--cross)}
+:is(.app-lesson,.app-dialog) .o-ink{color:var(--ring)}
+#demo-tree{grid-template-columns:minmax(0,1fr);gap:.62em}
+.app-lesson .grid-head,.app-lesson .grid-head h3{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.app-lesson .grid-reset,.app-lesson .grid-options button{border-radius:6px;font-weight:600;font-size:.87em;line-height:1.5;color:#255b5a;border:1px solid #afd0c9;background:#f4f9f7;padding:.36em .7em}
+.app-lesson .grid-reset:hover,.app-lesson .grid-options button:hover{border-color:var(--cross)}
+.app-lesson .grid-play{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1em}
+.app-lesson .xo-board{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;background:#81a19e;width:min(100%,34svh);aspect-ratio:1;margin:auto;isolation:isolate}
+.app-lesson .xo-board button{background:white;display:grid;place-items:center;padding:0;position:relative;font-weight:550;line-height:1;color:var(--course-ink);font-size:.9em}
+.app-lesson .xo-board button:disabled{cursor:default;opacity:1}
+.app-lesson .xo-board button:enabled{background:#edf5f1;color:#2c645f}
+.app-lesson .xo-board button:enabled:hover,.app-lesson .xo-board button:focus-visible{background:#cfe9de;z-index:1}
+.app-lesson .xo-board .X:before,.app-lesson .xo-board .X:after{content:"";position:absolute;left:46%;top:13%;height:74%;width:8%;background:var(--cross);border-radius:20px;transform:rotate(45deg)}
+.app-lesson .xo-board .X:after{transform:rotate(-45deg)}
+.app-lesson .xo-board .O:before{content:"";width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,transparent 73%,var(--ring) 75% 98%,transparent 100%)}
+.app-lesson .xo-board .recent.X{background:#d3f1e9}
+.app-lesson .xo-board .recent.O{background:#ffe7da}
+.app-lesson .xo-board .triple.O{background:#ffdac5}
+.app-lesson .xo-board .triple.X{background:#b8eadb}
+.app-lesson .grid-who h3{font-size:1em;line-height:1.4}
+.app-lesson .grid-who p{margin-top:.35em;font-size:.91em;line-height:1.52}
+.app-lesson .grid-options{display:grid;gap:.45em;margin-top:.65em}
+.app-lesson .grid-options:empty{display:none}
+.app-lesson .grid-options button{text-align:left;padding:.42em .6em}
+.app-lesson .grid-options button[aria-pressed=true]{border-color:var(--ring);background:#fff2e9;color:#963e1e}
+#demo-tree output{min-height:3.8em}
+.app-lesson .grid-review caption{text-align:left;padding:0 0 .55em;font-weight:600}
+.app-lesson .grid-table{margin-bottom:.8em}
+.app-lesson .grid-table td,.app-lesson .grid-table th{padding:.42em .22em}
+.app-lesson .grid-table .omitted{color:#506c70;background:#f9f8ef}
+.app-lesson .grid-more{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.1em;border-top:1px solid var(--course-line);margin-top:1em;padding-top:1em}
+@media(min-width:961px) and (max-height:825px){
+#v9-game-ppt-2 .explain{line-height:1.4;gap:.36em}
+#v9-game-ppt-2 .step+.step{padding-top:.33em}
+#demo-tree{gap:.5em}
+}
+@media(min-width:961px) and (max-width:1120px){
+.app-lesson .grid-play{gap:.65em}
+.app-lesson .grid-options button{font-size:.82em;padding:.5em .42em}
+}
+@media(max-width:960px){
+.app-lesson .grid-play{gap:12px}
+.app-lesson .xo-board{width:min(100%,315px)}
+#v9-game-ppt-2 .bodygrid{gap:1.2em}
+.app-lesson .grid-more{grid-template-columns:1fr}
+.app-lesson .grid-table{font-size:15px}
+}
+@media(max-width:580px){
+.app-lesson .grid-play{grid-template-columns:minmax(0,1fr);gap:13px}
+.app-lesson .xo-board{width:min(100%,252px)}
+.app-lesson .grid-who{text-align:center}
+.app-lesson .grid-who p{margin-top:.08em}
+.app-lesson .grid-options{grid-template-columns:1fr 1fr;margin-top:.4em}
+.app-lesson .grid-options button{padding:.5em .2em;text-align:center;font-size:14px}
+.app-lesson .grid-head h3{gap:.6em;font-size:1em}
+.app-lesson .grid-table{font-size:14px}
+.app-lesson .grid-table td,.app-lesson .grid-table th{padding:.45em .13em}
+}
+
+.app-lesson.trial .zoom{height:clamp(104px,17svh,230px)}
+.app-lesson.trial .visual{display:grid;gap:var(--gap)}
+#demo-visits{gap:calc(.57 * var(--gap))}
+.app-lesson .rates{display:grid;gap:.32em;font-variant-numeric:tabular-nums}
+.app-lesson .rates>div{display:grid;grid-template-columns:2.4em 1fr 4.3em;align-items:center;gap:.65em}
+.app-lesson .rates span{background:#e9f0ed;height:.76em;border-radius:3px}
+.app-lesson .rates i{display:block;height:100%;background:#087d78;border-radius:3px;transition:width .24s}
+.app-lesson .rates>div+div i{background:#ce8935}
+.app-lesson .rates em{text-align:right;font-style:normal;font-weight:600}
+.app-lesson .rank-history{font-size:.95em}
+.app-lesson .matrix{font-size:.94em}
+.app-lesson .matrix th,.app-lesson .matrix td{padding:.38em .16em}
+.app-lesson .matrix td{color:#94a3a1}
+.app-lesson .matrix .hit{color:#087d78}
+.app-lesson .matrix tr:last-child{background:#f3f7f6;color:#264a50}
+.app-lesson .matrix td.kept{color:white;background:#087d78;font-weight:bold}
+dialog.app-dialog{background:#fff;border:0;border-radius:10px;width:96vw;max-width:96vw;max-height:96svh;color:var(--course-ink);padding:12px}
+dialog.app-dialog::backdrop{background:#081d27cf}
+dialog.app-dialog .close{display:block;margin-left:auto;color:#135d60;background:#edf4f1;padding:4px 13px;border-radius:6px;font-size:16px}
+.app-dialog .enlarged{height:74svh;margin:8px 0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+dialog.app-dialog>p{font-size:clamp(16px,1.1vw,20px);text-align:center}
+@media(min-width:961px) and (max-height:825px){
+:is(.app-lesson,.app-dialog){--body:clamp(17px,min(1.44vw,2.5svh),20px);--gap:12px;--sub:clamp(14px,1.12vw,16px);--h:min(42svh,31vw);--edge:11px}
+:is(.app-lesson,.app-dialog){line-height:1.45}
+.course-v12 main section.v4-page.app-lesson{padding-top:15px!important;gap:8px}
+.app-lesson .step+.step{padding-top:8px}
+.app-lesson .bodygrid{padding:2px 0;gap:1.6vw}
+.app-lesson .explain{gap:8px}
+.app-lesson .study{padding:.42em .8em}
+.app-lesson .pair.stack .zoom{height:calc(var(--h)*.45)}
+.app-lesson.trial .visual{gap:8px}
+.app-lesson.trial .zoom{height:15svh}
+.app-lesson .exp{padding:12px}
+}
+@media(min-width:961px) and (max-width:1150px){
+.app-lesson .bodygrid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.app-lesson .step h3{font-size:1.07em}
+.app-lesson .exp{font-size:.96em}
+.app-lesson .choices button{padding:.32em .37em}
+}
+@media(max-width:960px){
+:is(.app-lesson,.app-dialog){--body:18px;--h:clamp(195px,60vw,420px)}
+.course-v12 main section.v4-page.app-lesson{padding:19px clamp(14px,4vw,35px) 0!important;gap:14px}
+.course-v12 main section.v4-page.app-lesson>h2{font-size:clamp(24px,4.6vw,32px)!important}
+.app-lesson .lead{font-size:1em}
+.course-v12 main section.v4-page.app-lesson .bodygrid,.app-lesson .answer.illustrated{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.course-v12 main .app-lesson .art figcaption{text-align:left}
+.app-lesson .pair,.app-lesson .pair.asym,.app-lesson .answer .stack{grid-template-columns:1fr;gap:18px}
+.app-lesson .pair.stack .zoom,.app-lesson .pair:not(.stack) .zoom,.app-lesson .answer .zoom,.app-lesson .answer .stack .zoom{height:var(--h)}
+.app-lesson.trial .zoom{height:clamp(90px,30vw,180px)}
+.app-lesson .exp{font-size:17px;padding:12px 10px}
+.app-lesson .choices button{font-size:15px}
+.app-lesson .matrix{font-size:clamp(13px,3.5vw,16px)}
+.app-lesson .matrix th,.app-lesson .matrix td{padding:.52em .06em}
+.app-lesson .matrix th:first-child{width:21%}
+.app-lesson .tabbox{padding:13px}
+.app-lesson .tabbox table{font-size:clamp(14px,3.7vw,18px)}
+.app-lesson .task{flex:1 0 100%}
+.app-lesson .task>p{font-size:1em}
+.app-lesson .study{padding:.72em}
+.app-lesson .refs{flex-flow:row wrap;gap:5px 12px;text-align:left}
+.app-dialog .enlarged{height:65svh}
+}
+@media(prefers-reduced-motion:reduce){:is(.app-lesson,.app-dialog) *{transition:none!important}}
+@media print{
+:is(.app-lesson,.app-dialog){--body:13pt;--gap:9px;--sub:11pt;--h:75mm}
+:is(.app-lesson,.app-dialog){background:white}
+.course-v12 main section.v4-page.app-lesson{padding:9mm!important;min-height:0;gap:5px;break-after:page}
+.course-v12 main .app-lesson button.zoom{display:block!important}
+.course-v12 main .app-lesson .xo-board button{display:grid!important}
+.app-lesson .xt-controls{display:none}
+dialog.app-dialog,.app-lesson .zoom span{display:none}
+.course-v12 main section.v4-page.app-lesson>h2{font-size:21pt!important}
+}
+
+.app-lesson .compare{display:grid;gap:12px}
+.app-lesson .compare .pair.stack .zoom{height:min(39svh,27vw)}
+.app-lesson .compare .art{grid-area:1 / 1}
+.app-lesson .compare .art[hidden]{display:none}
+@media(max-width:960px){.app-lesson .compare .pair.stack .zoom{height:clamp(165px,48vw,350px)}}
+@media print{.app-lesson .compare .choices{display:none}.app-lesson .compare .art[hidden]{display:grid}.app-lesson .compare .art{grid-area:auto}.app-lesson .compare .pair.stack .zoom{height:33mm}}
+
+
+/* 第 147 页 · 局面与搜索树 */
+.app-lesson .grid-head .xt-controls{display:flex;align-items:center;gap:.45em}
+:is(.app-lesson,.app-dialog) .xt-launch,.app-dialog .xt-exit,.app-dialog .xt-switch button{font-size:.87em;line-height:1.5;padding:.36em .72em;border-radius:6px;font-weight:600}
+:is(.app-lesson,.app-dialog) .xt-launch,.app-dialog .xt-switch button[aria-pressed=true]{color:white;background:#007873;border:1px solid #007873}
+:is(.app-lesson,.app-dialog) .xt-launch:hover,.app-dialog .xt-switch button[aria-pressed=true]:hover{background:#005f5c}
+:is(.app-lesson,.app-dialog) .xt-launch{display:flex;align-items:center;gap:.28em}
+:is(.app-lesson,.app-dialog) .xt-launch svg{width:1.15em;height:1.15em}
+html.xt-open{overflow:hidden}
+#xo-tree-view{width:min(98vw,1980px);max-width:98vw;height:min(97svh,1130px);max-height:97svh;padding:0;background:#faf8f2;border-radius:12px}
+.app-dialog .xt-window{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.5em;padding:clamp(12px,1.12vw,24px) clamp(14px,1.6vw,32px) .8em}
+.app-dialog .xt-bar,.app-dialog .xt-switch{display:flex;align-items:center;gap:.5em}
+.app-dialog .xt-bar{justify-content:space-between}
+.app-dialog .xt-bar h2{font:600 clamp(25px,2.1vw,41px)/1.26 "Songti SC",STSong,serif;color:var(--course-ink)}
+.app-dialog .xt-switch{margin-left:auto;margin-right:.5em;gap:.33em}
+.app-dialog .xt-switch button,.app-dialog .xt-exit{background:white;border:1px solid var(--course-line);color:#2a5358;font-size:clamp(15px,1.2vw,21px)}
+.app-dialog .xt-exit{color:#193e44;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.22em}
+.app-dialog .xt-switch button:hover,.app-dialog .xt-exit:hover{border-color:#007873}
+.app-dialog .xt-canvas{display:grid;grid-template-columns:100%;grid-template-rows:100%;background:white;overflow:auto;overscroll-behavior:contain;border:1px solid var(--course-line);border-radius:10px}
+.app-dialog .xt-map{display:block;width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.app-dialog .xt-map g[data-path]{cursor:pointer;outline:none}
+.app-dialog .xt-map g[data-path]:hover>rect:first-child,.app-dialog .xt-map g[data-path]:focus-visible>rect:first-child{stroke:#c88319;stroke-width:4}
+.app-dialog .xt-caption{display:block;line-height:1.46;font-size:clamp(16px,1.32vw,24px);color:#23494d;font-weight:500;border-left:4px solid #007873;padding:.48em .78em;background:#e7f1ed}
+@media(max-width:1100px){
+.app-dialog .xt-bar{gap:.15em}
+.app-dialog .xt-switch{margin-right:.1em}
+.app-dialog .xt-switch button,.app-dialog .xt-exit{padding:.42em .58em}
+}
+@media(max-width:950px),(max-height:610px){
+#xo-tree-view{height:100svh;width:100vw;max-height:100svh;max-width:100vw;border-radius:0}
+.app-dialog .xt-window{gap:7px;padding:9px}
+.app-dialog .xt-canvas{overscroll-behavior:contain}
+.app-dialog .xt-map{min-width:0;min-height:0}
+.app-dialog .xt-bar{flex-wrap:wrap}
+.app-dialog .xt-caption{font-size:15px}
+}
+@media(max-width:690px){
+.app-dialog .xt-switch{order:3;width:100%;margin:4px 0 1px;gap:5px}
+.app-dialog .xt-switch button{font-size:14px}
+.app-dialog .xt-bar h2{font-size:23px}
+.app-dialog .xt-canvas{scrollbar-width:thin}
+.app-dialog .xt-caption{font-size:14px}
+}
+@media(max-width:580px){
+.app-lesson .grid-head{gap:.2em}
+.app-lesson .grid-head .xt-controls{gap:.28em}
+:is(.app-lesson,.app-dialog) .xt-launch,.app-lesson .grid-head .grid-reset{font-size:14px;padding:.4em .45em}
+:is(.app-lesson,.app-dialog) .xt-launch svg{display:none}
+}
+@media(max-width:385px){
+.app-lesson .grid-head{flex-wrap:wrap;row-gap:6px}
+.app-lesson .grid-head h3{font-size:15px}
+.app-lesson .grid-head .xt-controls{margin-left:auto}
+}
+@media(max-width:480px){
+  #v9-game-ppt-2>h2 span{display:block}
+}
+
+
+@media(max-width:720px) and (orientation:portrait){
+.app-dialog .xt-map{min-height:min(130vw,760px)}
+.app-dialog .xt-window{padding:8px 5px;gap:5px}
+.app-dialog .xt-bar{padding:0 5px}
+.app-dialog .xt-switch button{font-size:clamp(12px,3.6vw,16px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+.app-dialog .xt-map{min-height:365px}
+.app-dialog .xt-switch{order:0;width:auto;margin-left:auto}
+.app-dialog .xt-bar h2{font-size:18px}
+.app-dialog .xt-bar button{font-size:13px}
+.app-dialog .xt-caption{font-size:13px;padding:5px 8px}
+.app-dialog .xt-canvas{display:block}
+}

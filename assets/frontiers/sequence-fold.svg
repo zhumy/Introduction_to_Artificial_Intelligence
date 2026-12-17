@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 380" role="img" aria-labelledby="title desc">
+  <title id="title">从排列顺序到空间位置</title>
+  <desc id="desc">两图中十个氨基酸沿链顺序相同。上图按序展开，橙色的第二和第九个氨基酸相隔很远。下图把链折回，两者在空间中靠近。下图是一个示意例子。</desc>
+  <defs>
+    <g id="bead"><circle r="21" fill="#deefec" stroke="#4a938b" stroke-width="2"/></g>
+    <g id="pair"><circle r="23" fill="#b64f22" stroke="#953d1a" stroke-width="2"/></g>
+    <style>
+      text {font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:21px;fill:#28494d}
+      .header {font-size:24px;font-weight:bold;fill:#087f7c}
+      .line {fill:none;stroke-width:6;stroke:#789996;stroke-linecap:round;stroke-linejoin:round}
+      .beads text {font:bold 22px Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+      .beads .marked {fill:#fff}
+    </style>
+  </defs>
+  <text class="header" x="22" y="37">序列</text><text x="99" y="37">沿着链，按顺序找到 2 和 9</text>
+  <path class="line" d="M44 86H566"/>
+  <g class="beads">
+    <g transform="translate(44 86)"><use href="#bead"/><text>1</text></g>
+    <g transform="translate(102 86)"><use href="#pair"/><text class="marked">2</text></g>
+    <g transform="translate(160 86)"><use href="#bead"/><text>3</text></g>
+    <g transform="translate(218 86)"><use href="#bead"/><text>4</text></g>
+    <g transform="translate(276 86)"><use href="#bead"/><text>5</text></g>
+    <g transform="translate(334 86)"><use href="#bead"/><text>6</text></g>
+    <g transform="translate(392 86)"><use href="#bead"/><text>7</text></g>
+    <g transform="translate(450 86)"><use href="#bead"/><text>8</text></g>
+    <g transform="translate(508 86)"><use href="#pair"/><text class="marked">9</text></g>
+    <g transform="translate(566 86)"><use href="#bead"/><text>10</text></g>
+  </g>
+  <path d="M22 131H588" stroke="#c4d9d1" stroke-width="1.5"/>
+  <text class="header" x="22" y="167">结构</text><text x="99" y="167">折起来，哪两颗在空间中靠近了？</text>
+  <path d="M184 237L184 305" stroke="#f6e3d4" stroke-width="69" stroke-linecap="round"/>
+  <path class="line" d="M99 205L184 237 Q284 193 382 199 Q518 204 466 299 Q405 372 281 341 Q230 331 184 305L99 344"/>
+  <g class="beads">
+    <g transform="translate(99 205)"><use href="#bead"/><text>1</text></g>
+    <g transform="translate(184 237)"><use href="#pair"/><text class="marked">2</text></g>
+    <g transform="translate(282 205)"><use href="#bead"/><text>3</text></g>
+    <g transform="translate(382 199)"><use href="#bead"/><text>4</text></g>
+    <g transform="translate(466 226)"><use href="#bead"/><text>5</text></g>
+    <g transform="translate(466 299)"><use href="#bead"/><text>6</text></g>
+    <g transform="translate(381 346)"><use href="#bead"/><text>7</text></g>
+    <g transform="translate(281 341)"><use href="#bead"/><text>8</text></g>
+    <g transform="translate(184 305)"><use href="#pair"/><text class="marked">9</text></g>
+    <g transform="translate(99 344)"><use href="#bead"/><text>10</text></g>
+  </g>
+  <path d="M214 271H250" stroke="#bd693c" stroke-dasharray="4 3" stroke-width="2"/>
+  <text x="264" y="278" style="fill:#93431c;font-weight:600">2 和 9 靠近了</text>
+</svg>
